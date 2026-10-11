@@ -1,0 +1,236 @@
+{
+  "AI_rater_A/VADER_sentiment_proxy": {
+    "Concern": {
+      "precision": 0.2857142857142857,
+      "recall": 0.2222222222222222,
+      "f1-score": 0.25,
+      "support": 9.0
+    },
+    "Benefit": {
+      "precision": 0.23809523809523808,
+      "recall": 0.625,
+      "f1-score": 0.3448275862068966,
+      "support": 8.0
+    },
+    "Mixed": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 5.0
+    },
+    "Neutral": {
+      "precision": 0.7142857142857143,
+      "recall": 0.38461538461538464,
+      "f1-score": 0.5,
+      "support": 13.0
+    },
+    "accuracy": 0.34285714285714286,
+    "macro avg": {
+      "precision": 0.30952380952380953,
+      "recall": 0.3079594017094017,
+      "f1-score": 0.27370689655172414,
+      "support": 35.0
+    },
+    "weighted avg": {
+      "precision": 0.39319727891156464,
+      "recall": 0.34285714285714286,
+      "f1-score": 0.3288177339901478,
+      "support": 35.0
+    }
+  },
+  "AI_rater_A/GoEmotions_heuristic_proxy": {
+    "Concern": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 9.0
+    },
+    "Benefit": {
+      "precision": 0.5,
+      "recall": 0.125,
+      "f1-score": 0.2,
+      "support": 8.0
+    },
+    "Mixed": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 5.0
+    },
+    "Neutral": {
+      "precision": 0.36363636363636365,
+      "recall": 0.9230769230769231,
+      "f1-score": 0.5217391304347826,
+      "support": 13.0
+    },
+    "accuracy": 0.37142857142857144,
+    "macro avg": {
+      "precision": 0.2159090909090909,
+      "recall": 0.2620192307692308,
+      "f1-score": 0.18043478260869567,
+      "support": 35.0
+    },
+    "weighted avg": {
+      "precision": 0.24935064935064932,
+      "recall": 0.37142857142857144,
+      "f1-score": 0.2395031055900621,
+      "support": 35.0
+    }
+  },
+  "AI_rater_B/VADER_sentiment_proxy": {
+    "Concern": {
+      "precision": 0.2857142857142857,
+      "recall": 0.2222222222222222,
+      "f1-score": 0.25,
+      "support": 9.0
+    },
+    "Benefit": {
+      "precision": 0.21052631578947367,
+      "recall": 0.5714285714285714,
+      "f1-score": 0.3076923076923077,
+      "support": 7.0
+    },
+    "Mixed": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 6.0
+    },
+    "Neutral": {
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.4,
+      "support": 12.0
+    },
+    "accuracy": 0.29411764705882354,
+    "macro avg": {
+      "precision": 0.24906015037593984,
+      "recall": 0.28174603174603174,
+      "f1-score": 0.23942307692307693,
+      "support": 34.0
+    },
+    "weighted avg": {
+      "precision": 0.2954444935869085,
+      "recall": 0.29411764705882354,
+      "f1-score": 0.27070135746606333,
+      "support": 34.0
+    }
+  },
+  "AI_rater_B/GoEmotions_heuristic_proxy": {
+    "Concern": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 9.0
+    },
+    "Benefit": {
+      "precision": 0.5,
+      "recall": 0.14285714285714285,
+      "f1-score": 0.2222222222222222,
+      "support": 7.0
+    },
+    "Mixed": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 6.0
+    },
+    "Neutral": {
+      "precision": 0.34375,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.5,
+      "support": 12.0
+    },
+    "accuracy": 0.35294117647058826,
+    "macro avg": {
+      "precision": 0.2109375,
+      "recall": 0.2648809523809524,
+      "f1-score": 0.18055555555555555,
+      "support": 34.0
+    },
+    "weighted avg": {
+      "precision": 0.22426470588235295,
+      "recall": 0.35294117647058826,
+      "f1-score": 0.2222222222222222,
+      "support": 34.0
+    }
+  },
+  "AI_consensus_only/VADER_sentiment_proxy": {
+    "Concern": {
+      "precision": 0.2857142857142857,
+      "recall": 0.2857142857142857,
+      "f1-score": 0.2857142857142857,
+      "support": 7.0
+    },
+    "Benefit": {
+      "precision": 0.26666666666666666,
+      "recall": 0.5714285714285714,
+      "f1-score": 0.36363636363636365,
+      "support": 7.0
+    },
+    "Mixed": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 4.0
+    },
+    "Neutral": {
+      "precision": 0.6,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.42857142857142855,
+      "support": 9.0
+    },
+    "accuracy": 0.3333333333333333,
+    "macro avg": {
+      "precision": 0.28809523809523807,
+      "recall": 0.2976190476190476,
+      "f1-score": 0.2694805194805195,
+      "support": 27.0
+    },
+    "weighted avg": {
+      "precision": 0.34320987654320984,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.31120731120731115,
+      "support": 27.0
+    }
+  },
+  "AI_consensus_only/GoEmotions_heuristic_proxy": {
+    "Concern": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 7.0
+    },
+    "Benefit": {
+      "precision": 0.5,
+      "recall": 0.14285714285714285,
+      "f1-score": 0.2222222222222222,
+      "support": 7.0
+    },
+    "Mixed": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 4.0
+    },
+    "Neutral": {
+      "precision": 0.32,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.47058823529411764,
+      "support": 9.0
+    },
+    "accuracy": 0.3333333333333333,
+    "macro avg": {
+      "precision": 0.20500000000000002,
+      "recall": 0.2579365079365079,
+      "f1-score": 0.17320261437908496,
+      "support": 27.0
+    },
+    "weighted avg": {
+      "precision": 0.23629629629629628,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.21447591382231904,
+      "support": 27.0
+    }
+  }
+}

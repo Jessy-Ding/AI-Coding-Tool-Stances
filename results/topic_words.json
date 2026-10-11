@@ -1,0 +1,1106 @@
+[
+  {
+    "model": "LDA_K4",
+    "seed": 42,
+    "topics": [
+      {
+        "topic_id": 0,
+        "words": [
+          "code",
+          "llm",
+          "time",
+          "ai",
+          "write",
+          "llms",
+          "claude",
+          "comments",
+          "way",
+          "better"
+        ],
+        "n_comments": 361
+      },
+      {
+        "topic_id": 1,
+        "words": [
+          "models",
+          "job",
+          "run",
+          "time",
+          "running",
+          "agent",
+          "claude",
+          "make",
+          "copilot",
+          "different"
+        ],
+        "n_comments": 221
+      },
+      {
+        "topic_id": 2,
+        "words": [
+          "ai",
+          "work",
+          "software",
+          "coding",
+          "code",
+          "vibe",
+          "programming",
+          "llm",
+          "care",
+          "make"
+        ],
+        "n_comments": 252
+      },
+      {
+        "topic_id": 3,
+        "words": [
+          "good",
+          "work",
+          "models",
+          "ai",
+          "need",
+          "codex",
+          "opencode",
+          "model",
+          "read",
+          "run"
+        ],
+        "n_comments": 180
+      }
+    ]
+  },
+  {
+    "model": "LDA_K4",
+    "seed": 43,
+    "topics": [
+      {
+        "topic_id": 0,
+        "words": [
+          "code",
+          "ai",
+          "time",
+          "coding",
+          "work",
+          "software",
+          "write",
+          "make",
+          "need",
+          "good"
+        ],
+        "n_comments": 344
+      },
+      {
+        "topic_id": 1,
+        "words": [
+          "models",
+          "model",
+          "run",
+          "good",
+          "running",
+          "codex",
+          "claude",
+          "ollama",
+          "gpt",
+          "opencode"
+        ],
+        "n_comments": 229
+      },
+      {
+        "topic_id": 2,
+        "words": [
+          "code",
+          "llm",
+          "ai",
+          "new",
+          "good",
+          "llms",
+          "human",
+          "comments",
+          "understand",
+          "point"
+        ],
+        "n_comments": 250
+      },
+      {
+        "topic_id": 3,
+        "words": [
+          "code",
+          "ai",
+          "claude",
+          "years",
+          "time",
+          "work",
+          "comments",
+          "read",
+          "notes",
+          "actually"
+        ],
+        "n_comments": 191
+      }
+    ]
+  },
+  {
+    "model": "LDA_K6",
+    "seed": 42,
+    "topics": [
+      {
+        "topic_id": 0,
+        "words": [
+          "code",
+          "ai",
+          "llms",
+          "write",
+          "llm",
+          "comments",
+          "time",
+          "claude",
+          "point",
+          "better"
+        ],
+        "n_comments": 248
+      },
+      {
+        "topic_id": 1,
+        "words": [
+          "code",
+          "notes",
+          "run",
+          "time",
+          "claude",
+          "job",
+          "model",
+          "make",
+          "ollama",
+          "better"
+        ],
+        "n_comments": 124
+      },
+      {
+        "topic_id": 2,
+        "words": [
+          "work",
+          "code",
+          "llm",
+          "model",
+          "models",
+          "ai",
+          "make",
+          "data",
+          "software",
+          "need"
+        ],
+        "n_comments": 161
+      },
+      {
+        "topic_id": 3,
+        "words": [
+          "good",
+          "work",
+          "code",
+          "need",
+          "ai",
+          "actually",
+          "point",
+          "time",
+          "mean",
+          "opencode"
+        ],
+        "n_comments": 141
+      },
+      {
+        "topic_id": 4,
+        "words": [
+          "code",
+          "time",
+          "ai",
+          "problem",
+          "make",
+          "human",
+          "llm",
+          "level",
+          "language",
+          "data"
+        ],
+        "n_comments": 168
+      },
+      {
+        "topic_id": 5,
+        "words": [
+          "ai",
+          "coding",
+          "software",
+          "code",
+          "work",
+          "vibe",
+          "engineers",
+          "engineering",
+          "programming",
+          "high"
+        ],
+        "n_comments": 172
+      }
+    ]
+  },
+  {
+    "model": "LDA_K6",
+    "seed": 43,
+    "topics": [
+      {
+        "topic_id": 0,
+        "words": [
+          "code",
+          "ai",
+          "time",
+          "write",
+          "llm",
+          "claude",
+          "way",
+          "good",
+          "writing",
+          "make"
+        ],
+        "n_comments": 239
+      },
+      {
+        "topic_id": 1,
+        "words": [
+          "models",
+          "model",
+          "codex",
+          "run",
+          "gpt",
+          "better",
+          "local",
+          "claude",
+          "ai",
+          "running"
+        ],
+        "n_comments": 128
+      },
+      {
+        "topic_id": 2,
+        "words": [
+          "code",
+          "ai",
+          "llm",
+          "models",
+          "good",
+          "model",
+          "run",
+          "claude",
+          "doing",
+          "coding"
+        ],
+        "n_comments": 141
+      },
+      {
+        "topic_id": 3,
+        "words": [
+          "comments",
+          "read",
+          "code",
+          "notes",
+          "years",
+          "need",
+          "work",
+          "did",
+          "way",
+          "time"
+        ],
+        "n_comments": 100
+      },
+      {
+        "topic_id": 4,
+        "words": [
+          "good",
+          "tools",
+          "work",
+          "llm",
+          "time",
+          "stuff",
+          "better",
+          "need",
+          "code",
+          "job"
+        ],
+        "n_comments": 138
+      },
+      {
+        "topic_id": 5,
+        "words": [
+          "code",
+          "ai",
+          "software",
+          "new",
+          "work",
+          "coding",
+          "llms",
+          "need",
+          "llm",
+          "make"
+        ],
+        "n_comments": 268
+      }
+    ]
+  },
+  {
+    "model": "LDA_K8",
+    "seed": 42,
+    "topics": [
+      {
+        "topic_id": 0,
+        "words": [
+          "ai",
+          "code",
+          "better",
+          "point",
+          "llms",
+          "good",
+          "need",
+          "time",
+          "plan",
+          "case"
+        ],
+        "n_comments": 136
+      },
+      {
+        "topic_id": 1,
+        "words": [
+          "notes",
+          "make",
+          "job",
+          "claude",
+          "years",
+          "code",
+          "new",
+          "agents",
+          "great",
+          "better"
+        ],
+        "n_comments": 100
+      },
+      {
+        "topic_id": 2,
+        "words": [
+          "ai",
+          "model",
+          "work",
+          "need",
+          "models",
+          "software",
+          "data",
+          "llm",
+          "ollama",
+          "love"
+        ],
+        "n_comments": 123
+      },
+      {
+        "topic_id": 3,
+        "words": [
+          "good",
+          "work",
+          "codex",
+          "models",
+          "gpt",
+          "need",
+          "model",
+          "run",
+          "time",
+          "oss"
+        ],
+        "n_comments": 115
+      },
+      {
+        "topic_id": 4,
+        "words": [
+          "ai",
+          "human",
+          "good",
+          "software",
+          "data",
+          "problem",
+          "money",
+          "right",
+          "way",
+          "code"
+        ],
+        "n_comments": 102
+      },
+      {
+        "topic_id": 5,
+        "words": [
+          "ai",
+          "coding",
+          "software",
+          "engineers",
+          "vibe",
+          "engineering",
+          "models",
+          "tasks",
+          "work",
+          "need"
+        ],
+        "n_comments": 117
+      },
+      {
+        "topic_id": 6,
+        "words": [
+          "code",
+          "comments",
+          "llm",
+          "comment",
+          "coding",
+          "ai",
+          "way",
+          "language",
+          "time",
+          "probably"
+        ],
+        "n_comments": 95
+      },
+      {
+        "topic_id": 7,
+        "words": [
+          "code",
+          "time",
+          "ai",
+          "llm",
+          "agent",
+          "write",
+          "claude",
+          "work",
+          "llms",
+          "problem"
+        ],
+        "n_comments": 226
+      }
+    ]
+  },
+  {
+    "model": "LDA_K8",
+    "seed": 43,
+    "topics": [
+      {
+        "topic_id": 0,
+        "words": [
+          "code",
+          "ai",
+          "time",
+          "coding",
+          "write",
+          "work",
+          "way",
+          "problem",
+          "need",
+          "writing"
+        ],
+        "n_comments": 156
+      },
+      {
+        "topic_id": 1,
+        "words": [
+          "model",
+          "gpt",
+          "codex",
+          "ai",
+          "running",
+          "possible",
+          "tokens",
+          "time",
+          "oss",
+          "mean"
+        ],
+        "n_comments": 86
+      },
+      {
+        "topic_id": 2,
+        "words": [
+          "code",
+          "llm",
+          "ai",
+          "models",
+          "run",
+          "good",
+          "model",
+          "comments",
+          "comment",
+          "doing"
+        ],
+        "n_comments": 119
+      },
+      {
+        "topic_id": 3,
+        "words": [
+          "notes",
+          "code",
+          "comments",
+          "need",
+          "time",
+          "read",
+          "smart",
+          "years",
+          "saying",
+          "claude"
+        ],
+        "n_comments": 95
+      },
+      {
+        "topic_id": 4,
+        "words": [
+          "code",
+          "good",
+          "job",
+          "time",
+          "write",
+          "self",
+          "tools",
+          "need",
+          "agent",
+          "build"
+        ],
+        "n_comments": 112
+      },
+      {
+        "topic_id": 5,
+        "words": [
+          "code",
+          "ai",
+          "new",
+          "llm",
+          "llms",
+          "work",
+          "software",
+          "need",
+          "coding",
+          "make"
+        ],
+        "n_comments": 216
+      },
+      {
+        "topic_id": 6,
+        "words": [
+          "ai",
+          "claude",
+          "code",
+          "x",
+          "work",
+          "way",
+          "coder",
+          "server",
+          "tell",
+          "models"
+        ],
+        "n_comments": 95
+      },
+      {
+        "topic_id": 7,
+        "words": [
+          "ai",
+          "better",
+          "work",
+          "llm",
+          "sure",
+          "opencode",
+          "models",
+          "claude",
+          "different",
+          "code"
+        ],
+        "n_comments": 135
+      }
+    ]
+  },
+  {
+    "model": "BERTopic",
+    "seed": 42,
+    "topics": [
+      {
+        "topic_id": -1,
+        "words": [
+          "ai",
+          "code",
+          "time",
+          "software",
+          "need",
+          "work",
+          "point",
+          "coding",
+          "good",
+          "make"
+        ],
+        "n_comments": 261
+      },
+      {
+        "topic_id": 0,
+        "words": [
+          "ai",
+          "human",
+          "code",
+          "work",
+          "generated",
+          "coding",
+          "make",
+          "tech",
+          "new",
+          "data"
+        ],
+        "n_comments": 102
+      },
+      {
+        "topic_id": 1,
+        "words": [
+          "llm",
+          "llms",
+          "code",
+          "understanding",
+          "time",
+          "way",
+          "written",
+          "productivity",
+          "work",
+          "coding"
+        ],
+        "n_comments": 91
+      },
+      {
+        "topic_id": 2,
+        "words": [
+          "claude",
+          "opencode",
+          "codex",
+          "code",
+          "opus",
+          "pi",
+          "agent",
+          "function",
+          "good",
+          "run"
+        ],
+        "n_comments": 79
+      },
+      {
+        "topic_id": 3,
+        "words": [
+          "comments",
+          "code",
+          "agent",
+          "agents",
+          "write",
+          "comment",
+          "md",
+          "time",
+          "context",
+          "way"
+        ],
+        "n_comments": 65
+      },
+      {
+        "topic_id": 4,
+        "words": [
+          "ollama",
+          "model",
+          "qwen3",
+          "ram",
+          "models",
+          "oss",
+          "gpt",
+          "coder",
+          "llama",
+          "running"
+        ],
+        "n_comments": 59
+      },
+      {
+        "topic_id": 5,
+        "words": [
+          "ads",
+          "copilot",
+          "ad",
+          "tips",
+          "tip",
+          "pr",
+          "microsoft",
+          "prs",
+          "fraud",
+          "mean"
+        ],
+        "n_comments": 59
+      },
+      {
+        "topic_id": 6,
+        "words": [
+          "models",
+          "price",
+          "cost",
+          "run",
+          "hardware",
+          "request",
+          "model",
+          "harness",
+          "cheaper",
+          "pricing"
+        ],
+        "n_comments": 56
+      },
+      {
+        "topic_id": 7,
+        "words": [
+          "vibe",
+          "software",
+          "care",
+          "code",
+          "stuff",
+          "able",
+          "new",
+          "making",
+          "work",
+          "years"
+        ],
+        "n_comments": 43
+      },
+      {
+        "topic_id": 8,
+        "words": [
+          "taught",
+          "programming",
+          "self",
+          "programmers",
+          "cs",
+          "job",
+          "school",
+          "hobby",
+          "love",
+          "smart"
+        ],
+        "n_comments": 41
+      },
+      {
+        "topic_id": 9,
+        "words": [
+          "business",
+          "airbnb",
+          "educated",
+          "buy",
+          "expect",
+          "read",
+          "customers",
+          "fine",
+          "consumer",
+          "services"
+        ],
+        "n_comments": 32
+      },
+      {
+        "topic_id": 10,
+        "words": [
+          "book",
+          "holds",
+          "read",
+          "scroll",
+          "sleep",
+          "highlights",
+          "library",
+          "script",
+          "ruby",
+          "website"
+        ],
+        "n_comments": 31
+      },
+      {
+        "topic_id": 11,
+        "words": [
+          "tests",
+          "code",
+          "minutes",
+          "hours",
+          "coverage",
+          "testing",
+          "guarantee",
+          "time",
+          "unit",
+          "logic"
+        ],
+        "n_comments": 26
+      },
+      {
+        "topic_id": 12,
+        "words": [
+          "exist",
+          "term",
+          "humans",
+          "users",
+          "fine",
+          "good",
+          "adds",
+          "mean",
+          "reminds",
+          "eventually"
+        ],
+        "n_comments": 25
+      },
+      {
+        "topic_id": 13,
+        "words": [
+          "microsoft",
+          "tui",
+          "desktop",
+          "ui",
+          "windows",
+          "menu",
+          "screen",
+          "monitor",
+          "bar",
+          "terminal"
+        ],
+        "n_comments": 23
+      },
+      {
+        "topic_id": 14,
+        "words": [
+          "job",
+          "bay",
+          "remote",
+          "jobs",
+          "house",
+          "employees",
+          "land",
+          "office",
+          "couple",
+          "employers"
+        ],
+        "n_comments": 21
+      }
+    ]
+  },
+  {
+    "model": "BERTopic",
+    "seed": 43,
+    "topics": [
+      {
+        "topic_id": -1,
+        "words": [
+          "code",
+          "time",
+          "work",
+          "need",
+          "notes",
+          "good",
+          "language",
+          "data",
+          "way",
+          "look"
+        ],
+        "n_comments": 234
+      },
+      {
+        "topic_id": 0,
+        "words": [
+          "ai",
+          "code",
+          "work",
+          "programming",
+          "software",
+          "job",
+          "human",
+          "make",
+          "coding",
+          "data"
+        ],
+        "n_comments": 195
+      },
+      {
+        "topic_id": 1,
+        "words": [
+          "llm",
+          "llms",
+          "code",
+          "understanding",
+          "time",
+          "developers",
+          "software",
+          "productivity",
+          "written",
+          "development"
+        ],
+        "n_comments": 105
+      },
+      {
+        "topic_id": 2,
+        "words": [
+          "claude",
+          "opencode",
+          "codex",
+          "code",
+          "opus",
+          "run",
+          "agent",
+          "pi",
+          "good",
+          "container"
+        ],
+        "n_comments": 83
+      },
+      {
+        "topic_id": 3,
+        "words": [
+          "comments",
+          "code",
+          "agent",
+          "agents",
+          "write",
+          "comment",
+          "context",
+          "time",
+          "way",
+          "md"
+        ],
+        "n_comments": 63
+      },
+      {
+        "topic_id": 4,
+        "words": [
+          "ollama",
+          "model",
+          "qwen3",
+          "ram",
+          "models",
+          "oss",
+          "gpt",
+          "coder",
+          "llama",
+          "running"
+        ],
+        "n_comments": 59
+      },
+      {
+        "topic_id": 5,
+        "words": [
+          "models",
+          "cost",
+          "price",
+          "model",
+          "run",
+          "hardware",
+          "request",
+          "harness",
+          "cheaper",
+          "pricing"
+        ],
+        "n_comments": 57
+      },
+      {
+        "topic_id": 6,
+        "words": [
+          "tech",
+          "business",
+          "buy",
+          "airbnb",
+          "bay",
+          "educated",
+          "expect",
+          "remote",
+          "company",
+          "job"
+        ],
+        "n_comments": 55
+      },
+      {
+        "topic_id": 7,
+        "words": [
+          "fraud",
+          "point",
+          "mean",
+          "dishonesty",
+          "smart",
+          "talking",
+          "lie",
+          "honest",
+          "need",
+          "saying"
+        ],
+        "n_comments": 33
+      },
+      {
+        "topic_id": 8,
+        "words": [
+          "tests",
+          "code",
+          "testing",
+          "minutes",
+          "hours",
+          "coverage",
+          "time",
+          "guarantee",
+          "unit",
+          "ai"
+        ],
+        "n_comments": 30
+      },
+      {
+        "topic_id": 9,
+        "words": [
+          "ads",
+          "copilot",
+          "ad",
+          "tips",
+          "pr",
+          "prs",
+          "tip",
+          "microsoft",
+          "include",
+          "github"
+        ],
+        "n_comments": 28
+      },
+      {
+        "topic_id": 10,
+        "words": [
+          "microsoft",
+          "tui",
+          "desktop",
+          "ui",
+          "windows",
+          "menu",
+          "screen",
+          "monitor",
+          "bar",
+          "terminal"
+        ],
+        "n_comments": 24
+      },
+      {
+        "topic_id": 11,
+        "words": [
+          "book",
+          "holds",
+          "scroll",
+          "highlights",
+          "library",
+          "read",
+          "ruby",
+          "md",
+          "instructions",
+          "script"
+        ],
+        "n_comments": 24
+      },
+      {
+        "topic_id": 12,
+        "words": [
+          "vibe",
+          "coding",
+          "engineer",
+          "engineering",
+          "code",
+          "ai",
+          "technical",
+          "software",
+          "care",
+          "industry"
+        ],
+        "n_comments": 24
+      }
+    ]
+  }
+]

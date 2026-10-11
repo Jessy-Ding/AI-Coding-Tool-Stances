@@ -1,0 +1,41 @@
+{
+  "label_source": "Two separate Codex LLM review contexts; not human gold labels",
+  "review_input": "Clean comment body from data/comments.csv",
+  "n_audited": 60,
+  "rater_a_counts": {
+    "Mixed": 5,
+    "Irrelevant": 25,
+    "Concern": 9,
+    "Neutral": 13,
+    "Benefit": 8
+  },
+  "rater_b_counts": {
+    "Mixed": 6,
+    "Irrelevant": 26,
+    "Concern": 9,
+    "Benefit": 7,
+    "Neutral": 12
+  },
+  "five_label_agreement": 0.85,
+  "five_label_ai_kappa": 0.7944423296535973,
+  "agreed_relevant_n": 27,
+  "agreed_relevant_counts": {
+    "Mixed": 4,
+    "Concern": 7,
+    "Benefit": 7,
+    "Neutral": 9
+  },
+  "disagreement_doc_ids": [
+    "d_9d8c42b4e1534a3a",
+    "d_ac290b8093204b42",
+    "d_4070321d314d4d75",
+    "d_aeb231fe0fba4895",
+    "d_2a30ea8f5c784044",
+    "d_16bcbb65ef1e428f",
+    "d_3c2f0060219e40f8",
+    "d_0a6ba2d57a2546cf",
+    "d_bf6417ec7f92430e"
+  ],
+  "formal_human_evaluation_completed": false,
+  "machine_reviews_sha256": "e961a18651b797b3ab44127aa53d8b5f75f0349a6d8c81c4945bf93c71d3591c"
+}

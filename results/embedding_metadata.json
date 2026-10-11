@@ -1,0 +1,13 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "shape": [
+    1014,
+    384
+  ],
+  "seconds": 5.713,
+  "max_tokens": 256,
+  "n_over_limit": 64,
+  "input_sha256": "4d5ec8b30c59348e41236a6cf15cf792b66a896d5c54cddd168e7addbebc6fd4",
+  "offline": true
+}

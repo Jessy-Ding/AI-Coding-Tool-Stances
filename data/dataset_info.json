@@ -1,0 +1,23 @@
+{
+  "source": "Hacker News public discussion comments",
+  "sampling": "Convenience sample of 12 discussion-rich threads, at most newest 100 candidates per thread.",
+  "search_terms": [
+    "AI coding",
+    "coding assistant",
+    "AI programmer",
+    "LLM code",
+    "vibe coding",
+    "Copilot"
+  ],
+  "search_window": "2025-10-09 inclusive through 2026-10-09 exclusive, America/Los_Angeles",
+  "n_comments": 1014,
+  "n_thread_groups": 12,
+  "fields": {
+    "doc_id": "New random local document key. Not a platform or user ID.",
+    "thread_group": "New random local discussion group key for group-aware analysis.",
+    "text": "Cleaned natural text. Case, punctuation and negation retained."
+  },
+  "comments_sha256": "4d5ec8b30c59348e41236a6cf15cf792b66a896d5c54cddd168e7addbebc6fd4",
+  "professional_identity_verified": false,
+  "text_privacy": "Pseudonymized public text; not guaranteed anonymous."
+}
