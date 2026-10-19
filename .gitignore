@@ -12,3 +12,4 @@ __pycache__/
 *collection*
 *verification*
 results/my_run/
+topic_sentiment_review.csv
