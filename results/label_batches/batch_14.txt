@@ -1,0 +1,127 @@
+You are labeling Hacker News comments for a research project on generative AI in software development.
+Label each comment with exactly ONE label, judging only the comment text shown.
+
+Some comments begin with ">" followed by text quoted from another person's comment; judge the commenter's own words, and do not treat the quoted text as the commenter's opinion. Placeholders such as [URL] or [CODE_BLOCK] stand for removed links or code.
+
+RELEVANCE RULE (strict): a comment is relevant only if it makes a claim, observation, or question about using generative AI/LLMs in software development work: writing, reviewing, debugging or deploying code; developer tools and workflows; developer jobs, careers or skills; or the cost/practicalities of running models for that work. General statements about LLM intelligence, accuracy on non-programming questions, AI company business or politics, or society are Irrelevant, even if clearly positive or negative. Merely naming an AI product is not enough.
+
+Labels:
+Concern: states or clearly implies a negative judgment or risk of generative AI for developer work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit.
+Benefit: states or clearly implies a positive judgment for developer work (productivity, speed, quality, capability), with no substantive concern.
+Mixed: both a substantive benefit and a substantive concern for developer work.
+Neutral: relevant to developer work, but only describes a tool, setup, workflow or technical fact, without a positive or negative judgment of its impact.
+Irrelevant: not relevant under the rule above.
+
+A judgment label (Concern/Benefit/Mixed) requires the judgment to be stated or clearly implied by the wording, not just inferred from the fact that someone uses a tool.
+
+Examples (invented):
+"LLMs are just autocomplete with good marketing." -> Irrelevant
+"ChatGPT gave me the wrong football champion." -> Irrelevant
+"Cursor's agent keeps rewriting files I didn't ask about, so I review every diff twice." -> Concern
+"Codex cut my migration from two days to three hours." -> Benefit
+"Copilot writes boilerplate fast, but it has introduced two bugs I only caught in prod." -> Mixed
+"I use Claude Code to scaffold tests and then edit them by hand." -> Neutral
+
+Output ONLY one line per comment in the form: number,label
+(for example: 1,Concern). No explanations, no extra text, and do not skip any comment.
+
+Comments:
+[651] This might be a little dark, but the majority of our street is very elder, and none of there families want to move over here. They were the original non-familial homesteaders from 50+ years ago when all this land was my wife's great grandfather's, and he sold off small plots to people. He, infact, inherited it from his father, who bought a half mile square back in the 20s or 30s (I believe). The first house on the road was his (Great Great Grandpa). The road WAS his driveway, then slowly but surely new generations of the family started building houses a few hundred yards away from each other, then they started selling plots to people in the 60s, and sold the last of the original land in 2023 about a year before grandpa passed. Now the only land left in "the family", is this 1.25 acre plot that I live on. I don't really have the desire to buy more from the folks that are dying, but my neighbor has already bought up about half of the vacant land.
+
+[652] It feels like the more standardized the organization, or the more academic the background of an author, the more lagging their insights from the tip of the arrow. It's clear AI coding assistants are able to help software developers at least in some ways. Having a non-software developer perspective speak about it is one thing, but it should be mindful that there are experienced folks too for whom the technology appears to be a jetpack. Just because it didn't work for you, means there's more to learn.
+
+[653] So you continue to show ads to Copilt, just not to the user? If so, not a fix.
+
+[654] The RAG models are very competent at programming. I am worried about my job as a SWE in the near future, but didn't the MIT paper about a week ago pretty much confirm that width-scaling the model is about to (or has already) stopped giving any measurable increase in quality because the training data no longer overfills the model? Any authentic training data from pre-LLM's is assumed to have been used in training already and synthetic or generated data gives worse performing models, so the path of increasing its training data seems to be a dead end as well? What is the next vector of training? Maybe data curation? Remove the low quality entries and accept a smaller, but more accurate data set? I think the AI companies are starting to sweat a little, considering the promises they have made, their inability to deliver and turn a profit at its current state and the slowing improvements. Interesting times! We are either all out of jobs or a massive market crash is imminent, awesome...
+
+[655] I guess it all comes down to what a meaningful gain is. I agree that 10-30% is meaningful and if “software is a gas” this will lead to more software. But my expectations had become anchored to the frontier labs marketing (10x), and in that context the data was telling me that LLMs are a good productivity tool rather than a disruptor of human labor. BTW thanks for the links to the studies
+
+[656] the ux feels extremely similar down to the elicitation ... but I did some more research ... they were started independently in april 2025. Therefore, one being a fork of the other is almost impossible and there is no evidence for it. Also, opencode is in go and gemini is in typescript. Sadly my above misinformation can no longer be edited.
+
+[657] The industry cares about reasonable results not perfection. If vibe coding delivers in one day, + an additional 2 days to solve stupid bugs, what you deliver with utter perfection in 3 months, then the industry doesn't give a shit about slop. Is it maintainable? Well it's AI that's going to maintain it. I think the future will turn into one where source code is like assembly code. Do you care about how your automated compiler system is spitting out assembly? Is the assembly code, neat and organized and maintainable? No. You don't care about assembly code. The industry is shifting in the direction where they don't care about ALL source code.
+
+[658] I also think this is why AI works okay-ish on tiny new greenfield webapps and absolutely doesn't on large legacy software. You can't accurately plan every little detail in an existing codebase, because you'll only find out about all the edge cases and side effects when trying to work in it. So, sure, you can plan what your feature is supposed to do, but your plan of how to do that will change the minute you start working in the codebase.
+
+[659] I see we have very different taste in languages. I can’t stomach Python, or Ruby for that matter. Personally, TS has a genius type system.
+
+[660] Sample of 1 opinion: Massive downgrade for fun vibecoding on the go. Got done much before the recent rate limits on mobile on fun projects, their product went from fun to bad within a few weeks. And now into oblivion I suppose.
+
+[661] >Initial postulate: you have a perfect tool that anybody can use and is completely magic. >Someone says: it does not work well. Why do we argue with two people that are both building strawmen. It doesn't accomplish much. We keep calling AI 'unintelligent' but peoples eagar willingness to make incorrect arguments does put some doubts on humanity itself.
+
+[662] Food is anabolic. It's significantly easier to build muscle if you're willing to also put on fat.
+
+[663] > OpenCode will be available on desktop soon Anyone happen to know what that means exactly? The install instructions at the top seems to indicate it already is available on desktop?
+
+[664] > This, to me, is one of the major downsides of all this: less collaboration, more individualism Or put another way, it's replacing collaboration and human connection with your team with a subscription service that isolates you, makes you emotionally and cognitively dependent on the service while making your performance numbers look good. I really don't like the sound of that.
+
+[665] No, but that doesn't stop them from pushing vibe coded software at meetings and demanding it be put into production or otherwise regurgitating verbatim what their agents tell them.
+
+[666] It is a prejudice. You have to ask them. Ask nurses why they do what they do. Ask house cleaning stuff why they do it. For sure, a lot of people stay in their jobs because they don’t have any opportunity. But if you go deep enough you find out that a lot of them found some sort of fun while doing their cleaning-public-toilet-sort-of-job. (I have done my research so I know what I am talking about.)
+
+[667] > while a different set of skills are improving (the skill of getting an LLM to produce functional output Lmaooooo
+
+[668] > complete moo point Like a cows opinion - it doesn't matter? > this is...a tool of entertainment (consumption) and not productivity as original intended. And? I wrote BASIC as a kid, and everything I coded was for entertainment, not productivity. The usability for him appears high. If you're building a tool just for yourself (or or fun), why does it matter?
+
+[669] It works well for me. I wouldn't have said that about 3 or 4 months ago but now it does work. How well it works seems to be highly project-dependant, my friends have much more trouble to get usable things out of LLMs. The projects I work on are relatively small, two frontend with about 30k loc and a middleware with about 50k loc. All project were started with no llms and were pretty clean. I use Augment and Intent with Opus 4.6 The main challenge is to avoid over engineering. It's honestly pretty hard to rein it in and get simple code, most of the time I let it do its thing and then tell it to remove some section, simplify that etc. So I still have to tell it how to do stuff, and not just what to do. But overall it has surpassed what I thought it would be able to do, like calling external services by itself to get the shape of the data for example. Another win was making a mermaid chart of the whole arborescence of the projects, with special annotations on a specific type of components. Something that would be highly repetitive and a bit frustrating was done quickly with a very short prompt. Code refactoring is also much easier for some tasks, like separating a service into multiple services depending on a certain criteria, usually by domain. When it's easy to describe but the work requires a lot of edits, LLMs usually do better than I would do manually. team size is 2, and I have been a frontend developer for about 12 years.
+
+[670] I have a fantastic keyboard, but I'm not taking pictures of it, changing the keycaps, posting about it. It's a tool, not a fetish; that's how I differentiate these things.
+
+[671] It's great when the terrain is unfamiliar to the user but extremely familiar to the LLM. And it's useless in the opposite. The best programmers are going to be extremely familiar with terrains that are unfamiliar to the LLMs, which is why their views are so negative. These are people working on core parts of complex high performing highly scalable systems, and people with extreme appreciation for the craft of programming and code quality. But the most productive developers focused on higher level user value and functionality (e.g pumping out full stack apps or features), are more likely to be working with commonly used technologies while also jumping around between technologies as a means to a functionality or UX objective rather than an end of skill development, elegant code, or satisfying curiosity. I think this explains a lot of the difference in perspectives. LLMs offer value in the latter but not the former. It's a shame that so many of the people in one context can't empathize with the people in the other.
+
+[672] I've found this to be the case as well. My typical workflow is: 1. Have the ai come up with an implementation plan based on my requirements 2. Iterate on the implementation plan / tweak as needed, and write it to a markdown file 3. Have it implement the above plan based on the markdown file. On projects where we split up the task into well defined, smaller tickets, this works pretty well. For larger stuff that is less well defined, I do feel like it's less efficient, but to be fair, I am also less efficient when building this stuff myself. For both humans and robots, smaller, well defined tickets are better for both development and code review.
+
+[673] Yeah — you can develop in a container that’s configured to only allow local access. Your machine is connected to the Internet as usual, so you can access any docs you want or whatever, but the actual execution environment running on your machine can’t. This is pretty easy to set up in Docker, for example. It’s also useful because you can have the same exact dev environment no matter what machine you’re on, OS you’re running, etc.
+
+[674] IDK. i played with Fable. It's coding abilities are really impressive.
+
+[675] What were you using for RAG? Did you build your own or some off the shelf solution (e.g. openwebui)
+
+[676] I like the scroll animation! I've actually been working on something similar since I also had this pain (plus I'm too cheap to buy all the books I'm reading) To solve the issue related to having take the photos myself, I scrape from places like eBay to get the accurate spine images. Obviously this isn't 100% accurate, but like you I also decided 90% accuracy is good enough. [URL]
+
+[677] > it's just faster And what are you going to do with all that time you saved by not pressing a single key?
+
+[678] I don't get why people care about "the death of junior SWEs" and "its a big issue if there are no junior programmers to be the senior SWEs of tomorrow" Just look at the writing on the wall, there will be no need for senior SWEs of any type within 1-2 years anyway, and shortly after that we won't need Staff SWEs, etc. People here are way too myopic. AI is progressing very fast. We went from hiring juniors in droves 3-4 years ago to basically proclaiming the death of junior SWEs. Who is to say this won't continue up the ladder? AI will be good enough to replace all SWEs in any capacity - there is no point in "investing" in rebuilding this ladder when you can just invest in more GPUs (in the case of oai/ant/meta/google/etc). or just pay those aforementioned companies more in tokens if you are a smaller outfit. The cost effectiveness of those tokens will only get better over time, until they are competitive in cost : intelligence when compared to any human SWE.
+
+[679] The problem is the same as owning the house vs. renting.
+
+[680] Sometimes the novelty lives in a different part of the problem. (e.g. a service that does basic bog standard web forms, but for some novel purpose)
+
+[681] possibility yes - reality often no due to cost that would have to be incurred to make this happen. the "how they got those users" is the easy part if you offering is same(ish) at a fraction of the cost.
+
+[682] I got a personal Mac Studio M4 Max with 128GB RAM for a silent, relatively power-efficient yet powerful home server. It runs Ollama + Open WebUI with GPT-OSS 120b as well as GLM4.5-Air (default quantisations). I rarely ever use ChatGPT anymore. Love that all data stays at home. I connect remotely only via VPN (my phone enables this automatically via Tasker). I'm [AGE]% brainstorming ideas with it, asking critical questions and learning something new. The other half is actual development, where I describe very clearly what I know I'll need (usually in TODOs in comments) and it will write those snippets, which is my preferred way of AI-assistance. I stay in the driver seat; the model becomes the copilot. Human-in-the-loop and such. Worked really well for my website development, other personal projects and even professionally (my work laptop has its own Open WebUI account for separation).
+
+[683] Of course they would have. The squeaky wheel gets the grease. Why do you think governments spend billions upon trillions trying to get their citizens to essentially "shut up" instead of improving their conditions?
+
+[684] > I created a RAG agent to hold most of GCP documentation (separate download, parsing, chunking, etc) If you share the scripts to gather the GCP documentation this, that'd be great. Because I have had an idea to do something like this, and the part I don't want to deal with is getting the data
+
+[685] > This is an area I'm very interested in. Do you have a particular application in mind? (I'm guessing the recipe example is just illustrate the general principle.) You are right in identifying the recipe example as being illustrative and intentionally simple. A more realistic example of using constraint programming techniques with LLMs is: [CODE_BLOCK] In this exploration, the list of "MUST/MUST NOT" constraints were iteratively discovered (4 iterations) and at least the last three are reusable when the task involves generating shell scripts. Where this approach originates is in attempting to limit LLM token generation variance by minimizing use of English vocabulary and sentence structure expressivity such that document generation has a higher probability of being repeatable. The epiphany I experienced was that by interacting with LLMs as a "black box" whose results can only be influenced, and not anthropomorphizing them, the natural way to do so is to leverage their NLP capabilities to produce restrictions (search tree pruning) for a declarative query (initial search space).
+
+[686] Neurodivergent people tend to write like this too, there was a study about it.
+
+[687] Right now China is flexing the future in my opinion. Smaller, widely available, frontier models for pennies on the dollar. I think the future of ai will be breakthroughs that let it run on commodity hardware, and the average person will not be paying for it from the cloud unless they want to be surveilled or are stuck on older hardware. Right now I am running about what was a frontier model 1-2 years ago on a junk machine. Some people are running what was a frontier model 4 months ago on PCs and laptops that cost 5,000. In a year I think the landscape will be even better.
+
+[688] I read it because Elon Musk mentioned it as a favorite. It’s a good book and you can see how the concept of controlling ubiquitous tech is a thing he tries to do
+
+[689] They simply ask Claude or ChatGPT. I've had a few interviews with individuals who were definitely cheating. Strange pauses. Obviously typing and then reading from the screen, giving incredibly verbose answers...
+
+[690] Sorry, I'm not here to talk about your feelings. I am not "emotionally hurt", nor should you be. This is HackerNews and you're a grown ass adult (I assume). If you disagree with me, then feel free to outline your disagreement, or just ignore and move on.
+
+[691] It's good. I use codex right now. I purposefully slow down to at least read/ review the code it generates , unless I'm creating something intentionally throw away. It helps me most dealing with languages and frameworks I'm not familiar with. I also use chatgpt as a rubber duck and although it's often too verbose I enjoy it. There are still many times where it will not provide the key insight to a problem but once you supply it it instantly agrees like it was always obvious. On the other hand it has helped me grok many subjects especially academic
+
+[692] Exactly. That's why you see so many people say it works great. And the rest of us are like "am I the crazy one?" No, you just don't build CRUD apps.
+
+[693] Since we are sharing our AGENTS.md, I thought I'd share my own, because most of the time, this is pretty much all you need for LLMs to write good code, everything else can be added per project: ---- *Convergence rule* Every substantial task must end in exactly one of three states: A. Success The intended capability works in the real path and the real motivating case materially improves. B. Meaningful progression The capability is not complete, but one genuine blocker is removed and the next blocker is isolated with evidence. C. Honest stop Further work would require overbroad scope expansion, excessive debt, brittle patching, or tangled logic. Stop and report the reason with concrete evidence. Do not continue producing patches once the work stops converging. Do not confuse activity with progress. A failed attempt is only acceptable if it leaves behind a narrower problem, stronger evidence, or a justified stop. Any partial work must leave the codebase in a cleaner, more legible, and more diagnosable state than before. ---- A lot of the article's AGENTS.md just feel like telling the LLM agents either something they already know (for example, most of the time they know to use exhaustive switch/match statements instead of "arrow anti-pattern") or seems actively harmful ("keep function names short" seems arbitrary and may cause the LLMs to write weird abbreviations for functions that are harder to read and review.
+
+[694] Show me an example then. I want to see an example of quality software that makes heavy use of AI generated code (as in, basically written entirely by AI similar to OpenCode), led by developer(s) who care deeply about software quality but still choose to not write code themselves.
+
+[695] Universities left liberal arts to pursue the STEM funding and also cover vocational schools. They also universally advertise themselves for many programs that are current. The "teaching you how to think" part isn't out of line at all, however, applying it in the real world has to be taken relative to what students are explicitly told before registering in university as to the outcomes they will achieve.
+
+[696] I've felt this. Bit scary given how essential of a tool it has become. I started programming before modern LLMs so I can still hack it without, it will just take a lot longer.
+
+[697] Buying real estate in imaginary places is lucrative at first
+
+[698] Exactly, I genuinely believe we are far off from future capabilities, as in models will practically "zeroshot" most use cases without mistakes and it's likely we will directly develop in some sort of language made specifically for AI that is then translated into WASM or the likes which will drastically improve accuracy, there is no point using "human languages" when we will not even be checking codebases (not even filetree) anymore.
+
+[699] Of course not, it goes against everything they love and cherish about personal computing. It's pouring concrete over their playground and wilderness, to be replaced by factories. "Resistance is futile, you will be assimilated." Sadly many natives join their colonizers willingly, so they can stay relevant and productive in the industry that is actively devaluing their work.
+
+[700] The commit messages with a Co-Authored-By footer were all generated. I recommend clicking the "tree" link to see the actual code. Specifically: - README.md explains the basics [URL] - CHANGELOG.md is better than the commit messages, and filtered to only what app devs using the library likely care about: [URL] - doc/ holds the Markdown documentation, which I heavily reviewed. [URL] - lib/ holds the Ruby source code of the library, which I heavily designed and reviewed. [URL] - examples/ holds the Ruby source code of some toy apps built with the library. [URL] - bin/ holds a few Ruby scripts & apps to automate some ops (check out announce) [URL] - tasks/ holds some more Ruby scripts & apps to automate some ops (most I did not read, but I heavily designed and reviewed bump and terminal_preview) [URL] - ext/ holds the Rust source code of the library, which I did not read most of. [URL] I was having a lot of fun, and part of the reason I took deprecations and releases seriously was because I hoped to encourage adoption. And that I did: [URL] and [URL]

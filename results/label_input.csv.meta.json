@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "label_input.csv",
+  "artifact_sha256": "c39d3b519f9dfe7b8db3d145b6d5c978988247be3aa28024b6ef1012ccbc90f2",
+  "corpus_sha256": "2d56ec2385242f3e7a6f6cbfc34e6e6681b7908f0701f4d45d38cb72ef267fdd",
+  "n_comments": 1014,
+  "config": {
+    "kind": "review_order",
+    "model_id": null,
+    "text_preprocessing": "cleaned_body_unchanged"
+  },
+  "model_revision": null,
+  "origin": "adopted_existing_cache",
+  "recorded_at_utc": "2026-10-25T06:03:38.866512+00:00",
+  "evidence": {
+    "review_date": "2026-10-24",
+    "source_branch": "ran-fukazawa",
+    "source_commit": "b789106",
+    "exact_fixed_input_sha256": "4d5ec8b30c59348e41236a6cf15cf792b66a896d5c54cddd168e7addbebc6fd4",
+    "checks": [
+      "all IDs and exact text joined to cleaned corpus",
+      "numbered order matches both complete unique reviewer reply files"
+    ],
+    "limitations": "Adoption preserves Ran's existing review order; no new LLM review was performed."
+  }
+}

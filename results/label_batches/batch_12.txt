@@ -1,0 +1,127 @@
+You are labeling Hacker News comments for a research project on generative AI in software development.
+Label each comment with exactly ONE label, judging only the comment text shown.
+
+Some comments begin with ">" followed by text quoted from another person's comment; judge the commenter's own words, and do not treat the quoted text as the commenter's opinion. Placeholders such as [URL] or [CODE_BLOCK] stand for removed links or code.
+
+RELEVANCE RULE (strict): a comment is relevant only if it makes a claim, observation, or question about using generative AI/LLMs in software development work: writing, reviewing, debugging or deploying code; developer tools and workflows; developer jobs, careers or skills; or the cost/practicalities of running models for that work. General statements about LLM intelligence, accuracy on non-programming questions, AI company business or politics, or society are Irrelevant, even if clearly positive or negative. Merely naming an AI product is not enough.
+
+Labels:
+Concern: states or clearly implies a negative judgment or risk of generative AI for developer work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit.
+Benefit: states or clearly implies a positive judgment for developer work (productivity, speed, quality, capability), with no substantive concern.
+Mixed: both a substantive benefit and a substantive concern for developer work.
+Neutral: relevant to developer work, but only describes a tool, setup, workflow or technical fact, without a positive or negative judgment of its impact.
+Irrelevant: not relevant under the rule above.
+
+A judgment label (Concern/Benefit/Mixed) requires the judgment to be stated or clearly implied by the wording, not just inferred from the fact that someone uses a tool.
+
+Examples (invented):
+"LLMs are just autocomplete with good marketing." -> Irrelevant
+"ChatGPT gave me the wrong football champion." -> Irrelevant
+"Cursor's agent keeps rewriting files I didn't ask about, so I review every diff twice." -> Concern
+"Codex cut my migration from two days to three hours." -> Benefit
+"Copilot writes boilerplate fast, but it has introduced two bugs I only caught in prod." -> Mixed
+"I use Claude Code to scaffold tests and then edit them by hand." -> Neutral
+
+Output ONLY one line per comment in the form: number,label
+(for example: 1,Concern). No explanations, no extra text, and do not skip any comment.
+
+Comments:
+[551] I tried using oolama to run an LLM on my A6000 for Cursor. It fits completely in VRAM. Nevertheless it was significantly slower than Claude 4.5 opus. Also, the support in Cursor for local models is really bad.
+
+[552] Nope, haven't tried recently because the cli tools were so much better and more powerful I haven't felt like there's a reason to ever go back.
+
+[553] I've had quite a bit of luck with using AI-assisted tooling for some specific workflows, and very little luck with others. To the extent that there's a trend[^1], it seems to be that tasks where I would spend a lot of time to produce a very small amount of output which is easy to evaluate objectively[^2] are sped up considerably, tasks where I would produce a large amount of output quickly (e.g. boilerplate) are sped up slightly, and most other tasks are unaffected or even slowed down (if I try to use AI tooling for them and decide it's not good enough yet). As always, my views are my own and do not necessarily reflect the views of my employer. [^1]: There's less of a trend than I'd expect. There are some quite difficult-to-me tasks that AI nails (e.g. type system puzzles) and some trivial-to-me tasks that AI struggles with (e.g. "draw correct conclusions when an image is uploaded of an ever-so-slightly nonstandard data visualization like a stacked bar chart"). [^2]: My favorite example of this is creating a failing test with a local reproduction of a reported bug on production - sure I _could_ write this myself, but usually these tests are a little bit finicky to write, but once written are either obviously testing the right thing or obviously testing the wrong thing, and the code quality doesn't really matter, so there's not much benefit in having human-written code while there's a substantial benefit in having any tests like this vs not having them.
+
+[554] How do you search if a book is in there? They don't seem to be in any predictable order.
+
+[555] > If the human can read/understand it well enough to comment it, then it is readable by humans. No, because the one who is writing the comment has context later reader dont. The writer knows what the requirements are, what he was trying to achieve and what he struggled to comprehend. Writer also presumably spent more time trying to understand it then the person coming later should.
+
+[556] > LLM speedups have always been predicated on not understanding the code they produce as well as if you wrote it yourself. Reviewing even well written code to understand it in depth, has always taken longer than simply writing it yourself - let alone sloppy LLM code that you have to fix I don't think this personal opinion holds well when contrasted with reality. The truth of the matter is that in moderately large codebases, which is the norm in any production setting, at best you have a T-shape understanding of the system: in specific areas you might have somewhat deep understanding, but for the vast majority of the system you have at best a high level understanding of the software architecture. This is why software engineering frames things like design patterns, principle of least surprise,single responsibility, etc as premium design and code quality traits: they allow developers to effectively extrapolate their high level understanding of the project onto components they know nothing about. In any software development setting,you will find that the most successful and even senior engineer is that which successfully and skillfully manages this uncertainty, and is able to hit the ground running on environments they never touched. I had a colleague who once was a senior software development engineer at a FANG that mastered this art, and called it JIT onboarding. So why are you pretending this is something new or novel? I think this blend of criticism only serves to allow inexperienced developers to stand out by complaining that a very mundane aspect of working on projects as a member of a sizeable team is somehow a novel development caused by LLMs. And don't get me started on the "slop" nonsense. Have you actually browsed through code written by people?
+
+[557] Wait you only wanna make llm write the boring parts but after it has written it you retype. Without concrete example this sounds bizarre.
+
+[558] What kind of API subscription are you using? I found opencode to be incredibly expensive - prompts costing $5, while with aider I did it for <$0.1.
+
+[559] I have recently vibe-coded an Android app, written in Kotlin, to scratch an itch and also as an experiment as an LLM skeptical [1]. It's a greenfield app that basically displays read-only data that's retrieved from a REST JSON API, so it's where Claude Code should shine the most and... yes, I'm actually positively impressed! I would have never been able to write that app myself, and at least surely not over a weekend (while cooking and doing other things with my family). I wanted to try a Show HN as well but I feared that the HN crowd would tear it and me down so... I didn't. [1] check my comments history
+
+[560] So enormously that the haven't had any sane permission system built in this year.
+
+[561] I'm not suggesting the visual system would driving the coding at all. I'm saying that it would be a visualization of your current code base as built by the LLM.
+
+[562] Probably not related but it reminds me of a book I read where wizards had Additive and Subtractive magic but not always both. The author clearly eventually gave up on trying to come up with creative ways to always add something for solutions after the gimmick wore off and it never comes up again in the book. Perhaps there is a lesson here.
+
+[563] Could it be, that one source of the memory usage is the built-in language server?
+
+[564] Yes, but also not necessarily good code(according to some). A lot of people don't buy into the "code should be optimised for reading" stuff.
+
+[565] The problem is they do good enogub work or don't care about the quality when they should push back. Or they will refuse to self invest, which makes them a worse long term investment for a company.
+
+[566] I mean let's be realistic - all that we know about the "mythical" Mythos is the carefully curated and release stuff by the Anthropic's PR team. Is it really a huge leap they are making it to be? I doubt it. In fact I bet if it was indeed that powerful and dangerous, as they imply, they'd find a way to release it immediately, devastate OpenAI and DeepSeek and secure a leading position in the market. Why is it not happening? I suspect because Dario is again at it, peddling his bullshit.
+
+[567] Build more broken stuff seems to be the endgame of "move fast and break things". Like PCC building empty cities, numbers go up I guess. What a world. I want something else entirely but lots of people seem to be fine with this model.
+
+[568] I this a similar thing? Apple web signin doesn't let you easily choose SMS 2FA; you have to click "I can't get to my devices right now" first before you can send yourself a text message. I always resent them for making me lie, because although my devices ARE nearby (ish), my phone is always, like RIGHT THERE.
+
+[569] How can those be used to restrict a certain subprocess to only write in a certain directory?
+
+[570] There's a difference between informal expectations and requirements. We don't have indentured servitude in the US although if an employee does quit right after a paid relocation, a company may try to claw back those expenses. (Not sure there's any real legal backing to that or if it would be worth it for the company to try too hard.)
+
+[571] For something like tests, where I have very specific opinions on how I want them written, I have a simple doc (tests.md) and I’ll regularly tag Claude with it. Claude writes a bunch of new code and I’ll tell it, “Before I review this code, make sure all tests adhere to the guidance of [MENTION] .md” (you can probably make this a slash command too) I find that if I put these instructions in the system prompt, far down in a conversation that’s used lots of the context window, they will only loosely be followed. But when I tag it in like this, Claude will strongly and thoughtfully follow the guidance and examples I’ve written up about how I want my tests.
+
+[572] Maybe he would have otherwise struggled for 10 hours on that extension.
+
+[573] Anecdotal, but my dad fits this grouping and he's pretty indifferent. He asks Claude questions, but hasn't incorporated agents for work. He likes it as a better search, but doesn't have a lot of care or opinion in either direction with it. It's a very healthy take IMO.
+
+[574] I agree, but it seems like if we can tell the AI "follow these requirements and use this architecture to make these features", we're a small step away from letting the AI choose the requirements, the architecture and the features. And even if it's not 100% autonomous, I don't see how companies will still need the same number of employees. If you're the lead $role, you'll likely stay, but what would be the use of anyone else?
+
+[575] Nah, TFA states it very well: > The jobs disappearing are the ones where the work product is code written to spec. The jobs growing are the ones where the work product is judgment about what code should exist. AI is happy to follow instructions, no matter how stupid, unoptimal or unnecessary those are. To be successful, you need someone to understand the details and make the decisions. And while that "someone" could be a person that does not go in the details and doesn't understand the code, they would be equivalent of non-technical CEO - sure, those exist, but they have a much harder time creating successful products.
+
+[576] A bunch of these should be enforce with linting, that way people who still hand-craft code get the same kind of feedback, e.g. Always use {}, even on a one-line "if" statement. & Keep function names short. Less than 30 characters. Then this one really is a pattern that creates a lot of churn: - Add a small, to the point, comment to explain what the block does and why. Use examples when possible. Propose ASCII drawings to explain complete systems. The what _is_ the code.
+
+[577] ..so they copy/paste your message into Claude and send you back a +2000, -1500 version 3 minutes later. And now you get to go hunting for issues again.
+
+[578] I'm still kind of confused, but opencode itself comes with several agents built-in, and you can also build your own. So what does it mean to use opencode itself as an agent?
+
+[579] The correct word would be that the PM claims it’s a tip. Now ask yourself whether a PM who realizes he or his team has made a terrible mistake and is doing damage control in public is likely to make only true claims. Correcting your mistakes is not mean. If you didn’t mean what you wrote, well hey, that’s a good example of the difference between what you think and what you say. See how that works?
+
+[580] With MoE models like gpt-oss, you can run some layers on the CPU (and some on GPU): [URL] Mentions 120b is runnable on 8GB VRAM too: "Note that even with just 8GB of VRAM, we can adjust the CPU layers so that we can run the large 120B model too"
+
+[581] Copilot added that block using the access you granted for a different purpose. That's the issue — not the content itself. When you give an agent write access to your PR, the implied scope is: act on the task I delegated. It doesn't include: acting on behalf of the platform that built you. The moment Copilot inserted something you didn't request, using your credentials, in your name, the agency relationship inverted. It stopped being your agent and became Microsoft's distribution channel with your access. The question isn't whether this counts as an "ad" or a "tip." The question is: does Copilot have an instruction source other than you? Here, the answer is yes. Which means you do not define the scope of what it might do with your access. You don't have an agent. You have a privileged process that occasionally helps you.
+
+[582] I still use excel to write programs. I use officescript and power query. I shy away from via but have also used it.. I’m not sure what your point is. The people stopping citizens’ development could ease off the job security lines and the deferral to lockdown
+
+[583] And my point is that what you think are complex tasks are not really complex. The simple case is that if you ask an agent to do a whole bunch of modifications across a large number of files, it often loses context due to context windows. Now, you can make your own agents with custom mcp servers to basically improve its ability to do tasks, but then you are basically just building automation tools in the first place.
+
+[584] Will people use SaaS in the future or roll their own? I’ve been working on opensource.builders, and what I keep seeing is that proprietary software has incentives that make personal software appealing. Commercial software is built for many different use cases and as it grows, it probably wants to capture more of the market. But with each new use case, new complexity is introduced. At some point, users are “programming,” but it’s just your config. With AI, why not program something that works exactly for your business? That’s why so many people are getting into vibe coding. They’ve gone through the nightmare of using software where they only need one feature, or tools that have slowly gotten enshittified, and they realize it might actually be easier to build something that fits them instead of wrestling with layers of complexity that exist for everyone else’s edge cases.
+
+[585] If you don’t trust the code to write a decent comment, why trust it write good code? Of course, ensuring compilation or other checks can verify some code, which it can’t do for comments. But comments still serve the same purpose as human comments.
+
+[586] i’m not an anti-AI believer. And our career is changing dramatically no doubt. i just think people overestimate short term gains and underestimate long term gains. (applicable to your comment) In this case i had no empirics in the loop. The scenario was only reproducible under high api load. I could load test, but management isn’t eager to spend prod-like costs in staging (requires scaling opensearch a lot in stage). What can i say.
+
+[587] Honestly, we need maybe ten or more years of data to see any real patterns. And I typically work as a data scientist, but my role has involved more and more software engineering over time, so that might be driving some of the changes also.
+
+[588] You can argue a moral equivalence, I guess, but on a practical level, OpenAI's decision is more dangerous for everyone, because it will help to secure Trump as a dictator.
+
+[589] (posting this here on the off chance someone makes this instead of me so I can just use their version instead)
+
+[590] One thing I’ve noticed building a small “use it and leave” tool is that the models tend to self-select into roles. For me, Codex ended up being the reliable executor for actual logic and glue code, while Claude Code (especially the frontend design skill) was much better at overall UI structure, spacing, and interaction flow. I stopped trying to make one model do everything and just let them do what they seemed naturally good at. This only worked because the project was tiny and mostly stateless — once scope or dependencies grow, the coordination cost goes up fast. Curious if others have seen a similar split in practice, or if this is just project-type dependent.
+
+[591] I've come recently across arxiv 2604.20911 which claims "do" rules persist much better then "don't" rules.
+
+[592] Microsoft strikes again, as expected. Now users will need additional scripts to clean up more MS junk.
+
+[593] I think it might be more about the fact that he has free and unlimited access to Opus =)
+
+[594] It’s a bad look these days IMO to say you have no real classical training but you picked up an LLM and now you think you know what you’re doing (for a job interview). In the past, people without formal training had to learn things the hard way and projects were proof enough that they understood the fundamentals, but now there is no way to reasonably distinguish between such people and a heavy LLM augmented user. In our company we will likely place more importance now on full four year CS degrees as a signaling mechanism of candidate quality. Keep it a hobby and build stuff you like.
+
+[595] Well it's a transitional methodology during the early stages of a major shift in software engineering. Just look at what almost everyone is complaining about with AI coding, and then the inadequacy of their proposed solutions - this is just begging for new tooling that we'll probably consider obvious in a few years.
+
+[596] They've been like that for a while actually, I think at least since the big hype around ChatGPT 4.5 (or was it 5?) and that underwhelming, lukewarm, oversanitised presentation by Altman and his team.
+
+[597] I tried scripts but got blocked. I used wget to download tthem
+
+[598] The 27x multiplier on Opus is the tell. That is not a pricing model designed for broad adoption, it's a price signal that says 'use the cheaper model.' The problem is that once users start self-censoring which model they reach for based on cost anxiety, you've degraded the product experience in a way that's invisible in the metrics but very visible in churn. Flat subscriptions had one big advantage: zero cognitive overhead per request. That's worth more than people admit.
+
+[599] This feels like a pretty negative take on what seems like impactful technology that is not going away, and will (and already has had) big impacts on how people work and build. Do you completely reject the idea of using them, ever? Do they have absolutely 0 utility for you?
+
+[600] My point is more that they won’t need new training data to extrapolate to new problems, especially if that new problem is just a new syntax or API. Put the whole shebang into the context. Done. Yes, you need super long context for this, or just pretty good search over it, but I think this is likely to become a solved problem.

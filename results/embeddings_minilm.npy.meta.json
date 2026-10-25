@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "artifact": "embeddings_minilm.npy",
+  "artifact_sha256": "38b5c2118800a971a350bec2a0982447470392482a5af27f3a4724e16b087016",
+  "corpus_sha256": "2d56ec2385242f3e7a6f6cbfc34e6e6681b7908f0701f4d45d38cb72ef267fdd",
+  "n_comments": 1014,
+  "config": {
+    "model_id": "all-MiniLM-L6-v2",
+    "kind": "sentence_embeddings",
+    "normalize_embeddings": false,
+    "text_preprocessing": "cleaned_body_unchanged"
+  },
+  "model_revision": null,
+  "origin": "adopted_existing_cache",
+  "recorded_at_utc": "2026-10-25T06:03:38.850947+00:00",
+  "evidence": {
+    "review_date": "2026-10-24",
+    "source_branch": "ran-fukazawa",
+    "source_commit": "b789106",
+    "exact_fixed_input_sha256": "4d5ec8b30c59348e41236a6cf15cf792b66a896d5c54cddd168e7addbebc6fd4",
+    "checks": [
+      "all 1014 unique IDs and order verified",
+      "input text unchanged from fixed cleaned snapshot",
+      "cache values and structure verified"
+    ],
+    "limitations": "Original encoder/model revision was not recorded. The model configuration is inherited from supplied notebook code, not independently proved by model re-inference."
+  }
+}

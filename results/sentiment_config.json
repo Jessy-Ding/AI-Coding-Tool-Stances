@@ -1,0 +1,29 @@
+{
+  "n_reference": 534,
+  "class_counts": {
+    "Concern": 197,
+    "Benefit": 106,
+    "Mixed": 60,
+    "Neutral": 171
+  },
+  "vader_threshold": 0.05,
+  "tau": 0.3,
+  "go_model": "SamLowe/roberta-base-go_emotions",
+  "n_splits": 4,
+  "cv_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "lr_C": 1.0,
+  "boot_B": 2000,
+  "supervised_macro_f1_by_seed": {
+    "0": 0.4474,
+    "1": 0.4574,
+    "2": 0.4304,
+    "3": 0.4504,
+    "4": 0.4486
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-22",
+  "n_comments": 1014,
+  "n_missing_labels": 0,
+  "reviewers": {
+    "A": "Claude Sonnet 5.5, medium effort, fresh chat",
+    "B": "Claude Sonnet 5.5, medium effort, separate fresh chat"
+  },
+  "instructions_sha1": "c7b5cb6f61",
+  "batch_size": 50,
+  "shuffle_seed": 11,
+  "agreement": 0.9043,
+  "kappa": 0.87,
+  "kappa_ci": [
+    0.844,
+    0.894
+  ],
+  "relevance_only_kappa": 0.9035,
+  "relevant_by_both": 584,
+  "agreed_relevant": 534,
+  "agreed_relevant_by_class": {
+    "Concern": 197,
+    "Neutral": 171,
+    "Benefit": 106,
+    "Mixed": 60
+  }
+}
