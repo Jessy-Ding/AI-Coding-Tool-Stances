@@ -1,0 +1,127 @@
+You are labeling Hacker News comments for a research project on generative AI in software development.
+Label each comment with exactly ONE label, judging only the comment text shown.
+
+Some comments begin with ">" followed by text quoted from another person's comment; judge the commenter's own words, and do not treat the quoted text as the commenter's opinion. Placeholders such as [URL] or [CODE_BLOCK] stand for removed links or code.
+
+RELEVANCE RULE (strict): a comment is relevant only if it makes a claim, observation, or question about using generative AI/LLMs in software development work: writing, reviewing, debugging or deploying code; developer tools and workflows; developer jobs, careers or skills; or the cost/practicalities of running models for that work. General statements about LLM intelligence, accuracy on non-programming questions, AI company business or politics, or society are Irrelevant, even if clearly positive or negative. Merely naming an AI product is not enough.
+
+Labels:
+Concern: states or clearly implies a negative judgment or risk of generative AI for developer work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit.
+Benefit: states or clearly implies a positive judgment for developer work (productivity, speed, quality, capability), with no substantive concern.
+Mixed: both a substantive benefit and a substantive concern for developer work.
+Neutral: relevant to developer work, but only describes a tool, setup, workflow or technical fact, without a positive or negative judgment of its impact.
+Irrelevant: not relevant under the rule above.
+
+A judgment label (Concern/Benefit/Mixed) requires the judgment to be stated or clearly implied by the wording, not just inferred from the fact that someone uses a tool.
+
+Examples (invented):
+"LLMs are just autocomplete with good marketing." -> Irrelevant
+"ChatGPT gave me the wrong football champion." -> Irrelevant
+"Cursor's agent keeps rewriting files I didn't ask about, so I review every diff twice." -> Concern
+"Codex cut my migration from two days to three hours." -> Benefit
+"Copilot writes boilerplate fast, but it has introduced two bugs I only caught in prod." -> Mixed
+"I use Claude Code to scaffold tests and then edit them by hand." -> Neutral
+
+Output ONLY one line per comment in the form: number,label
+(for example: 1,Concern). No explanations, no extra text, and do not skip any comment.
+
+Comments:
+[701] If observing was as good as doing, experience would mean nothing. Thinking through the issue, instead of having the solve presented to you, is the part where you exercise your mental muscles. A good parallel is martial arts. You can watch it all you want, but you'll never be skilled unless you actually do it.
+
+[702] This really isn't an all or nothing sort of situation. Many of the AI players have a proven record of simply not following existing norms. Until there is a consumer oriented player who is not presuming that training on my private data and ideas is permitted it only makes sense to do some stuff things locally. Beyond that many of the companies providing AI have either weird limits or limitations that interrupt me. I just know as an individual or a fledgling company I am simply not big enough to fight some of these players and win, and the compliance around companies running AI transparently is too new for me to rely on so the rules of engagement are all over the place. Also don't forget in a few years when the dust settles that company with that policy you like is highly likely to be consumed by a company who may not share the same ethics but your data is still held by them. Why take a chance?
+
+[703] 20 or 30 years ago, programming was reserved for people who were truly devoted to it, even when the work was a nightmare of difficulty. Now, when I talk to programmers in their 20s and 30s and ask which program they first fell in love with, there's usually no answer. I'm glad they've stopped pretending otherwise.
+
+[704] >would you prefer to scream into the void and not get any response at all? At this point, yes. What has false platitudes done except cause more in-fighting? >an open line of communication with the responsible people And here's how the in-fighting begins. I'm not falling for the "they responded on social media. They're just like us!" anymore. I don't want words, I want actions. Tired of playing whack a mole. >you would rather not hear anything, or get word-salad legalese that doesnt mean anything? Hearing nothing doesn't waste my time.
+
+[705] I have in many cases had better results with the 20b model, over the 120b model. Mostly because it is faster and I can iterate prompts quicker to choerce it to follow instructions.
+
+[706] My other 2c: There are Engineers who are concerned by the long-term consequences of their work e.g. maintainability. In real engineering disciplines, the Engineer is accountable for their work. If a bridge you signed off collapses, you're accountable and if it turns out you were negligent you'll face jail time. In Software, that might be a program in a car. The Engineering mindset embodies these principles regardless of regulatory constraints. The Engineer needs to keep in mind those who'll be using their constructions. With Agentic Vibecoding, I can never get confident that the resulting software will behave according to specs. I'm worried that it'll scewover the user, the client, and all stakeholders. I can't accept half-assed work just because it saved me 2 days of typing. I don't make stuff just for the sake of making stuff otherwise it would just be a hobby, and in my hobbies I don't need to care about anything, but I can't in good conscience push shit and slop down other people's throats.
+
+[707] > But I think hackers and garage coders see the value of “vibing” That's a massive generalization.
+
+[708] For new folks, you can get a local code agent running on your Mac like this: 1. $ npm install -g [MENTION] /codex 2. $ brew install ollama; ollama serve 3. $ ollama pull gpt-oss:20b 4. $ codex --oss -m gpt-oss:20b This runs locally without Internet. Idk if there’s telemetry for codex, but you should be able to turn that off if so. You need an M1 Mac or better with at least 24GB of GPU memory. The model is pretty big, about 16GB of disk space in ~/.ollama Be careful - the 120b model is 1.5× better than this 20b variant, but takes 5× higher requirements.
+
+[709] I don't think you fully understood the purpose of the project. He wanted an end product (the bookshelf app) that he had been putting off due to the time commitment. He did not say he wanted to learn about how to program in general, nor did he even say he liked programming. People care about results and the end product. If you like to program as a hobby, LLMs in no way stop you from doing this. At the end of the day, people with your viewpoint fall short of convincing people against using AI because you are being extremely condescending to the desires of regular people. Also, it is quite ironic that you attempted to make a point about him not reading all 500 books on his bookshelf, yet you don't seem to have read (or understood) the opening section of the post.
+
+[710] IME that simply doesn't work in professional environments. People will either misrepresent the failure as a success or find someone else to pin the blame on. Others won't bother taking the time to understand what actually happened because they're too busy and often simply don't care. And if it's nominally your responsibility to keep something up, running, and stable then you're a very likely scapegoat if it fails. Which is probably why people are throwing stuff that doesn't work at you in the first place. Trying to solve the problem through politics is highly unlikely to work because if you were any good at politics you wouldn't have been in that situation in the first place.
+
+[711] I used pg vector chunking on paragraphs. For the answers I saved in a flat text file and then parsed to what I needed. For parsing and vectorizing of the GCP docs I used a Python script. For reading each quiz question, getting a text embedding and submitting to an LLM, I used Spring AI. It was all roll your own. But like I stated in my original post I deleted it without backup or vcs. It was the wrong directory that I deleted. Rookie mistake for which I know better.
+
+[712] Me, personally, I have an active dislike for windows and I announce it broadly. But I may be weird :)
+
+[713] >Typing the code myself forces me to slow down, which means I'm more likely to detect hallucinations or bad design choices the LLM might have made. I think this depends on your level of expertise with the task. If I'm writing a language I am extremely familiar with and so second nature to me, for example SQL then I can instantly read llm code. But if a new language or a new piece of software then llm generating huge amounts of code can make it difficult to improve yourself and also manage the quality.
+
+[714] Brown dogs chase cars != all dogs chase cars. And especially, != black dogs chase cars. 80s hobbiest programmers are GenX, and maybe most execs are GenX, but that doesn’t mean both groups share the same opinions.
+
+[715] > Is it maintainable? Well it's AI that's going to maintain it. That's what's currently not possible, it might work in a small webapp or similar. But in a large system, it absolutely falls apart when having to maintain it. Sure, it can fix a bug, but it doesn't understand the side effects it creates with the fix, yet. Maybe in the future that will also be possible. I do agree with you about business/management not caring about long term impacts if short term gains are possible.
+
+[716] Yup, that's what I do to, although like I say I mostly write my code in the car. I work on things all over Scotland so quite often I'm spending six hours driving to do a ten minute repair, and it is *great*. No, you can't phone me, I'm driving. No, I can't just jump on your teams call real quick, I'm driving? Email? No, driving. It is *great*.
+
+[717] claude code easily uses 10+GB in single session :) 1Gb sounds very efficient by comparison
+
+[718] I don’t work in SWE so I am just reacting to the claims that LLMs 10x productivity and are leading to mass layoff in the industry. In that context the 6-12% productivity gain at a company “all in” on AI didn’t seem impressive. LMMs can be amazing tools, but I still don’t think these studies back up the claims being made by frontier labs. And I think the 6-12% measure reports is from a 2025 not 2024 study?
+
+[719] And why are they so “threatened”? Are they in the Core AI Org?
+
+[720] Correcting my mistakes isn't mean but... > In the quantum multiverse which contains all physically realizable possibilities, that isn't one of them. Or > See how that works? These are. You can be sarcastic as much as you want to be but I can't? And again, I really don't understand why are you so mean about this. I read some of your other comments and many of them are unnecessarily mean. Please be nice.
+
+[721] I had some 3x request that I did the math for fun on long running task, and at API price it would have been ~$260 that the in/out and cache. All that for $0.12.
+
+[722] Everything is contained in unit tests, so it is really easy to check a small change and get the results for the same dataset. I have had put the agents in a small feedback loop - but limited to ~5 iterations, since I do not want to burn through my credits. Honestly, I think putting it in a loop for a case like this does not show the "intelligence" part of AI, it makes it more of a more-sophisticated random walk.
+
+[723] Don't let perfect be the enemy of good. So many people's lives would be better if 90% of their daily tasks could be automated by LLMs, letting them spend more time doing the hard 10% properly.
+
+[724] mate nobody wants unwarranted tips. have you guys lost your mind
+
+[725] That's a lot of context for not much content. I ussually start with something like: - Prefer documentation as code - Comment why, not what - Document public APIs - Readability is paramount That usually gets me 80% there; rest is covered by the linter. I'm mostly just missing it explaining previous state too much, especially when making edits to plans, but I have not found good wording for that yet.
+
+[726] Tips don’t include links to unassociated paid products. Call it a promotion if you prefer, it’s still an unsolicited funnel
+
+[727] > I think this just speaks to the necessity of rigor during the interview process. That gets expensive, fast. There's just so much to cover already, between communication skills, programming skills, debugging skills, architecture / "whiteboarding problems", data structures and algorithms, general problem solving ("interview problems"). A job interview can never be a fully rigorous test of someone's actual skills. Most don't cover even a fraction of that stuff already. > I'd argue that many, if not most, teams operate in limited domains. It depends what you consider yourself responsible for. If you think of your job (or your team's job) as shipping features X, Y and Z within this react based web app, then sure - you operate in a limited domain. But if your job is "solve the user's actual problems" then things can get pretty broad, pretty fast. Sometimes you write code. Sometimes you're debugging a hard problem. Or talking to the users. Or identifying and tracking down a performance regression. Or writing an issue for a bug in 3rd party code. Or trawling through MDN to figure out a workaround to some browser nonsense. Or writing reliable tests, or CI/CD systems. And so on. Its only really junior engineers who have the luxury of a limited scope.
+
+[728] I think it's a bit too detailed, especially with the linting. To me when I code by hand, I never use {} after an if statement if it's one-line, it's just faster, look cleaner to me.
+
+[729] I just use my AMD Framework 13 and 24GB M4 Mac mini. They run gpt-oss models, but only the 20b fits on the mini.
+
+[730] It’s not hard to afford Bay Area rent if one partner is still employed in tech, especially if they are older and have savings or home equity to cash in on. The article you linked to seems to say only that employers have been unsuccessful at enforcing 100% in-office work. It does not say that people have been successful at keeping their 100% remote jobs in other states and far-off locations. Overall, we seem to be reaching a compromise where many are forced to live within commuting distance of their office but aren’t necessarily there every day. This compromise is what is pushing up rents from what I am seeing among my network. In other words, “remote” and “hybrid” are not at all the same but you are using the terms interchangeably. You can’t live in Idaho and commute to SF three days a week without major inconvenience and expense. Maybe you aren’t aware, but house prices skyrocketed in many locations (like Idaho and Florida) during the pandemic because of an exodus of Californians who were told that they could keep their high-paying jobs and live almost anywhere. The tide has reversed now. As for interviews, I have read multiple Hacker News comments from people saying that their solution to rampant AI cheating has been to make interviews in-person again. So I’m not convinced that you’re right about that either…
+
+[731] > They glaringly cheat during interviews How so? I am curious what cheating you are experiencing and how you detect it.
+
+[732] Thank you for writing exactly why people who complain about LLMs making it harder to understand what’s going on are so off. Nothing helps more than asking LLMs to tell you exactly what’s going on! They are insanely good at that. I wrote the plugin system in my product, but many people added to it over a decade and today I have only high level knowledge of it. But if I need to know something about a very specific part of it, I ask Claude and now I know exactly what I needed to know. I could even write the code by hand now, and sometimes I do for the fun of it, but Claude has just explained to me, so it also knows exactly how to do it so why not let it do it?? I can understand as much as I need to by reading the code , asking questions, carefully analyzing the tests, much more than I would if I had needed to focus on every single detail that is irrelevant to the task. Sometimes I even do some minor refactoring just to try and feel like I’m “inside” the code as I used to. But I know I will likely be out of the loop again in 3 or 4 years, as I just can’t remember everything I ever did. But now I have a LLM ready to help me get into it again whenever needed again.
+
+[733] How it looks like Claude agent is written by Claude...
+
+[734] Has the developer tooling been fixed? Doesn't it use an ephemeral environment? How do editors/LSPs know where to get dependency information?
+
+[735] Inference cost for leading models and more complex tasks is high. However, inference cost for a stationary model and task has dropped drastically. [URL] for example shows this to be true. The report from OpenRouter [URL] also makes the same observation.
+
+[736] I will say that yes, sadly, I have browsed through code written by people, and sadly also have browsed through code written by LLMs. Who do you suppose wrote the code the LLM was trained on? Divinity? I'm being tongue and cheek, but as someone who uses these things extensively in work and personal projects, I want to point out that it's new or novel that generating lots of plausible code is now vastly cheaper than it once was, so the scales are quite different. And yes, slop is an apt moniker for something that requires lots of careful prompting and configuration and guardrails (which is extremely sensitive to small changes in these initial conditions in ways that can be fairly nonobvious) to produce something that will in most cases read at least a little bit worse than if a human had written it. And it will still go off the rails sometimes! To be clear I don't really agree that typing out the code generated by LLMs is a reasonable counterweight, it largely defeats the purpose. I agree that at a certain point you have to treat parts of your code base like a black box and enforce modularity. But this is still nontrivial, especially in more specialized domains with lots of nuance
+
+[737] I agree with that. Two things: 1. People using the word "advertisement" when commenting on this situation aren't necessarily saying that's what's happening, and they may find these tips/ads distasteful anyway (I know I do). 2. Even if someone isn't literally paying Microsoft to insert these tips/ads, promoting third parties which are themselves Microsoft customers still benefits Microsoft.
+
+[738] It's easier to skim pseudocode than it is to reason about complex logic. When I say pseudocode I'm talking very high level but structured explanations, and less the sort of traditional pseudocode you'd imagine which is basically just a generalization over syntax.
+
+[739] > Customers who think only about themselves and noone else. When was this ever different? And do you expect it to ever change?
+
+[740] As time goes on, I become more and more convinced of this also. Also fits in with how many of us already learn via feedback loops - just now it's an LLM instead of a human giving you that feedback.
+
+[741] I don’t know it feels like some og programmers would say the same thing about people who can’t program machine language Code quality is only going to get better and to be perfectly honest learning how to get the llm to generate quality output is IMO time much better spent vs some misguided attempt to do something by hand — the prompting is the better skill to develop at this point and if you’re worried about atrophy it’s probably your least developed skill Instead I focus on reading the plan and making sure I understand it, opening up a second session for second opinions or questions if I have gem This obviously depends on where in the stack you live but code quality is accelerating at a significant rate - decision making not as much and it’s where your value is imo
+
+[742] I've been thinking a lot about the fact that so much of our software has become engagement driven. E.g. Duolingo isn't optimized for learning a language, Facebook isn't optimized for connecting with your friends and family. I wonder if AI coding tools might get out of this for some cases at least. Make an app that is clearly derivative but actually is optimized to do the thing it actually is supposed to do. Harder with network effect apps but might be possible for others.
+
+[743] My experience is that success with AI seems to be directly influenced by what technologies were employed. IA cannot learn further than its own context window when dealing with technologies it has not seen before (like an internally-developed framework). It does a good job on React, but it does a very poor job on a hand-rolled ORM. For small greenfield stuff and throwaway code though, its generally very useful. For bigger projects, seems to be i tend to have more success with it mocking stuff, populating structures with test data and combing through logs to identify bottlenecks and opportunities for improvement when i've exhausted my tricks.
+
+[744] This does not look like random chance. It's a pattern of behavior.
+
+[745] Yes, that's an excellent framing of where we're at and the role that LLM generated software is excelling in. Custom software has been out of reach for many people who would benefit from it due to requiring either a lot of money to pay someone to build it or a lot of time to learn how to build it yourself and execute on that process. Right now you can essentially use services like Claude as a custom software "app store", although I'd really call it a service, where you can say "I'd like an app that does X" and depending on the scope you can get that app as a Claude Artifact in a few minutes or, if you're familiar with software development and build/deployment processes, in a few hours to days as a more traditional software artifact which you can host somewhere or install locally. Google is working hard to make this even more achievable for non-developers with Google AI Studio [URL] and Firebase Studio [URL]
+
+[746] It is somewhat amusing that, looking back, my most informative and factually correct comments get downvoted. What gets the most upvotes is agreeing with popular opinion.
+
+[747] If you do, damn bro I played around with renting H200s and coding with aider and gpt-oss 120b. It was impressive but not at the level of claude. I decided buying $30k worth of tokens made far more sense than buying 30k worth of one GPU.
+
+[748] How do you mean building things? To be honest, I don't get excited about most products that I'm working on - that is what the money is for. The enjoyment comes mostly from technological problem solving.
+
+[749] It's nice that you believe the goal most Ai code is striving for it "generataing quality code".
+
+[750] You should read my other comment - I did check that the test was actually checking the logic, so I guess I did some level of review with it.

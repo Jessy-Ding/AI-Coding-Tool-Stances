@@ -1,0 +1,43 @@
+{
+  "n_comments": 1014,
+  "n_threads": 12,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "seed_final": 42,
+  "lda_ks": [
+    4,
+    6,
+    8,
+    10
+  ],
+  "bt_min_cluster_size": [
+    10,
+    15,
+    20,
+    25
+  ],
+  "bt_min_samples": 5,
+  "min_df": 3,
+  "max_df": 0.5,
+  "embed_model": "all-MiniLM-L6-v2",
+  "min_diversity": 0.8,
+  "lda_k_final": 4,
+  "bt_mcs_final": 25,
+  "lda_k_manual": false,
+  "bt_mcs_manual": false,
+  "versions": {
+    "python": "3.12.5",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "bertopic": "0.17.4",
+    "umap": "0.5.12",
+    "sentence_transformers": "6.2.0"
+  }
+}

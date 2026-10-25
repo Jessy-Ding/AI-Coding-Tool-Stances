@@ -1,0 +1,55 @@
+You are labeling Hacker News comments for a research project on generative AI in software development.
+Label each comment with exactly ONE label, judging only the comment text shown.
+
+Some comments begin with ">" followed by text quoted from another person's comment; judge the commenter's own words, and do not treat the quoted text as the commenter's opinion. Placeholders such as [URL] or [CODE_BLOCK] stand for removed links or code.
+
+RELEVANCE RULE (strict): a comment is relevant only if it makes a claim, observation, or question about using generative AI/LLMs in software development work: writing, reviewing, debugging or deploying code; developer tools and workflows; developer jobs, careers or skills; or the cost/practicalities of running models for that work. General statements about LLM intelligence, accuracy on non-programming questions, AI company business or politics, or society are Irrelevant, even if clearly positive or negative. Merely naming an AI product is not enough.
+
+Labels:
+Concern: states or clearly implies a negative judgment or risk of generative AI for developer work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit.
+Benefit: states or clearly implies a positive judgment for developer work (productivity, speed, quality, capability), with no substantive concern.
+Mixed: both a substantive benefit and a substantive concern for developer work.
+Neutral: relevant to developer work, but only describes a tool, setup, workflow or technical fact, without a positive or negative judgment of its impact.
+Irrelevant: not relevant under the rule above.
+
+A judgment label (Concern/Benefit/Mixed) requires the judgment to be stated or clearly implied by the wording, not just inferred from the fact that someone uses a tool.
+
+Examples (invented):
+"LLMs are just autocomplete with good marketing." -> Irrelevant
+"ChatGPT gave me the wrong football champion." -> Irrelevant
+"Cursor's agent keeps rewriting files I didn't ask about, so I review every diff twice." -> Concern
+"Codex cut my migration from two days to three hours." -> Benefit
+"Copilot writes boilerplate fast, but it has introduced two bugs I only caught in prod." -> Mixed
+"I use Claude Code to scaffold tests and then edit them by hand." -> Neutral
+
+Output ONLY one line per comment in the form: number,label
+(for example: 1,Concern). No explanations, no extra text, and do not skip any comment.
+
+Comments:
+[1001] I created VibePod, which allows you to sandbox the agents in containers and monitor their activities. It also supports OpenCode. [URL]
+
+[1002] As I see it, it's because it didn't want to. Hear me out: let's say that generating a new and better compression algorithm is something that might take a dedicated researcher about a year of their life, and that person is being paid to work on it, in the industry or via a grant. Is there anyone who has been running Claude Code instances for a human-year in a loop with the instruction to try different approaches until it has a better compression algorithm?
+
+[1003] Well, yes, but it was in response to a post mostly waxing lyrical about using rust instead of typescript, so forgive me if I got the wrong impression. Also, that is so far outside my experience that I can’t tell if you are joking. Codex seems to always do exactly what I ask of it, nothing more, and nothing less, and with as many shortcuts as possible.
+
+[1004] > but they only became more important to understand how they worked Agreed. At one point, for this reason, they introduced graphic calculators into the classroom, for example, circa 1990, the TI-81. It became more important to understand how they worked than spend the time to do the calculations. A couple days ago, I wanted to understand how the Contrastive Language-Audio Pretraining model works so I spent 3 hours making data visualizations using Claude Code. [0] Look at the math notation which to me is very intimidating. Nevertheless, being able to visualize the values as animated cells in a grid synced with computation, I immediately grokked how the information was transformed into something that can be used to train a model from audio data -> image data -> 512 embedding. Working through these problems in 3 hours using a coding agent will be analogous to working through calculous and linear algebra problems in 1990 with a graphing calculator. It is still 3 hours of wracking a brain. [0] [URL]
+
+[1005] > the power of smart copy pasting is now also in the hands of non-geeky people Why? they didn't know how to copy before or something? > spin up and manage dozens of juniors Let's not call it a "junior" if one trigger word deep in the filesystem can make it forget it's a programmer and start building Minecraft castles. Your comparison is unfair to anyone with even 1 week of programming experience.
+
+[1006] first hit is always free as they say :) lets hope we can get off of it once they hike the price...
+
+[1007] “The Electric Monk was a labour-saving device, like a dishwasher or a video recorder. Dishwashers washed tedious dishes for you, thus saving you the bother of washing them yourself, video recorders watched tedious television for you, thus saving you the bother of looking at it yourself; Electric Monks believed things for you, thus saving you what was becoming an increasingly onerous task, that of believing all the things the world expected you to believe. Unfortunately” ― Douglas Adams, Dirk Gently's Holistic Detective Agency
+
+[1008] > It reminds of early smart phones when the cell providers pulled away from unlimited data...and then they brought it back in s few years. *cries in Australian that has never had unlimited mobile data ever
+
+[1009] And it didn't really get flawless, did it? All the same objections stand, but the cost is inevitably blowing up for the same kinda jank product.
+
+[1010] The executive class is overwhelmingly Gen-X and that class is very pro-AI.
+
+[1011] I always loved the classic _"Here be dragons"_
+
+[1012] Depends on whether you leverage that interest to motivate you to sharpen your skills so that you're better at your job than your peers. If you're interested but don't do anything with that interest, then you are still in the same boat as the uninterested people.
+
+[1013] I found it’s great for: 1. Exploring new code bases or understanding PRs. 2. Prototyping new ideas. 3. Second opinion on problems and troubleshooting. 4. Rubber ducking. 5. Parallelize rote/boiler plate, while my deep focus is elsewhere. 6. First draft of documentation and reviews. What I don’t understand is how some people can parallelize 5-10 engineering changes at once, and expect to support and maintain that code in the future. The difficulty has always been in support and maintenance, not building something new, and that requires a deeper understanding.
+
+[1014] It’s not about bigco at all in my eyes. At the end of the day, if you want intellectual curiosity and openness, bad-faith dishonesty needs to be weeded out; thought-provoking and honest conversation should be promoted, regardless of where the contributor is employed. The problem isn’t working for Microsoft. The problem is dishonesty. You’re treating the root comment with kid gloves because it’s from a Microsoft employee. Please don’t do that.

@@ -1,0 +1,21 @@
+topic,name,n_labeled,pct_relevant,n_usable,Concern,Benefit,Mixed,Neutral,C_minus_B,lo,hi
+10,Testing and security,30,80,21,52,10,5,33,42.9,14.3,71.4
+11,"Human vs. LLM (creativity, reliability)",30,80,21,57,14,14,14,42.9,9.5,71.4
+14,Vibe coding,30,97,28,50,25,11,14,25.0,-7.1,53.6
+-1,Unassigned,30,83,23,35,13,26,26,21.7,-4.3,47.8
+1,Copilot / GitHub / Microsoft,30,73,20,35,15,15,35,20.0,-10.0,45.0
+7,AI coding assistants and careers,30,93,26,42,23,27,8,19.2,-11.5,50.0
+2,Agents and tooling,30,97,28,25,14,7,54,10.7,-14.3,35.7
+3,"LLMs, work and programming (general)",30,97,28,32,21,11,36,10.7,-17.9,39.3
+5,ChatGPT / Codex apps,30,70,19,32,21,5,42,10.5,-21.1,42.1
+9,MCP servers and tools,30,90,26,12,4,0,85,7.7,-7.7,23.1
+4,Local models and hardware,30,77,18,33,28,6,33,5.6,-27.8,38.9
+18,Claude Code reliability,30,87,24,42,38,8,12,4.2,-33.3,41.7
+15,Context and memory files,30,93,27,11,11,0,78,0.0,-18.5,18.5
+16,VS Code / Copilot extensions,30,90,26,19,19,8,54,0.0,-23.1,23.1
+13,Rust / Zig and compilation,30,90,25,20,28,16,36,-8.0,-32.0,20.0
+12,"Subscriptions, plans, usage limits",30,90,23,17,26,17,39,-8.7,-34.8,17.4
+6,"Languages, compilers, determinism",30,83,23,22,39,4,35,-17.4,-47.8,13.0
+17,Gemini vs. ChatGPT vs. Claude,30,83,22,9,27,32,32,-18.2,-40.9,4.5
+0,Cursor / IDEs / Claude Code,30,87,25,8,32,20,40,-24.0,-48.0,0.0
+8,Model comparisons and Copilot costs,30,93,24,8,38,29,25,-29.2,-54.2,-4.2

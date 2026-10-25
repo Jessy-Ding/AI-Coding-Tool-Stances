@@ -1,0 +1,127 @@
+You are labeling Hacker News comments for a research project on generative AI in software development.
+Label each comment with exactly ONE label, judging only the comment text shown.
+
+Some comments begin with ">" followed by text quoted from another person's comment; judge the commenter's own words, and do not treat the quoted text as the commenter's opinion. Placeholders such as [URL] or [CODE_BLOCK] stand for removed links or code.
+
+RELEVANCE RULE (strict): a comment is relevant only if it makes a claim, observation, or question about using generative AI/LLMs in software development work: writing, reviewing, debugging or deploying code; developer tools and workflows; developer jobs, careers or skills; or the cost/practicalities of running models for that work. General statements about LLM intelligence, accuracy on non-programming questions, AI company business or politics, or society are Irrelevant, even if clearly positive or negative. Merely naming an AI product is not enough.
+
+Labels:
+Concern: states or clearly implies a negative judgment or risk of generative AI for developer work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit.
+Benefit: states or clearly implies a positive judgment for developer work (productivity, speed, quality, capability), with no substantive concern.
+Mixed: both a substantive benefit and a substantive concern for developer work.
+Neutral: relevant to developer work, but only describes a tool, setup, workflow or technical fact, without a positive or negative judgment of its impact.
+Irrelevant: not relevant under the rule above.
+
+A judgment label (Concern/Benefit/Mixed) requires the judgment to be stated or clearly implied by the wording, not just inferred from the fact that someone uses a tool.
+
+Examples (invented):
+"LLMs are just autocomplete with good marketing." -> Irrelevant
+"ChatGPT gave me the wrong football champion." -> Irrelevant
+"Cursor's agent keeps rewriting files I didn't ask about, so I review every diff twice." -> Concern
+"Codex cut my migration from two days to three hours." -> Benefit
+"Copilot writes boilerplate fast, but it has introduced two bugs I only caught in prod." -> Mixed
+"I use Claude Code to scaffold tests and then edit them by hand." -> Neutral
+
+Output ONLY one line per comment in the form: number,label
+(for example: 1,Concern). No explanations, no extra text, and do not skip any comment.
+
+Comments:
+[101] Yeah, I agree, but not knowing what you don't know applies to almost everyone in every skill, not just programming. I acknowledge I have gaps in my knowledge. But it's because of those gaps that I am always trying to supplement my knowledge by studying different data structures, different patterns for solving problems, different algorithms. I don't aim for complete mastery. I aim for basically "what can I add to my bag of problem solving tools." I concede that because the barrier to entry is low, stories similar to your anecdotes are probably quite common in most self-taught programmers. I think this just speaks to the necessity of rigor during the interview process. Like, does the candidate just know how to build features, or do they know how to design fail-proof systems? Also, to clarify, I'm not arguing that self-taught vs CS grad is mutually exclusive to smart/not smart. There are plenty of not-smart self-taught engineers and plenty of smart grads. > In limited domains I'd argue that many, if not most, teams operate in limited domains.
+
+[102] Characterizing it as a "shame tag" is a value judgement I simply don't share, but if that framing is made common them you're definitely asking for people to lie about it.
+
+[103] Sure, now when they are LLM copy-pasters things are going to suddenly improve
+
+[104] I know it's not supposed to understand but it's just so good at faking it, and being right, that at some point we can claim it's 'underdtanding' it. Or you'd have to invent a new word.
+
+[105] That sounds a lot like my experience with claude code. IDK about OpenCode, but claude code is also largely written by LLMs, and you can tell.
+
+[106] It seems like progress is accelerating, not slowing down. ARC AGI 2: [URL] METR: [URL]
+
+[107] I think this characterization misses the feedback loop that exists. The OP is not sitting in a one-way flow of info: [CODE_BLOCK] but rather a the center of a feedback loop: [CODE_BLOCK] Human-is-the-loop, not human-in-the-loop. Each iteration of that loop is fully driven by the human. Human creativity is involved in both directions. I'd argue that anytime we drive an LLM through more than one turn (and/or more than one session) we are really doing a human-is-the-loop thing. The OP's extreme case of begin the only thing editing code is on a spectrum with the other extreme being vibe coding (never looking at output code, but still interacting with that output in some way). Off the spectrum is what I call LLM-vomit. A human one-shots something and puts it out for others to see, suffer and clean up or ignore. This is code that is encountered literally out of context and can only be further improved (if that is even attempted) by approaching it from first principles. Such code is akin to people using LLM to generate an answer delivered to another human. Both flavors (sorry) of LLM-vomit are bad. I can prompt my own LLM to do that, don't do it for me.
+
+[108] Yep. I've worked with a couple of juniors that were acting as poorly working proxies for AI. If I have to review the output anyway, it is easier to eliminate the middleman.
+
+[109] What do you think I'm trying to do, precisely? I'd agree, if my goal was "to be a great and complete coder." I don't. I want just enough to build cool things. Now, that's just me. That being said, I'd also venture to say that your attitude here might be a tad dinosaurish. I like it too, but also, know that to a large extent, especially in the market -- this "quality" that you're striving for here may just not happen.
+
+[110] It's almost impossible to afford the usage-based pricing as a heavy user with multiple max and pro subscriptions. Seems like a bet that same-capability inference will keep getting cheaper on something like a Moore's law curve.
+
+[111] ads usually implied a financial incentive. But that's not always the case. Technically, if I was to praise someone's blog and link to it, that would also be an ad. Ads tend to also imply tangential information shown to you in an undesired area. If this was some tool tip and not embedded in the PR comment, many wouldn't call it an ad.
+
+[112] Because you never truly forget something. If you took effort to generate a rehash of your own mental brain model, first you will recognize it again and thus don't need to relearn everything, and second you already have it in your own brain model, instead of needing to invent it first from someone's else brain model.
+
+[113] just the other week I asked Fable 5 to diagnose the cause of some intermittent latency spikes on an API that queries an OpenSearch cluster at work. I encouraged it to look at the datadog metrics, splunk, the whole works. I let it loose to look at whatever it wanted. End result - 2 hours later it produced a convincing theory with lots of references, and burned a bunch of tokens too of course. just for fun we tried its suggestions and deployed them to prod. Guess what? Didn’t fix the issue. Alas, a human was needed after all. either everyone’s working on toy problems, or they’re working on very cookie-cutter code. I’m really not sure. I DO remain impressed with Fable 5 but the idea that we’ll all be unemployed in 2 years is hilarious delusion. we’re already at the point where many organizations are scaling back some of their AI spend.
+
+[114] I moved out of software things myself and now do things around the home and outside more and more.
+
+[115] this guy has elsewhere in this thread cited "a16z revenue benchmarks" as evidence of productivity. you know, the sector most famous for setting more money on fire faster than anyone in living memory.
+
+[116] I've definitely seen this, I have a theory as to how this kind of thing actually would affect AI predictions since people seem to only focus on the pure-productivity enhancing effects of AI and discounting the fact that a large portion of work was never productive to begin with... [URL]
+
+[117] My 2c: there is a divide, unacknowledged, between developers that care about "code correctness" (or any other quality/science/whatever adjective you like) and those who care about the whole system they are creating. I care about making stuff. "Making stuff" means stuff that I can use. I care about code quality yes, but not to an obsessive degree of "I hate my framework's ORM because of <obscure reason nobody cares about>". So, vibe coding is great, because I know enough to guide the agent away from issues or describe how I want the code to look or be changed. This gets me to my desired effect of "making stuff" much faster, which is why I like it.
+
+[118] I post a lot about it on Bluesky [URL] The container stuff that backs it is built on Dagger [URL] The entire extension and agent framework is in that repo too extensions/vscode and lib/agent I let my agent do whatever because I know exactly what it can and can't do. For example, it can use git, but cannot push, and any git changes are local to its containerized environment and don't get exported back to my filesystem where I do real git work. I could create an envelope where they could push git, and more likely I'll give them something where they can call GitHub ali, that's really more useful anyway
+
+[119] There are fairly popular exceptions to this in the AI world IMO. Pi, for instance.
+
+[120] I searched for "Show HN" for the first time ever and I got the impression that most of the costs associated with the projects could have been avoided by never starting them to begin with. "VibeBrowser", "Financial Database API for Vibe Coders" followed by dozens of self feeding AI projects with barely anyone doing anything that isn't related to AI.
+
+[121] This is like flossing, probably good for you, hardly ever do it.
+
+[122] Codex is using its app server protocol to build a nice client/server separation that I enjoy on top of the predictable Rust performance. You can run a codex instance on machine A and connect the TUI to it from machine B. The same open source core and protocol is shared between the Codex app, VS Code and Xcode.
+
+[123] We trained agents on millions of pages of documentation telling them to write good comments and good code and then we tell them never to write any comments. It’s almost the “we built a robot who loves to play Sonatas and gave it no hands” type of thing.
+
+[124] AI seems so advanced, but I still think it is nowhere near a good programmer. I constantly find AI code, even written by the latest and greatest models to be sloppy. I have to steer it constantly to make the right design choices. So no, I am not overwhelmed by AI.
+
+[125] That alliance costs money. It doesn't bring anything good in return: the USSR (that this alliance was created against) is long gone. Trump is a genius if he somehow manages to kill 2 birds with 1 stone: make OTHER parties of the alliance want to disband the alliance AND get some piece of land with a unique strategic position all to himself/U.S. I think it's Putin who is going to be jealous of Trump, not the other way around.
+
+[126] > to stretch the analogy, I don't believe much is lost "intellectually" by my use of a mech suit, as long as I observe carefully. With all respect, that's nonsense. Absolutely no one gains more than a superficial grasp of a skill just by observing. And even with a good grasp of skills, human boredom is going to atrophy any ability you have to intervene. It's why the SDCs (Tesla, I think) that required the driver to stay alert to take control while the car drove itself were such a danger - after 20+ hours of not having to to anything, the very first time a normal reaction time to an emergency is required, the driver is too slow to take over. If you think you are learning something reviewing the LLM agent's output, try this: choose a new project in a language and framework you have never used, do your usual workflow of reviewing the LLMs PRs, and then the next day try to do a simple project in that new language and framework (that's the test of how much you learned). Compare that result to doing a small project in a new language, and then the next day doing a different small project in that same language. If you're at all honest with yourself, or care whether you atrophy or not, you'd actually run that experiment and control and objectively judge the results.
+
+[127] That’s just the latest position that the goalposts have moved to. They haven’t stopped improving yet, I have no reason to think they’ll stop at the ideation phase. Or any of them, really.
+
+[128] Mine says what I tell engineers: > Write in-code comments that describe _why_ code or a class does what it does, but not _what_ it does. The "what" should be self-evident.
+
+[129] I AM mad, because I just signed up for my private copilot sub. Otoh I do have it at work. I suspect we will start noticing differences there, too, but it all depends on the top users, vs average user since it is now pooled, IF they dont just allow extra usage. Bu that has become more expensive now, so not sure what they will do. I am hopeful that very few actually even use it. In my and surrounding teams, only maybe 1 out of 3 people really use it much.
+
+[130] It's not that I don't enjoy taking notes - I liked to take notes, distill knowledge, make "cheatsheets" outside of class. To this day I still take countless notes when I learn new things, I just find it incredibly distracting to have to take notes during a lecture/class because it doesn't allow me to process the material properly.
+
+[131] > There are not that many novel things to do, I am currently work on embedded / low-level / devtools and there are tons of novel things to do. Perhaps the "programming" skills are not needed as much, but demand for "engineering" is as high as ever. Maybe it's the case in web dev? TFA shows that the number of "web developers" is decreasing strongly.
+
+[132] You have a strange definition of "signal" and "noise". Code completion models can be useful because they output the most probable chain of tokens given a specific input, same as any LLM. There is no "signal" there besides probability. Besides, even those models are fine-tuned to follow best practices, specific language idioms, etc. When we talk about "signal" in the context of general knowledge we refer to information that is meaningful and accurate for a specific context and input. So that if the user asks proof of the Earth being flat, the model doesn't give them false information from a random blog. Of course, LLMs still fall short at this, but post-training is crucial to boost the signal away from the noise. There's nothing inherent in the way LLMs work to make them do this. It is entirely based on the quality of the training data.
+
+[133] > It's like a genie, take care with what you wish for. I used to be stuck with this thought. But I came across this delightful documentation RAG project and got to chat with the devs. Idea was that people can ask natural language questions and they get shown the relevant chunk of docs for that query. They were effectively pleading to a genie if I understood it right. Worse yet, the genie/LLM model kept updating weekly from the cloud platform they were using. But the devs were engineers. They had a sample set of docs and sample set of questions that they knew the intended chunk for. So after model updates they ran the system through this test matrix and used it as feedback for tuning the system prompt. They said they had been doing it for a few months with good results, search remaining capable over time despite model changes. While these agents.md etc. appear to be useful, I'm not sure they're going to be the key for long-term success. Maybe with a model change it becomes much less effective and the previous hours spent on it become wasteful. I think something more verifiable/strict is going to be the secret sauce for llm agents. Engineering. I have heard claude code has decent scaffolding. Haven't gotten the chance to play with it myself though. I liked the headline from some time ago that 'what if LLMs are just another piece of technology'?
+
+[134] didn't say that they didn't! but taste isn't really going to stave off AI
+
+[135] That's why people don't think software engineers as a profession will disappear. It'll just change.
+
+[136] i thought it was implied, guess not. Great programmers wouldn't support or back AI if it couldn't handle complex tasks. AI can handle complex tasks inconsistently when operating on it's own. They can handle complex tasks consistently when pair programming with a human operator.
+
+[137] Programming, as in manually typing the code, is a means to an end. While I do enjoy coding, building things is what was rewarding, not actually laying down brick after brick after brick after brick. I've done that for 10+ years. The fact that I don't have to do that anymore is a relief that cannot be overstated. I only have to check on the code that The Ideal Intern produces while I focus on what actually matters, and that is: Building The Thing. It's all about how you use it and how careful you are with it, and the fact that today there are people IN THE FIELD that still question this baffles me.
+
+[138] Qwen3:32b on MBP M1 Pro 32GB running Asahi linux. Mainly command line for some help with armv8 assembly, and some SoC stuff (this week explaining I2C protocol). I couldnt find any good intro on the web-of-ads. It's not much help with Zig, but then nothing seems to keep up with Zig at the moment. I get a steady stream of tokens, slightly slower than my reading pace, which I find is more than fast enough. In fact I´d only replace with exact same, or maybe M2 + Asahi with enough RAM to run the bigger Qwen3 model. I saw qwen3-coder mentioned here. I didnt know about that one. Anyone got any thoughts on how that compares to qwen3? Will it also fit in 32GB? I'm not interested in agents, or tool integration, and especially wont use anything cloud. I like to own my env. and code top-to-bottom. Having also switched to Kate and Fossil it feels like my perfect dev environment. Currently using an older Ollama, but will switch to llama.cpp now that ollama has pivoted away from offline only. I got llama.cpp installed, but not sure how to reuse my models from ollama, I thought ollama was just a wrapper, but they seems to be different model formats? [edit] be sure to use it powered, linux is a bit battery heavy, but Qwen3 will pull 60W+ and flatten a battery real fast.
+
+[139] in code you do not care enough to read, in experimental code, one off things, tests, reading a codebase with no documentation, re jobs
+
+[140] The claude code application installs a VSCode extension on first run that handles this communication. Seems like OpenCode is lacking this integration.
+
+[141] I think 5% is pretty solid, I am an OpenRouter user myself. Where I got screwed was enabling search on my requests, that jumped up my consumption a lot!
+
+[142] Show HN timing matters more than people think. Monday-Thursday, 9-11am Pacific, is when the front page has the most engaged readers. Weekend posts get less competition but also less engagement.
+
+[143] Engineers also wrote good code before AI. We don't get to pretend that the speed increase of AI only increases the output of quality code - it also allows engineers to send much more crap!
+
+[144] Even when using OpenRouter in Hong Kong, it is still not possible to connect to region-restricted models like Gemini
+
+[145] The harnesses are where most progress is made at the moment. There are some definite differences in the major models as to what kind of code they prefer, but I feel the harnesses make the biggest difference. Copilot + Sonnet is a complete idiot at times, while Claude Code + Sonnet is pretty good.
+
+[146] Yes, this is my experience as well. At some point you would be better off find something written by a human, because AI would just take you in circles.
+
+[147] I still cannot make AI do anything with quality higher than the function level. I've been using it a lot to write some more complex functions and SQL with a quality level that I find good, but anything higher order and it's a complete clusterfuck. Cannot comprehend this world where people say they are building entire companies and whole products with it.
+
+[148] It was going to happen regardless due to the nature of enshittification. If they really wanted to stop people using 100M tokens a day, they could've prevented it years ago.
+
+[149] Sorry, perhaps I should have been clearer. They don't grow completely out of making bugs (although they do tend to make fewer over time), they grow out of making solutions that look right but don't actually solve the problem. This is because they understand the problem space better over time.
+
+[150] I don't see it. 1, "software engineer" or even "programmer" is not becoming a device is it? 2, those are devices that operate for specific purposes. This is a general purpose autocomplete, and therefore if you support his logic you should also say now with LLMs "writer stopped being a job title", "assistant stopped being a job title", "teacher stopped being a job title", "manager stopped being a job title", ...... 3, result of their calculation is deterministic and only depends on their wiring, not original work of humans. Imagine if calculators started to degrade when humans completely stopped doing maths by hand;)

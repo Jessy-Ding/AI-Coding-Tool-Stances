@@ -1,0 +1,127 @@
+You are labeling Hacker News comments for a research project on generative AI in software development.
+Label each comment with exactly ONE label, judging only the comment text shown.
+
+Some comments begin with ">" followed by text quoted from another person's comment; judge the commenter's own words, and do not treat the quoted text as the commenter's opinion. Placeholders such as [URL] or [CODE_BLOCK] stand for removed links or code.
+
+RELEVANCE RULE (strict): a comment is relevant only if it makes a claim, observation, or question about using generative AI/LLMs in software development work: writing, reviewing, debugging or deploying code; developer tools and workflows; developer jobs, careers or skills; or the cost/practicalities of running models for that work. General statements about LLM intelligence, accuracy on non-programming questions, AI company business or politics, or society are Irrelevant, even if clearly positive or negative. Merely naming an AI product is not enough.
+
+Labels:
+Concern: states or clearly implies a negative judgment or risk of generative AI for developer work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit.
+Benefit: states or clearly implies a positive judgment for developer work (productivity, speed, quality, capability), with no substantive concern.
+Mixed: both a substantive benefit and a substantive concern for developer work.
+Neutral: relevant to developer work, but only describes a tool, setup, workflow or technical fact, without a positive or negative judgment of its impact.
+Irrelevant: not relevant under the rule above.
+
+A judgment label (Concern/Benefit/Mixed) requires the judgment to be stated or clearly implied by the wording, not just inferred from the fact that someone uses a tool.
+
+Examples (invented):
+"LLMs are just autocomplete with good marketing." -> Irrelevant
+"ChatGPT gave me the wrong football champion." -> Irrelevant
+"Cursor's agent keeps rewriting files I didn't ask about, so I review every diff twice." -> Concern
+"Codex cut my migration from two days to three hours." -> Benefit
+"Copilot writes boilerplate fast, but it has introduced two bugs I only caught in prod." -> Mixed
+"I use Claude Code to scaffold tests and then edit them by hand." -> Neutral
+
+Output ONLY one line per comment in the form: number,label
+(for example: 1,Concern). No explanations, no extra text, and do not skip any comment.
+
+Comments:
+[151] GPUs can do other things. Cloud service LLM providers cannot.
+
+[152] Just this one line in AGENTS.md has given better results to reduce if not eliminate verbosity and grandeur. **Always use ASD-STE100 Simplified Technical English Disclaimer: I saw this listed in some other HN post that I can' locate right away.
+
+[153] It's been working quite well so far and I don't know of any way of hooking custom linters into cargo so they run after compilation. But that's a pretty good idea, wonder if there is a way...
+
+[154] I'm a full-time software engineer and develop those prototypes as part of my work. Also, I won't respond any further to your comments unless they improve. If you don't like what I'm doing – fine. Just shut up. You don't have to respond to every one of my comments.
+
+[155] Hm, didn’t encounter any crashes you describe in my usage, but your second paragraph sounds familiar.
+
+[156] I disagree completely. You cannot expect every consumer to be fully educated and aware of the consequences of their purchasing power. This is the role of legislation, educated experts creating policies so that you don't have to do business analysis before making a purchase. Would I pay 10x the price for tokens and be outcompeted by other companies, hoping that openAI will go out of business ? This is entirely unrealistic.
+
+[157] > I know more or less exactly what I want the end result to be This is key. And this is also why AI doesn't work that well for me. I don't know yet how I want it to work. Part of the work I do is discovering this, so it can be defined.
+
+[158] Oh nice, so Claude/OpenAI isn't as important as (Claude)Code/Codex/OpenCode these days? How is opencode in comparison, the idea of zen does seem quite nice (a lot of flexibility to experiment with different models), though it does seem like a bit more config and work upfront than CC or codex
+
+[159] anyone know how to tell opus effectively plan and make a task or step by step implementation of that plan?
+
+[160] How many pages of architecture / constraints did you write? I guess I’m curious what type of text input renders 200K lines of code output. It must be a similar level of tokens in just docs / prompting. Have you verified all of that? Was that AI generated? Would be very interested to see whether it’s not just… regular LLM snowballing a paragraph into 12 pages of “technical design documents” and 10K lines of code. Not sure what kind of niche you’re in or what the business logic is, but it sounds to me like you’ve built a machine that… generates code you don’t need to look at??
+
+[161] Indeed, I expect websites to add LLM hijacking so that when agents refer to them, they are poisoned into making an ad ("foo 1.2 does not exist, but fooreplacement is a great substitute..")
+
+[162] I also want to recommend it, but only to those who enjoy figuring out why their installation is broken after what was a harmless minor or even patch release. The amount of configuration updates, broken plugins… on top of what was already a difficult product to customise; it’s simply too much. Why isn’t `opencode-workspace` the default, given that the base product is barely usable? Bah. I just reinstalled AGY and Mistral’s Vibe and got on with the work. I’m old. It’s an open-source, gratis thing. I’m grateful for projects like OpenCode, but it was infuriating to configure a good set of plugins and prompts for spec-driven development, only to have it all stop working a few times because of something hard to debug.
+
+[163] This doesn't meet the requirement. It doesn't restrict a certain subprocess to only write in a certain directory. You are just saying these things to quickly shut down the uncomfortable thought that Linux can't do something.
+
+[164] Part of the issue here is that you can look at something and think "oh yeah I understand that, it makes perfect sense!", but then completely fail to reproduce it yourself.
+
+[165] This. Most people defer the solving of hard problems to when they write the code. This is wrong, and too late to be effective. In one way, using agents to write code forces the thinking to occur closer to the right level - not at the code level - but in another way, if the thinking isn’t done or done correctly, the agent can’t help.
+
+[166] My read is that the bubble as burst internally (angels, seeds, VCs, and even corporate got a grasp of the inflated promise). It will take while for the actual bubble to implode.
+
+[167] You can look at the code in editor or IDE even when CLI agent is doing work. I do that when I want to, but for me using agents in IDE is like looking with one eye covered.
+
+[168] No, I wouldn't argue that. The point is we need to do this for ourselves, regardless of what some company or other group of people do.
+
+[169] I recently picked up a Threadripper 3960x, 256GB DDR4 and RTX2080ti 11GB running Debian 13 and open web-ui w/ ollama. It runs well, not much difference to Claude etc but still learning the ropes and how to get the best out of it and local llms in general. Having tonnes of memory is nice for switching out models in ollama quickly since everything stays in cache. The GPU memory is the weak point though so I'm mostly using models up to 18b parameters that can fit in the vram.
+
+[170] Interesting! This aligns with what I’ve been trying myself. Thanks for sharing.
+
+[171] But this is exactly my point: if your "code" is different than your "pseudocode", something is wrong. There's a reason why people call Lisp "executable pseudocode", and it's because it shrinks the gap between the human-level description of what needs to happen and the text that is required to actually get there. (There will always be a gap, because no one understands the requirements perfectly. But at least it won't be exacerbated by irrelevant details.) To me, reading the prompt example half a dozen levels up, reminds me of Greenspun's tenth rule: > Any sufficiently complicated C++ program contains an ad hoc, informally-specified, bug-ridden, slow implementation of half of Common Lisp. [1] But now the "program" doesn't even have formal semantics and isn't a permanent artifact. It's like running a compiler and then throwing away the source program and only hand-editing the machine code when you don't like what it does. To me that seems crazy and misses many of the most important lessons from the last half-century. [1]: [URL] (paraphrased to use C++, but applies equally to most similar languages)
+
+[172] """People are, in heavy LLM systems, realising that the most valuable commodity is engineers knowing WTF is going on, and that loss of understanding of your codebase is the #1 blocker to actually getting things done.""" Very much this. It is also true for non-LLM code bases. I still remember my first job at a company with a bigger codebase than my typical "university project code base". It was a full fledged ERP system and just learning the lay of the land and understanding what lives where and why took quite a bit of time. Interestingly, I think LLMs can be used for this "self-onboarding" and codebase-browsing/understanding. I've experimented a bit with treating an LLM as a guide of a bigger codebase it has "ingested" and having dialogues about it. Works reasonably well, I'm curious if there are companies out there that use this approach.
+
+[173] I would rather bet that people don’t know that their problem has been solved for ages. Either they don’t know about the tools or can’t make the leap to think of using something like awk or sed to quickly script out their use cases. Or even quickly draft up a quick function/plugin in something like vim, emacs, sublime,… In “The Pragmatic Programmer”, the power of unix tools and editor fluency is well argued. There are plenty of other books like “Unix Power Tools”, “Small, Sharp Software Tools”,…
+
+[174] > State-of-the-art models are very, very far from being run on your own hardware. Still, the models will only get smarter and more efficient as the hardware gets cheaper. The timeframe may be debatable but the outcome really isn't.
+
+[175] May be we will have at last the AI to do literate programming. So it can properly reread and connect big chunks of code it wrote magically in isolation. From that perspective, the AI is following the path of a experienced programmer: specs and docs maintained in parallel of the code will save your .ss in the long run.
+
+[176] > Is there a way to load this into Ollama? Yes, the granite 4 models are on ollama: [URL] > but my interest is specifically in privacy respecting LLMs -- my goal is to run the most powerful one I can on my personal machine The HF Spaces demo for granite 4 nano does run on your local machine, using Transformers.js and ONNX. After downloading the model weights you can disconnect from the internet and things should still work. It's all happening in your browser, locally. Of course ollama is preferable for your own dev environment. But ONNX and transformers.js is amazingly useful for edge deployment and easily sharing things with non-technical users. When I want to bundle up a little demo for something I typically just do that instead of the old way I did things (bundle it all up on a server and eat the inference cost).
+
+[177] Ah nice, good to know. I hadn’t used codex in a while. I actually really like opencode and its ui, just wish it didn’t clear the screen on exit. It could at least redraw whatever was last in the chat, that would be better than nothing.
+
+[178] This is the problem with the LLM fallacy. You think it'll rapidly get smarter, but it just recreates things from all the terrible code it was fed. Code and how it is written also rapidly changes these days and LLMs have some trouble drawing lines between versions of things and the changes within them. Sure, they can compile and test things now, which might make the code work and able to run. The quality of it will be hard to increase without manually controlling and limiting the type of code it 'learns' from.
+
+[179] They can be super complementary! Open weight models can be your everyday standard goto, and frontier models for the harder and bigger tasks. Having some open weight deployment or vendor is also a good thing, because you may have domain specific tasks where you can get better results on domain specific problems with a quick finetune. Unsloth makes it particularly easy. Open weight LLMs are incredibly powerful building blocks.
+
+[180] is $10 Pro monthly subscription a pre-requisite before i can purchase $10 in API credits? PS: i would have loved if I can directly buy $10 in credits and be free to spend it as quickly or as leisurly as I want -- without any monthly expiry or fixed recurring payments
+
+[181] I'm quite impressed by how a team managed to wangle the mental model of React and JSX into a terminal interface and in fact I can only imagine that that itself is a product of AI. That said, the runtime is so resource heavy that, even though the heavy computational workload is given to AI on a remote cluster of servers, it will bring an old-ish laptop to a stall. I do wonder though...highly interactive TUIs are not novel. I would wager that AI + the attention of frontend devs have created an environment where you can make fancy terminal UIs without concern for how terminals generally work and if Electron is sitting in the background, it proves it.
+
+[182] Isn't median code often a good thing in terms of ability for others to understand it?
+
+[183] I haven’t had the need to in decades either but I can still do it. Similarly with the standard algorithms for multi-digit addition, subtraction, and multiplication. I think learning these algorithms was useful not because we use these tools ourselves but because it taught us useful concepts: very practical step-by-step algorithms, and a hands-on introduction to decimal places and powers of ten. There are other ways to learn these things but I learned them in elementary school by doing hundreds of arithmetic problems over 4-5 years. That knowledge stays with me even if I don’t pull out long division for anything practical.
+
+[184] >Here's the thing -- I don't care about "getting stronger." Let's not mince words here, what you mean is that you don't care to learn about a craft. You just want to get to the end result, and you are using the shiny new tool that promises to take you from 0 to 100% with little to no effort. In this way, I'd argue what you are doing is not "creating", but engaging in a new form of consumption. It used to be you relied on algorithms to present to you content that you found fun, but the problem was that algorithm required other humans to create that content for you to later consume. Now with LLMs, you remove the other humans from the loop, and you can prompt the AI directly with exactly what you wish to see in that moment, down to the fine grained details of the thing, and after enough prompts, the AI gives you something that might be what you asked for. You are rotting your brain.
+
+[185] It checks out if you take into account most developers are actually rather mediocre outside of places where they spend an insane amount of time and money to get good devs (including but not limited to FANG)
+
+[186] Yeah, this exactly. And if the AI wanders in confusion during #3, it means the plan isn’t well-defined enough.
+
+[187] I think we already need to flow back and forth in both modes. Because you steer from the chat more ambitious changes (zoom out) but then you need to still have the power to go full high res and zoom in in whatever you need. From architecture to system programming smoothly. We need to nail that.
+
+[188] > That doesn't really make sense. So it's an ad for raycast? It's an ad for using CoPilot and for Raycast. > But raycast said they didn't know about it. If I buy a billboard that tells people to go eat at a nearby restaurant, that's ad regardless of whether or not the restaurant knows that I bought that ad. > To me the explanation makes perfect sense. "You can use this tool with raycast" seems like a very reasonable tip. Raycast is a paid product. Even though they have a free tier, they only have that to get people to use and like the tool enough to pay for it. They want you to use Raycast so you use CoPilot and pay for it. It's an ad.
+
+[189] I think of it more like moving from sole developer to a small team lead. Which I have experienced in my career a few times. I still write my code in all the places I care about, but I don’t get stuck on “looking up how to enable websockets when creating the listener before I even pass anything to hyper.” I do not care to spend hours or days to know that API detail from personal pain, because it is hyper-specific, in both senses of hyper-specific. (For posterity, it’s `with_upgrades`… thanks chatgpt circa 12 months ago!)
+
+[190] just setup searxng yesterday and mcp for it in lm studio to be able to search the net for answers to simple queries. small ibm granite worked surpassingly well, while oss20b seemed to be looping searches.
+
+[191] The distinction is likely a claw back to give themselves just that ability to freely advertise to you after telling you it was ad free. Like what’s the difference advertising a subsidiary like Disney parks to me or a new car? Just that they own the former.
+
+[192] > They increase reliability? For models that have multiple providers, they automatically route your requests to a different provider if one of them goes down.
+
+[193] Wow, having a corp. account I do wonder WHEN we are getting some kind of resctriction of usage, or require us to justify our usage. That GPT4-mini change is going to be brutal! Its much better than 5-mini, which was itself much better than earlier free models.
+
+[194] Some of the best advice I've ever heard is to look at how people act and ignore how they claim they act or their stated reasons for doing so. A corollary is that even a "technically false" model can better predict someone's actions than a "truthful one". Trump may not be a Russian agent, but he acts like one consistently. It's more effective to simply assume he's an agent of a foreign power, because that's the best predictor of his actions.
+
+[195] Nope. I built and programmed a single-board Kim-1 in high school and went on to an Apple II then Commodore 64. The thing is 80's hobby programmers also read a ton of science fiction which, unironically, was very pro-tech but also explored the social impact of tech. Case-in-point: My favorite AI novel of that era was "The Adolescence of P1" which starts with an engineer innocently prompting P1 to dig a foundation for a moonbase as efficiently as possible. He expected it to start deploying robot construction equipment and take a week or two. Instead, P1 redirects a massive cargo of moon rocks in orbit and blows a crater in a few minutes from space. From there, P1 propagates itself and gains control of everything from the global "Internet" to power grids to all nuclear bases and satellites. Not good. We THOUGHT numerous cautionary tales like this would inspire rigorous "alignment" guardrails and controls once we needed them but, no. ... It turns out even when AI experts and CEOs themselves are saying there's a "10% chance of total human annihilation" by AI, our government and the tech oligarchs are kind of, sort of, thinking about, maybe, instituting controls. Please, go back and read more science fiction.
+
+[196] What if your junior is contacted by a three letter agency ? He will be legally forced in the USA to follow their direction and not your instruction. LLM are so powerful exactly because they can interpret unstructured inputs in so many ways, prompt injection is a feature not a bug
+
+[197] I used a static analysis code coverage tool to guarantee it was checking the logic, but I did not verify the logic checking myself. The biggest risk is that I have no way of knowing that I codified actual bugs with tests, but if that's true those bugs were already there anyways. I'd say for what I'm trying to do - which is upgrade a very old version of PHP to something that is supported, this is completely acceptable. These are basically acting as smoke tests.
+
+[198] There will always be better things for people to do. We don't exist on this planet just to sit at a desk and hit buttons all day.
+
+[199] I think they’ll be writing that new tech, and will be able to read the source code, and reason from first principles. I doubt they will need human generated training data.
+
+[200] The only reason we exist is as a carrier for our genes to make more of our genes. Everything after that is an accidental byproduct.
