@@ -1,0 +1,127 @@
+You are labeling Hacker News comments for a research project on generative AI in software development.
+Label each comment with exactly ONE label, judging only the comment text shown.
+
+Some comments begin with ">" followed by text quoted from another person's comment; judge the commenter's own words, and do not treat the quoted text as the commenter's opinion. Placeholders such as [URL] or [CODE_BLOCK] stand for removed links or code.
+
+RELEVANCE RULE (strict): a comment is relevant only if it makes a claim, observation, or question about using generative AI/LLMs in software development work: writing, reviewing, debugging or deploying code; developer tools and workflows; developer jobs, careers or skills; or the cost/practicalities of running models for that work. General statements about LLM intelligence, accuracy on non-programming questions, AI company business or politics, or society are Irrelevant, even if clearly positive or negative. Merely naming an AI product is not enough.
+
+Labels:
+Concern: states or clearly implies a negative judgment or risk of generative AI for developer work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit.
+Benefit: states or clearly implies a positive judgment for developer work (productivity, speed, quality, capability), with no substantive concern.
+Mixed: both a substantive benefit and a substantive concern for developer work.
+Neutral: relevant to developer work, but only describes a tool, setup, workflow or technical fact, without a positive or negative judgment of its impact.
+Irrelevant: not relevant under the rule above.
+
+A judgment label (Concern/Benefit/Mixed) requires the judgment to be stated or clearly implied by the wording, not just inferred from the fact that someone uses a tool.
+
+Examples (invented):
+"LLMs are just autocomplete with good marketing." -> Irrelevant
+"ChatGPT gave me the wrong football champion." -> Irrelevant
+"Cursor's agent keeps rewriting files I didn't ask about, so I review every diff twice." -> Concern
+"Codex cut my migration from two days to three hours." -> Benefit
+"Copilot writes boilerplate fast, but it has introduced two bugs I only caught in prod." -> Mixed
+"I use Claude Code to scaffold tests and then edit them by hand." -> Neutral
+
+Output ONLY one line per comment in the form: number,label
+(for example: 1,Concern). No explanations, no extra text, and do not skip any comment.
+
+Comments:
+[401] We are not even there yet friend. Anthropic injects its own anthropic calls whenever you are doing anything related to llm call of you ask to it to fill some openai models . Very soon the Moronhead CEOs will be paying for tons of stuff they cleared could have done in-house for their vibed aí project.
+
+[402] OpenCode does the same thing, its just completely lacking this functionality despite hinting otherwise.
+
+[403] You don't get it, a bunch of thought leaders/bloggers jumped on the next bandwagon, so you're dumb and lack skills if you don't take their word for it. No, you are not allowed to see the excellent code that their masterful use of AI generated. You're just going to have to read their blog posts.
+
+[404] Just to be more pedantic, there is more nuance to all of that. Nobody smart is going to disagree that LLMs are a huge net positive. The finer argument is whether or not at this point you can just hand off coding to an LLM. People who say yes simply just haven't had enough experience with using LLMs to a large extent. The amount of time you have to spend prompt engineering the correct response is often the same amount of time it takes for you to write the correct code yourself. And yes, you can put together AGENT.md files, mcp servers, and so on, but then it becomes a game of this. [URL]
+
+[405] I have only ever used the M4 (on my wife's Macbook Air) and M4 Pro (on my Macbook Pro) and it was reasonable speeds, I was able to tie LM Studio with PyCharm and ask it questions about code, but my context Window kept running out, I don't think the 24GB model is the right choice, the key thing you have to also look out for is for example I might hvae 24GB of RAM, but only 16 of it can be used as VRAM, so I'm more competitive than my 3080 in terms of VRAM, though my 3080 could probably run circles around my M4 Pro if it wanted to.
+
+[406] You mention further down that you're in academia, and with that knowledge this post makes some kind of sense to me. I used to do academic research. Like you, I almost only worked on my own code and nobody else worked on mine. I also knew I wouldn't have to maintain, usually not even expand it, so I worked accordingly. None if this holds for programming in business, and this is why you keep hearing people saying that the output of coding agents suck. It does! I won't accept the insinuation that people just dismissed it. I use frontier models daily and try to keep up with best practices. Even under the best circumstances, it still sucks, but you learn to apply it only in places where the suckiness matters less and you can mitigate it. It's been disclaimed so many times that it's a tired trope already, but no, this is in no way comparable to compilers! Compilers relieve you of a tedious layer of deterministic (!) machine translation. It's offloading drudgery and busywork. What agentic coding is offloading is concept and understanding. Not even remotely the same ballpark! One is using a calculator when doing the maths for the structural engineering of a new bridge. Saves time, is more reliable, gives deterministic results based on the inputs of the engineers. The other is having an intern look up some numbers of how it was done for other bridges. It's unreliable, risks missing context, has an unacceptable error rate, nobody knows how to check the numbers because nobody knows how the heck they were jumbled together, and nobody wants to be responsible when the bridge inevitably collapses. How can anyone get the idea to even try to equate the two?
+
+[407] I built an ERP system called PAX ERP mostly solo for small manufacturers in the USA. Stack is React, Express, PostgreSQL, all on AWS with a React build pipeline through GitHub Actions. It handles inventory, work orders (MRP), purchasing, GAAP accounting, email campaigns, CRM, shipping (FDX or UPS), etc. AI has been useful (I use Claude Code, mainly Haiku model), but only if I'm steering it carefully and reviewing everything. It is obviously not great at system design, so I still need to know exactly what I'm trying to do. If I don't it'll often make things overly complicated or focus on edge cases that don't really exist. It helps a lot with: Writing/refactoring SQL, Making new API routes based on my CRUD template, Creating new frontend components from specs and existing templates, Debugging and explaining unexpected behavior, Integrating third-party APIs (Fedex for shipping, Resend for emails). It understands their documentation easily and helps connect the pieces. In practice, it feels like a fancy copy/paste (new routes, components) or a helpful assistant. With careful guidance and review, it's a real efficiency boost, especially solo.
+
+[408] No, it's called not throwing more shit at an already shitty wall just to add feature x_2.
+
+[409] Right, and I agree with all of that, but that's not related to my point. You are saying "if you leave the AI attribution in the PR/commit description, it HAS to be a slop PR that was not reviewed by a human beforehand". And I'm saying that's not true at all and you shouldn't assume that.
+
+[410] I would say that "nobody believes this" would usually be a personal attack by default but when it's followed up with "you do not have the power to prevent it" it's not a personal attack.
+
+[411] I am doing my very small part by migrating large part of family and my employer away for a few years now. The world is better without Microslop. Buy unfortunately I know that this isn't always possible.
+
+[412] Have you seen the news about qwen3.6? People are running it on sub 1000 euro hardware. Apparently it's about as good as Claude sonnet.
+
+[413] I don't think changing "don't" to "do not" is what the paper authors had in mind I use things like "Your code should be self-documenting, so as to require as few comments as possible. Add comments to explain "why" or give important context not apparent from the code itself, but keep them to necessary comments only" But that's a much laxer rule. I don't think you can truly express "no comments, ever" without a "don't" rule.
+
+[414] I have a Mac Studio with the M4 Max and 128GB RAM The Qwen3-coder model you use is pretty good. You can enable the LM Studio API and install the qwen CLI and point to the API endpoint. This basically gives you functionality similar to Claude code. I agree that the code quality is not on part with gpt5-codex and Claude. I also haven't tried z.ai's models locally yet. I think on a Mac with that size GLM 4.5 Air should be able to run. For README generation I like gemma3-27b-it-qat and gpt-oss-120b.
+
+[415] Why wouldn't the author share code? Or did I miss it?
+
+[416] > But if they actually spent time trying to learn architecture and how to build stuff well, either by reading books or via good mentorship on the job, then they can often be better than the folks who went to school. Yeah I just haven’t seen this happen. I’ve seen plenty of people graduate who were pretty useless. But … I think every self taught programmer I’ve worked with had meaningful gaps in their knowledge. They’d spend a week in JavaScript to save them from 5 minutes with C or bash. Or they’d write incredibly slow code because they didn’t know the appropriate algorithms and data structures. They wouldn’t know how to profile their program to learn where the time is being spent. (Or that that’s even a thing). Some would have terrible intuitions around how the computer actually runs a program, so they can’t guess what would be fast or slow. I’ve seen wild abstractions to work around misunderstandings of the operating system. Hundreds of lines to deal with a case that can’t actually ever happen, or because someone missed the memo on a syscall that solves their exact problem. There’s also hairball nests of code because someone doesn’t know what a state machine is. Or how to factorise their problem in other ways. One guy I worked with thought the react team invented functional programming. Someone else doesn’t understand how you could write programs without OO inheritance. And I’ve seen so many bugs. Months of bugs, that could be prevented with the right design and tests. I’ve worked with incredibly smart self taught programmers. Some of the smartest people I’ve ever worked with. But the thing about blind spots is you don’t know you have them. You say you’re self taught, and self taught people can be better than people who went to school. In limited domains, yeah. Smart matters a lot. But you don’t know what you don’t know. You don’t know what you missed out on. And you don’t know what problems in the workplace you could have easily solved if you knew how.
+
+[417] I certainly do -- but having Gemini review it first saves a lot of time.
+
+[418] > It was only with Claude Code that I realized I never actually enjoyed programming This is so real!
+
+[419] 50/50 it's a hallucination, and that's half the problem. Enshitification is something that happens all the time in the training data scraped from various websites, so yes, it's going to randomly toss out ads for shit, even when editing your PR descriptions. Just a reminder, after 8 years of me telling people that hallucinations mathematically can't be eliminated, they finally admitted it's true. Claims that non LLM approaches can remove them are bogus. This technology was never going to work.
+
+[420] In my experience, Claude adds loads of comments, but Codex (GPT-5.5) never adds any.
+
+[421] Internet or not, I post under my real name on here, and I fully stand by my words. Anything I say on here, I’m 100% willing to say to someone’s face. We can link up for coffee or a beer next time I’m in [LOCATION] if you’d like, and I’ll prove it. The root comment is an aggressive affront to the audience’s collective intelligence. You’re in full “rules for thee; not for me” territory, and undermining your own site guidelines if you wanna let the root comment stand unchecked but go after the rightful callouts, in my book.
+
+[422] The actual code output has improved a lot over the past year. I’ve found it matches existing patterns better, and the code is succinct so I can easily tweak it if I don’t like the way the agent wrote it. The problem with comments is that LLMs tend to copy their verbose chat output format and insert session/prompt specific details. It makes me think that LLMs aren’t constrained in their comment output the same way they are with their code output
+
+[423] Fully agree that programming for me brings along "a kind of brain rot". Hard to describe, but working deep in code just shifts the mind to a state that's ... less open, more focused, more obsessive ... and seeps into daily life. Vernor Vinge's concept of "focus" in "A deepness in the sky" really clicked with me and put into words what I'd always had at the back of my mind. A highly recommended read.
+
+[424] > I just want to note that the case you link to was 25 years ago. The number of people working at Microsoft at the time who are still working there today is very small. That's just a long way of calling Microsoft a bunch of monkeys :-) [URL]
+
+[425] It won't, and that's the joke. They will write three bullet points, but their AI will only focus on the first two and hallucinate two more to fill out the document. Your AI will ignore them completely and go off on some unrelated tangent based on the of the earlier hallucinations. Anthropic collects a fee from both of you and is the only real winner here.
+
+[426] I think the copyright issue is the bigger one to solve, you can't really contribute it anywhere because you don't actually own it. You'll need to convince potential users somehow that you're in it for the long haul and not having ownership is going to put the brakes on distribution.
+
+[427] I am a bit confused by the separation between VSCode and Copilot. If I cancel my Pro+ subscription, can I still use Copilot with my own OpenRouter key?
+
+[428] Are you telling me that inference costs did not go down, as the AI crowd keeps preaching?
+
+[429] Longest task mine has ever done was 30 minutes. Typically around 10 minutes for complex tasks. Most most things take less than 2 minutes (these usually offer most bang for buck as they save me half a day).
+
+[430] Makes me wonder if the hardware engineers look at software engineers and shrug, “they don’t really know how their software really works.” Makes me wonder if C programmers look at JS programmers and shrug, “they don’t understand what their programs are actually doing.” I’m not trying to be disingenuous, but I also don’t see a fundamental difference here. AI lets programmers express intent at a higher level of abstraction than ever before. So high, apparently, that it becomes debatable whether it is programming at all, out whether it takes any skill, out requires education or engineering knowledge any longer.
+
+[431] Yeah, that is an annoyance for me too but for a different reason. I have set the menu bar to be only in the internal display (to avoid issues with my OLED external monitor) so when I have a window in the external monitor, I have to move the mouse to the internal monitor screen space if I want to open something that is in the app's title bar. On the other hand, it is actually useful that there is mostly a specific place you find settings etc, as in windows/linux it tends to vary depending on the app where to find those (is there a bar on top of the window? Is there a button to expand a menu somewhere? Something else? Who knows).
+
+[432] I first started with a TI/994a and I like AI. Programming is not my job, and never has been. Is that all you're asking?
+
+[433] Well... I didn't know about them until now. Looks like a cool product, actually. Might have to try them out. What's that old saying?
+
+[434] It's not really about that. China is eating the US's lunch when it comes to ai. Don't get me wrong opus is the strongest model out there today, but that's the us's only advantage right now. Deepseek,qwen,kimi, etc all have fundamental research making the models smaller, more efficient, scalable, etc. in the US the plan is to buy all the hardware, write legislature, embargo other countries, keep models and research closed, so people cannot innovate for the next two to five years. Unlike the us chinas focus is on research and sustainable building. China also has really good infrastructure for energy, etc. it is also to their advantage to drop 5 billion instead of 2 trillion and beat the us while turning a profit. Chinas focus in ai is less flashy and because they are the biggest manufacturing super power in the world right now, it directly feeds their economy. They aren't looking for applications or to replace thought workers with slop bots, they have natural needs for this technology. Us manufacturers can't compete so they have to keep companies from selling their goods there see byd. China sees it as commoditizing their complement, the us is risking its entire economy and it's environment and resources, kind of scary.
+
+[435] Good for you! Personally I'm not so much interested in building things. On the other hand, my ideal life would be to make a computer do new cool tricks all day.
+
+[436] The "Uncle Bob" school of thought follows this pattern. Look at his projects, I personally find them unreadable. [URL]
+
+[437] Such a large part of the job is dumb meetings, politics and trying to work around bad governance. The only reason to put up with all that is money, because one needs to pay the bills. Remove the need to pay bills and you'll be left with no one applying for a crappy job making money for someone else. Implementing the craft has nothing to do with putting up with employment and employers, workplace harassment, waking up at unhealthy hours, wasting most of one's time awake doing things for someone else...
+
+[438] Anyone claiming this is just a tip is being disingenuous or is extremely naive. MS knows exactly what they're doing, this wasn't a charity offering. Now they're claiming it was a tip to save face.
+
+[439] Ironic to call it a strawman whilst making a strawman yourself. I never said AI was useless, I said vibe coding hasn't produced anything novel.
+
+[440] This so much. The number of times I’ve had to defend someone else’s customers let alone my own is exhausting. And that dynamic is only allowed within close circles. I’ve found once “the decision” is made, the bigger the subsequent meeting, protests are often swept under the rug. On most occasions the worst part is that folks intentionally withhold information to get their way. And thats real hard to compete against without making an ass out of yourself, or losing the trust of others. This is why core principals matter so much.
+
+[441] Let's say I have a server with an h200 gpu at home. What's the best open model for coding I can run on it today? And is it somewhat competitive with commercial models like sonnet 4.5?
+
+[442] Textbook permission abuse. Microsoft blurred the line between security notifications (approve/deny prompts) and marketing. Once users stop trusting notifications from your app, you've lost the channel entirely. Self-defeating strategy.
+
+[443] Damn it, all the AI hype bros have dulled my sarcasm detector. Well played.
+
+[444] Which is fine if we are fine with pretending to do our jobs. But deep down I know that slop is noise and words no longer represent understanding.
+
+[445] I kno you're not suggesting the visual system would drive coding at all or that it'd be a way to visually code (see: scratch). You seem to mean it as a visualization of the current code base. I'm hoping Google's code wiki is the first step in this direction. One thing I always thought was a problem with visual systems like this was understanding the codebase's architectural design at a level yu can't programmatically get out via a syntax tree analysis. Google's code wiki seems to be using an LLM to figure out the high-level structure of the code and then building the flowchart and diagrams from that understanding. Obviously there's gonna be issues and misunderstanding but I think that's the first step in the direction you're talking about. First it's text, mermaid diagrams and 2d. Next it's a 3d visual world of your codebase. AWESOME stuff. Someone @ Google.
+
+[446] > Taking down the lesson/lecture does relatively little Not my experience. > you can do it on autopilot Huh, that sounds magically to me, I certainly can't. Actually taking notes down does the opposite, it forces you to get out of the autopilot, because you must think about the content. Taking notes down, helps you learn better, because you use way more brain areas to process the information. Instead of just hearing, you need to hear it, understand it, try to rephrase it in your own words, use you motoric skills to write it down, and then see it and the placement of element on your page. > we were given digital lecture notes anyway Which you don't learn anything from, because by downloading you processed exactly none of the content yourself. Yeah they are way better to eventually search the information later on, if you already no the topic, but for learning you need to start with understanding it and structure it in your brain, which you would have already done for the first time, if you have taken notes. > but there were no typed notes to start with so it was just out of necessity The necessity was created by the teachers in order to get the students to learn. It didn't fell down from the sky. > Or summarising notes in your words. Which is what you do, if you take down notes. And that on a real time loop, so you can't slack down or miss something, because the information won't come again.
+
+[447] I'm always looking for people to share my weird ideas that have absolutely nothing to do with software or computers. Unfortunately my only friends are all software people who have no interest outside of computers. Something I've found to have very little interest in anymore.
+
+[448] I’m well aware of what Google does and their AI strategy ;)
+
+[449] Bit on an update on Zen, it looks like Anthropic have blocked Claude usage outside of Claude Code, so if I did want to use Opus, it'd have to be through that. They might reverse it or OpenCode might find a way round it, but overall I'd say at this point its safest to assume, if you're starting fresh with this, you go with one or the other. Still not sure which one I'll go with, though I can't say I feel too keen to get into Claude after that
+
+[450] Wow this is a beautiful illustration :-) thanks for linking it to me.
