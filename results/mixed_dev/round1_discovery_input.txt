@@ -1,6 +1,5 @@
-
-Identify the author’s substantive benefits and concerns, quoting evidence for each. 
-Describe how these judgments relate, including conditions or differences between tasks, tools, or consequences. 
+Identify the author’s substantive benefits and concerns, quoting evidence for each.
+Describe how these judgments relate, including conditions or differences between tasks, tools, or consequences.
 Do not assign predefined categories. Distinguish the author’s words from quotations, and flag insufficient context.
 
 Apply this to each numbered comment below. Answer with one block per comment, headed by its number.

@@ -14,7 +14,8 @@
     "controls": 474
   },
   "n_drawn": 28,
-  "discovery_prompt_sha1": "b5243071d8",
+  "discovery_prompt_sha1": "a840b9b7fa",
+  "prompt_choice": "A",
   "prompt_confirmed": false,
   "development_total_so_far": 28,
   "agreed_mixed_left_for_audit": 49
