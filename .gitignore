@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+results/mixed_dev/dev_ids_private.csv
+results/mixed_dev/round*_controls_check.csv
