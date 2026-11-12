@@ -1,8 +1,11 @@
-Identify the author’s substantive benefits and concerns, quoting evidence for each.
-Describe how these judgments relate, including conditions or differences between tasks, tools, or consequences.
-Do not assign predefined categories. Distinguish the author’s words from quotations, and flag insufficient context.
-
-Apply this to each numbered comment below. Answer with one block per comment, headed by its number.
+You are reading Hacker News comments about generative AI in software development. Do NOT assign any predefined category.
+For each numbered comment, report:
+1. The author's own substantive benefits of AI for developer work, each with a short exact quote. If none, write "None."
+2. The author's own substantive concerns, each with a short exact quote. If none, write "None."
+3. How these judgments relate, including any conditions or differences between tasks, tools, people, or time horizons. Do not force both benefits and concerns if only one is present.
+4. If the comment contains quoted text (lines starting with ">"), use it as context only. Do not attribute quoted opinions to the author.
+5. Say "insufficient context" if you cannot tell.
+Answer with one block per comment, headed by its number. Do not merge comments.
 
 COMMENTS
 

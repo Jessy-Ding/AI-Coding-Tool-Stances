@@ -1,6 +1,6 @@
 {
   "round": 1,
-  "date": "2026-11-10",
+  "date": "2026-11-11",
   "seed": 22,
   "plan": {
     "mixed": 16,
@@ -14,9 +14,9 @@
     "controls": 474
   },
   "n_drawn": 28,
-  "discovery_prompt_sha1": "a840b9b7fa",
-  "prompt_choice": "A",
-  "prompt_confirmed": false,
+  "discovery_prompt_sha1": "4006e9add8",
+  "prompt_choice": "B_v2",
+  "prompt_confirmed": true,
   "development_total_so_far": 28,
   "agreed_mixed_left_for_audit": 49
 }
