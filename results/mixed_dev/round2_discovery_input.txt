@@ -1,0 +1,27 @@
+You are reading Hacker News comments about generative AI in software development. Do NOT assign any predefined category.
+For each numbered comment, report:
+1. The author's own substantive benefits of AI for developer work, each with a short exact quote. If none, write "None."
+2. The author's own substantive concerns, each with a short exact quote. If none, write "None."
+3. How these judgments relate, including any conditions or differences between tasks, tools, people, or time horizons. Do not force both benefits and concerns if only one is present.
+4. If the comment contains quoted text (lines starting with ">"), use it as context only. Do not attribute quoted opinions to the author.
+5. Say "insufficient context" if you cannot tell.
+Answer with one block per comment, headed by its number. Do not merge comments.
+
+COMMENTS
+
+[1] Hmm, I guess everyone here is using Claude? I find that Sol is much more restrained, to the point where I have a prompt to tell it to add short comments for things that are not obvious. Really, I find the verbosity problem to be worse in tests. I regularly prompt my review agent to remove tests used only for scaffolding to write the code in the first place. The agent is in a way following strict TDD, which reminds me why I don’t like TDD, even though some of the generated tests can be useful.
+
+[2] The cost of custom linters has like any other code dropped through the floor. I'm sprinkling all kinds of linters over my latest projects. It seems some people are still sleeping on this, expecting great code from the agents. They're fast and deterministic and I run them in git pre-commit.
+
+[3] I'm not that old, but literally no engineer I work with is "overwhelming pro-AI". Befitting engineers, they understand that AI is a tool and while it has its uses, it also has its limits. The enthusiasm that exists stems from AI solving actual hard engineering problems in front of our faces, but everyone using it has also encountered AI doing something very stupid as well. Even our management is pretty honest about this. Our in-house AI platform running near-frontier models from the larger vendors requires manual confirmation of every command executed on a company machine. It's tedious, but aside from establishing a clear line of blame if the AI does something screwy, it also forces you to step through the AI's analysis which can be quite educational.
+
+[4] I built an ERP system called PAX ERP mostly solo for small manufacturers in the USA. Stack is React, Express, PostgreSQL, all on AWS with a React build pipeline through GitHub Actions. It handles inventory, work orders (MRP), purchasing, GAAP accounting, email campaigns, CRM, shipping (FDX or UPS), etc. AI has been useful (I use Claude Code, mainly Haiku model), but only if I'm steering it carefully and reviewing everything. It is obviously not great at system design, so I still need to know exactly what I'm trying to do. If I don't it'll often make things overly complicated or focus on edge cases that don't really exist. It helps a lot with: Writing/refactoring SQL, Making new API routes based on my CRUD template, Creating new frontend components from specs and existing templates, Debugging and explaining unexpected behavior, Integrating third-party APIs (Fedex for shipping, Resend for emails). It understands their documentation easily and helps connect the pieces. In practice, it feels like a fancy copy/paste (new routes, components) or a helpful assistant. With careful guidance and review, it's a real efficiency boost, especially solo.
+
+[5] i thought it was implied, guess not. Great programmers wouldn't support or back AI if it couldn't handle complex tasks. AI can handle complex tasks inconsistently when operating on it's own. They can handle complex tasks consistently when pair programming with a human operator.
+
+[6] I think it is more accurate to say some skills are declining (or not developing) while a different set of skills are improving (the skill of getting an LLM to produce functional output). Similar to if someone started writing a lot of C, their assembly coding skills may decline (or at least not develop). I think all higher levels of abstraction will create this effect.
+
+[7] While I agree on some level, this not a great comparison. A compiler/linker/etc is an algorithmic, precise, verifiable, repeatable, debuggable, etc, etc, process. Using an LLM is an inherently stochastic process. It can is very, very helpful, but I think we are arriving at the realization that "vibe coding" wasn't the best idea - unless you are doing a PoC or demo. In any case, neither absolve you from understanding in detail what is going on. Maybe we'll get there, and we can fully trust what the LLM produces, but it seems we are not quite there, yet. Until then we'll have to understand everything the LLM produces and that's what the author is getting at.
+
+[8] ive been iterating on something very similar as well :D started in september and give it 30-60 mins here and there. i ended up with rows instead of a horizontal scroll. There definitely hve been a handful of times claude made terrible decisions and described them as brilliant, but with some very heavy guidance and worktrees its still (feels at least) quicker than if i wrote it out. cool to check out your version as well thanks for sharing.
+
