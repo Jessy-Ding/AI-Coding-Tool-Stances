@@ -3,10 +3,10 @@
   "date": "2026-11-15",
   "seed": 23,
   "plan": {
-    "mixed": 6,
-    "disagree": 2,
-    "control": 0,
-    "hard_controls": 0
+    "mixed": 5,
+    "disagree": 1,
+    "control": 2,
+    "hard_controls": 1
   },
   "pool_sizes": {
     "mixed_by_either": 61,
@@ -18,5 +18,5 @@
   "prompt_choice": "B_v2",
   "prompt_confirmed": true,
   "development_total_so_far": 36,
-  "agreed_mixed_left_for_audit": 43
+  "agreed_mixed_left_for_audit": 44
 }
