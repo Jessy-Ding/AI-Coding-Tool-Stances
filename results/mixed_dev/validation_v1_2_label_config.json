@@ -1,0 +1,11 @@
+{
+  "codebook_file": "codebook/codebook_v1.2.md",
+  "codebook_sha256": "a5ecccadae7d317cfa37aae26cbe42fe08c2fb1426e3c45bb554b019fd4638b9",
+  "prompt_sha256": "37d01e5b13d65bae0db22ac0fdf99a557641aa7b63f56bf46ce5f5ee34af6fe1",
+  "rounds": [
+    2,
+    3
+  ],
+  "n_comments": 18,
+  "shuffle_seed": 121
+}
