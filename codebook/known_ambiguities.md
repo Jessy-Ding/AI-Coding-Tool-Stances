@@ -49,11 +49,11 @@ All four sit on the boundary of what counts as a substantive benefit or concern 
 
 # v1.2 validation
 
-v1.2 changes only the Neutral definition (see the version history in `codebook_v1.2.md`). The team decided to keep v1.2 as the final codebook for the relabel (Option A below), because of the project timeline.
+v1.2 changes only the Neutral definition (see the version history in `codebook_v1.2_frozen.md`). The team decided to keep v1.2 as the final codebook for the relabel (Option A below), because of the project timeline.
 
 ## Test setup
 
-- **Codebook:** `codebook/codebook_v1.2.md` (SHA-256 `a5ecccadae7d317cfa37aae26cbe42fe08c2fb1426e3c45bb554b019fd4638b9`). Appendix B onward (provisional labels, borderline notes, open questions) and the version history were left out of the prompt.
+- **Codebook:** `codebook/codebook_v1.2_frozen.md` (SHA-256 `a5ecccadae7d317cfa37aae26cbe42fe08c2fb1426e3c45bb554b019fd4638b9`). Appendix B onward (provisional labels, borderline notes, open questions) and the version history were left out of the prompt.
 - **Input:** `results/mixed_dev/validation_v1_2_label_input.txt`: 18 comments, shuffled and numbered. They are the 8 round 2 comments (regression check) plus 10 round 3 comments that both original reviewers labeled Neutral, excluding the development comments. `validation_v1_2_map.csv` links the numbers to rounds and ids.
 - **Runs:** two separate fresh chats, same model (Opus 5.5 Medium), 2026-11-20. Raw replies are saved unedited in `results/mixed_dev/validation_v1_2_runs/`. The comparison is `results/mixed_dev/validation_v1_2_run_comparison.csv`.
 
