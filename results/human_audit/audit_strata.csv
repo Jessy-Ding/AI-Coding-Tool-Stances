@@ -1,0 +1,8 @@
+,N_in_frame,n_drawn,sampling_prob,weight
+relevance_shift,104,6,0.0577,17.33
+boundary,85,5,0.0588,17.0
+mixed,65,9,0.1385,7.22
+concern,125,6,0.048,20.83
+benefit,83,6,0.0723,13.83
+neutral,95,5,0.0526,19.0
+irrelevant_other,411,3,0.0073,137.0

@@ -2,7 +2,9 @@
 
 Practical NLP final project. We analyze 1,014 public Hacker News comments about generative AI in software development: what topics developers discuss, and which topics lean towards **Concern** or **Benefit**.
 
-The pipeline is four notebooks that share one helper module, plus notebook 02b, which prepares the Mixed label refinement (see [Mixed refinement](#mixed-refinement-in-progress)). Labels come from two blind LLM reviewers, so most of the work is topic modeling, label agreement, and checking that off-the-shelf sentiment tools can or cannot recover those labels.
+The pipeline is four main notebooks that share one helper module (01 to 04), plus three notebooks for the label refinement and the human check: 02b (development and test comments for the codebook), 02c (relabel everything with the frozen codebook) and 05 (human audit). Labels come from two blind LLM reviewers, so most of the work is topic modeling, label agreement, and checking that off-the-shelf sentiment tools can or cannot recover those labels.
+
+There are two label versions. **v1** is the original reviewer labels (notebook 02, original instructions, files without a suffix). **v2** is the same comments relabeled with the frozen codebook v1.2 (notebook 02c, files ending in `_v2`). The paper uses v2 as the main result and v1 as a sensitivity analysis.
 
 ## Project layout
 
@@ -12,17 +14,23 @@ data/
   dataset_info.json         how the data was sampled, with a checksum
 src/
   utils.py                  shared helpers (loading, batching, label parsing, statistics, topic metrics)
+codebook/
+  codebook_v1.1_frozen.md   frozen codebook v1.1 (tested on 8 fresh comments)
+  codebook_v1.2_frozen.md   frozen codebook v1.2 (only the Neutral definition changed); used for the v2 labels
+  known_ambiguities.md      ambiguities found when testing the codebooks, and how they are handled
 01_embed_topics.ipynb       embeddings, LDA vs. BERTopic, topic tables
-02_labels.ipynb             reviewer batches, merge, agreement
-02b_mixed_discovery_sampling.ipynb   development comments for the Mixed refinement (reads 02's labels)
+02_labels.ipynb             v1 labels: reviewer batches, merge, agreement (original instructions)
+02b_mixed_discovery_sampling.ipynb   development and test comments for the codebook, prompt builders, run comparisons
+02c_relabel_v2.ipynb        v2 labels: relabel all comments with the frozen codebook, merge, compare with v1
 03_sentiment_baselines.ipynb  VADER, GoEmotions, supervised baseline vs. the reviewer labels
 04_stance_by_topic.ipynb    main result: stance by topic
+05_human_audit.ipynb        stratified human audit of the v2 labels
 results/                    every output the notebooks produce (created automatically)
 requirements.txt
 README.md
 ```
 
-Rule: the dataset lives in `data/` and nothing writes there. Everything generated goes to `results/`.
+Rule: the dataset lives in `data/` and nothing writes there. Everything generated goes to `results/`. The codebooks are written by hand and never edited by notebooks; a change means a new version with a new file name.
 
 ## Dataset
 
@@ -52,19 +60,22 @@ Start every notebook from the project root so `data/` and `results/` resolve cor
 ## Run order
 
 ```
-01_embed_topics  ──┐
-                   ├──> 03_sentiment_baselines   (needs 01 embeddings + 02 labels)
-02_labels ─────────┤
-                   └──> 04_stance_by_topic       (needs 01 topics + 02 labels + topic_names.csv)
+01_embed_topics ──┐
+                  ├──> 03_sentiment_baselines   (needs 01 embeddings + labels)
+labels ───────────┤
+                  └──> 04_stance_by_topic       (needs 01 topics + labels + topic_names.csv)
 
-02_labels ──> 02b_mixed_discovery_sampling   (needs 02's labels_all.csv and label_input.csv; changes nothing in 03 or 04)
+02_labels (v1) ──> 02b (development and test comments) ──> codebook v1.2 frozen
+02_labels (v1) ──> 02c_relabel_v2 (uses v1's comment order) ──> labels_all_v2.csv ──> 03, 04 and 05
 ```
 
-Notebooks 01 and 02 do not depend on each other, so two people can work on them in parallel. Notebook 04 does not need 03. Notebook 02b only reads files that 02 wrote; it never edits them.
+"labels" is `labels_all.csv` (v1) or `labels_all_v2.csv` (v2). Notebooks 03 and 04 have two settings in their config cell: `LABELS_FILE` (default `labels_all_v2.csv`) and `OUT_SUFFIX` (default `_v2`, which keeps the v1 outputs untouched). Set them to `labels_all.csv` and `""` to reproduce the v1 results.
+
+Notebooks 01 and 02 do not depend on each other, so two people can work on them in parallel. Notebook 04 does not need 03. Notebooks 02b, 02c and 05 only read files that earlier notebooks wrote; they never edit them. 02b and 05 refuse to redraw a round or sample that is already saved, so do not use "Run All" on them after that. 02c rewrites its batch files but never touches the reply files; the cells after the manual labeling step need `results/replies_v2/` to be filled first.
 
 ### Manual steps (not automated)
 
-1. **Reviewer labeling (notebook 02).**
+1. **v1 reviewer labeling (notebook 02, done).**
    - Run the notebook up to the batch cell. It writes `results/label_batches/batch_*.txt` (about 21 files of 50 comments).
    - Open **two separate fresh chats**, one per reviewer, on the same model and settings. Paste each batch in turn, with no extra comments.
    - Paste the replies, in order, into `results/replies/reply_a.txt` and `reply_b.txt`.
@@ -72,29 +83,32 @@ Notebooks 01 and 02 do not depend on each other, so two people can work on them 
    - Run the rest. If a reviewer skipped comments, the notebook writes small re-send batches in `results/label_batches_redo/`; append those replies to the same reply file.
    - Never run with `FORCE_REGENERATE = True` after labeling has started; it renumbers the comments.
 2. **Name the topics (after notebook 01).** Copy `results/topic_names_draft.csv` to `results/topic_names.csv` and fill in the `name` column, following the [topic naming guidelines](#topic-naming-guidelines) below. Keep the `size` and `top_words` columns: notebook 04 uses `size` to warn if the names file is out of date.
-3. **Human spot check (end of notebook 02; required, per the TA's feedback).** Each teammate labels the same 40 comments from `results/human_spot_check.csv` without seeing the reviewers' labels, saves it as `results/human/<name>.csv`, and the last cell compares everyone. The sample is currently a simple random draw; it will be replaced by a sample stratified by stance label that excludes the development comments (see [Mixed refinement](#mixed-refinement-in-progress)).
-4. **Mixed discovery (notebook 02b).** See the next section.
+3. **Codebook development (notebook 02b, done).** See [Label refinement](#label-refinement-codebook-and-v2-labels).
+4. **v2 relabel (notebook 02c).**
+   - Run the config and batch cells. It writes `results/label_batches_v2/batch_*.txt` (21 files of 50 comments); each file holds the full prompt: instructions, the codebook rules and examples up to Appendix A, the reply format, and the comments with their original numbers.
+   - Open **two separate fresh chats**, one per reviewer, on the same model and settings, and paste each batch in turn. Edit the `REVIEWERS` dictionary so the exact model and settings are recorded.
+   - Paste the replies, unedited and in order, into `results/replies_v2/reply_a.txt` and `reply_b.txt`. Keep a short run log (date, model, settings, manual edits: none).
+   - Run the rest. Skipped comments produce re-send batches in `results/label_batches_v2_redo/`; append those replies to the same reply file and run the cell again.
+5. **Human audit (notebook 05).** It draws about 40 comments stratified by v2 label (hard cases oversampled, development comments excluded), writes one blank sheet per labeler (text only), and later compares the filled sheets with each other and with the LLM reviewers. Each labeler saves their sheet in `results/human_audit/filled/` and does not share it until all labelers have finished. The random-draw spot check at the end of notebook 02 (`human_spot_check.csv`) is superseded by this notebook.
 
 If you re-run notebook 01 with different settings, topic ids change. Redo the naming step before running notebook 04.
 
-## Mixed refinement (in progress)
+## Label refinement (codebook and v2 labels)
 
-**Why:** the feedback asked us to define "Mixed" clearly. Instead of choosing subtypes in advance, we let the data suggest them (HICode-inspired, not a full HICode implementation): an LLM describes each comment's benefits and concerns openly, the team groups recurring patterns into a codebook, freezes it, and relabels. The five coarse labels (Concern, Benefit, Mixed, Neutral, Irrelevant) stay the same, so notebooks 03 and 04 keep working; Mixed subtypes are an extra attribute.
+**Why:** the feedback asked us to define "Mixed" clearly, and the baselines are scored against LLM labels, so the labels needed a clear definition and a human check. We let the data suggest the rules (HICode-inspired, not a full HICode implementation): an LLM described comments openly, the team consolidated the patterns into a codebook, tested it on fresh comments, froze it, and relabeled everything.
 
-**Notebook 02b** draws the development comments. Round 1 is 28 comments: 16 labeled Mixed by either reviewer, 4 Mixed-related reviewer disagreements (both reviewers called the comment relevant), and 8 controls with an agreed Concern, Benefit or Neutral label (chosen by stance only, ignoring BERTopic; 2 of them are "hard" controls containing a contrast word such as "but"). The number 28 is a project choice, not a statistical one. Draws are spread across the 12 threads, the three groups never overlap, and each round has a saved seed (`BASE_SEED + ROUND`).
+**What happened, in order**
 
-**Order of work**
+1. **Development set (02b, round 1).** 28 comments: 16 labeled Mixed by either reviewer, 4 Mixed-related reviewer disagreements, and 8 controls with an agreed Concern, Benefit or Neutral label. The number 28 is a project choice, not a statistical one. Draws are spread across the 12 threads, the groups never overlap, and each round has a saved seed (`BASE_SEED + ROUND`).
+2. **Discovery.** Two separate fresh chats described each comment's benefits and concerns without any categories (the discovery prompt, `B v2`, is recorded in `round1_config.json`). The team consolidated the two outputs into a candidate codebook and froze **v1.1**: the five original labels plus Unresolved, general guidelines (G1 to G6), and optional qualifiers (Scoped, Mitigated, Reframed, Trade-off).
+3. **Test on 8 fresh comments (02b, round 2).** Two blind runs applied v1.1: they agreed on every label, qualifier and flag, 0 of 2 controls came out Mixed, and four comments were flagged Review. They are recorded in `codebook/known_ambiguities.md`.
+4. **v1.2.** The Neutral definition was too narrow (it listed what Neutral describes, not the absence of a judgment), so it was rewritten. Nothing else changed. A combined run (8 round 2 comments plus 10 comments both original reviewers labeled Neutral) was compared with v1.1; the team kept v1.2 as final. The ambiguities this left are in `codebook/known_ambiguities.md`.
+5. **Relabel (02c).** All 1,014 comments were labeled by two blind reviewers with the frozen v1.2 prompt (the same prompt that was tested), saved as `labels_all_v2.csv`. Unresolved comments are kept but never count as usable for stance (`agreed_rel` requires the same Benefit, Concern, Mixed or Neutral label from both reviewers).
+6. **Analysis on both label versions** (03 and 04), then the **human audit** (05).
 
-1. Run 02b with `ROUND = 1`. Give the team `results/mixed_dev/round1_discovery_input.txt` (and `.csv`): shuffled, numbered, text only, no labels or roles.
-2. Two people run discovery in **separate fresh chats on the same model**, without seeing the original labels or each other's output. Save both outputs unedited. The prompt in 02b (`DISCOVERY_PROMPT`) is a placeholder owned by the discovery team; set `PROMPT_CONFIRMED = True` once the wording is confirmed.
-3. Consolidate the two outputs into a candidate codebook (names, definitions, inclusion/exclusion rules, example ids, a borderline example).
-4. Open `round1_controls_check.csv` (it contains original labels, so only after step 2 is saved). If discovery disagrees with a control's label, read the text and record whether it looks like an original labeling error or a loose prompt.
-5. Saturation check: set `ROUND = 2` in 02b (about 8 fresh comments, never reusing earlier rounds), run discovery on them, and see whether new patterns appear. If they do, add a round, up to about 45-50 development comments in total. If the cap is reached without saturation, report the subtypes as preliminary.
-6. Team review of the candidate definitions and 8-12 examples, then freeze the codebook with a version ID.
-7. Relabel all 1,014 comments with the frozen codebook (notebook 02, saved as a new label version so the v1 labels stay), then rerun 03 and 04 on the new labels.
-8. Human audit of about 40 comments drawn from the final labels, stratified by stance label, excluding every id in `dev_ids_private.csv`. Report per-stratum agreement and a weighted estimate; do not present the pooled score as corpus-wide accuracy.
+**What changed between v1 and v2.** The v1-to-v2 transition table (`label_transitions_v1_v2.csv`) and the sensitivity tables (`label_sensitivity_v2*.csv`) show it. The largest effect is relevance: the codebook adds "do not infer a link to development work", and comments both v1 reviewers called relevant were reclassified as agreed Irrelevant (`relevance_shift_v1_v2.csv` lists them). The human audit's `relevance_shift` stratum checks which version is right.
 
-**Keep out of git:** `results/mixed_dev/dev_ids_private.csv` and `results/mixed_dev/round*_controls_check.csv` contain the original labels and roles, so people running discovery must not see them. Both are listed in `.gitignore`. `dev_ids_private.csv` is also the exclusion list for the audit, so keep a copy outside the repo. Never run 02b with `FORCE = True` after someone has used that round.
+**Keep out of git:** `results/mixed_dev/dev_ids_private.csv`, `results/mixed_dev/round*_controls_check.csv`, `results/human_audit/audit_sample_private.csv` and `results/human_audit/audit_discrepancies_private.csv` contain the original labels, roles or LLM labels, so people doing discovery or labeling must not see them. List them in `.gitignore`. `dev_ids_private.csv` is also the exclusion list for the audit, so keep a copy outside the repo. Never run 02b with `FORCE = True` after someone has used that round.
 
 ## Topic naming guidelines
 
@@ -125,59 +139,80 @@ Topic models return word lists and clusters, not names, so the names in `results
 | Notebook | Main outputs |
 |---|---|
 | 01 | `embeddings_minilm.npy`, `embedding_ids.csv`, `topic_assignments.csv`, `topic_model_comparison.csv`, `topics_lda_K*.csv`, `topics_bertopic_mcs*.csv`, `topic_names_draft.csv`, `topic_run_config.json` |
-| 02 | `label_instructions.txt`, `label_input.csv`, `label_batches/`, `labels_all.csv`, `label_disagreements.csv`, `labels_summary.json`, `human_spot_check.csv`, `human_agreement.csv` |
-| 02b | `results/mixed_dev/`: `round<R>_discovery_input.csv` and `.txt`, `round<R>_config.json`; not committed: `dev_ids_private.csv`, `round<R>_controls_check.csv` |
-| 03 | `sentiment_scores_all.csv`, `sentiment_predictions.csv`, `sentiment_metrics.csv`, `sentiment_config.json`, `goemotions_scores.csv` (cache) |
-| 04 | `stance_by_topic.csv`, `stance_by_thread.csv`, `stance_overall.csv`, `forest_stance_by_topic.png` |
+| 02 (v1) | `label_instructions.txt`, `label_input.csv`, `label_batches/`, `labels_all.csv`, `label_disagreements.csv`, `labels_summary.json` |
+| 02b | `mixed_dev/`: `round<R>_config.json`, `round<R>_discovery_input.csv`, `round<R>_codebook_label_input.txt` and config, the raw runs in `round2_runs/` and `validation_v1_2_runs/`, `round2_run_comparison.csv`, `validation_v1_2_*` files; not committed: `dev_ids_private.csv`, `round<R>_controls_check.csv` |
+| 02c (v2) | `label_batches_v2/` and `label_batches_v2_config.json`, `replies_v2/` (raw replies), `labels_all_v2.csv`, `label_disagreements_v2.csv`, `labels_summary_v2.json`, `label_transitions_v1_v2.csv`, `label_sensitivity_v2.csv` |
+| 03 | `sentiment_scores_all.csv`, `sentiment_predictions.csv`, `sentiment_metrics.csv`, `sentiment_config.json` (v1) and the same names ending `_v2` (v2); `goemotions_scores.csv` (cache, label-independent) |
+| 04 | `stance_by_topic.csv`, `stance_by_thread.csv`, `stance_overall.csv`, `forest_stance_by_topic.png` (v1) and the same names ending `_v2` (v2) |
+| 05 | `human_audit/`: `audit_strata.csv`, `audit_config.json`, `sheets/`, `filled/`, `audit_adjudication.csv`, `audit_summary.json`; not committed until the audit is complete: `audit_sample_private.csv`, `audit_discrepancies_private.csv` |
+
+The extra analysis files `relevance_shift_v1_v2.csv` and `label_sensitivity_v2_flagboth.csv` come from small cells at the end of 02c.
 
 ## Where to find the numbers for the paper
 
 | Claim | File |
 |---|---|
-| Reviewer agreement, kappa, how many comments are usable | `labels_summary.json` |
-| Agreement with human spot check | `human_agreement.csv` |
-| Size, seed and pool sizes of each development round; prompt hash | `results/mixed_dev/round<R>_config.json` |
+| v1 reviewer agreement, kappa, usable comments | `labels_summary.json` |
+| v2 reviewer agreement, kappa, usable comments, Unresolved and Review-flag counts | `labels_summary_v2.json` |
+| v1 to v2 label changes (including the relevance shift) | `label_transitions_v1_v2.csv`, `relevance_shift_v1_v2.csv` |
+| Stance counts with and without Review-flagged comments | `label_sensitivity_v2.csv`, `label_sensitivity_v2_flagboth.csv` |
+| Codebook test results and known ambiguities | `codebook/known_ambiguities.md`, `mixed_dev/round2_run_comparison.csv`, `mixed_dev/validation_v1_2_run_comparison.csv` |
+| Size, seed and pool sizes of each development round; prompt hashes | `mixed_dev/round<R>_config.json`, `mixed_dev/*_label_config.json` |
+| Human audit: strata, sampling probabilities, agreement, weighted estimate | `human_audit/audit_strata.csv`, `human_audit/audit_summary.json` |
 | BERTopic vs. LDA (coherence, diversity, stability, outliers) | `topic_model_comparison.csv` |
 | Topic list with sizes, words, thread concentration | `topics_bertopic_mcs*.csv` |
-| Off-the-shelf tools vs. reviewer labels | `sentiment_metrics.csv` |
-| Overall class shares | `stance_overall.csv` |
-| Concern vs. Benefit by topic, with intervals | `stance_by_topic.csv`, `forest_stance_by_topic.png` |
-| Differences between threads | `stance_by_thread.csv` |
+| Off-the-shelf tools vs. reviewer labels | `sentiment_metrics_v2.csv` (v2), `sentiment_metrics.csv` (v1) |
+| Overall class shares | `stance_overall_v2.csv`, `stance_overall.csv` |
+| Concern vs. Benefit by topic, with intervals | `stance_by_topic_v2.csv`, `forest_stance_by_topic_v2.png` (and the v1 files) |
+| Differences between threads | `stance_by_thread_v2.csv`, `stance_by_thread.csv` |
 
 ## Key design decisions
 
-- **Every comment is labeled.** There is no relevance classifier, sampling, or weighting. The reviewers' Irrelevant label does the relevance filtering, and shares are plain counts.
-- **Stance shares use agreed-relevant comments only:** both reviewers gave the same non-Irrelevant label. Disagreements and Irrelevant comments are excluded from the shares but counted in the relevance columns.
+- **Every comment is labeled.** There is no relevance classifier, sampling, or weighting in the label pipeline. The reviewers' Irrelevant label does the relevance filtering, and shares are plain counts.
+- **Stance shares use agreed-relevant comments only:** both reviewers gave the same Benefit, Concern, Mixed or Neutral label. Disagreements, Irrelevant and Unresolved comments are excluded from the shares but counted separately.
+- **The codebook is frozen before it is evaluated.** v1.1 and v1.2 are tagged files; the Review flag marks borderline comments and never changes a label. Comments flagged Review keep their label, and the sensitivity tables show the shares without them.
+- **Relevance is judged from the comment text alone.** The codebook says not to infer a link to development work, so context-dependent replies can be Irrelevant. This is a deliberate choice with a measurable cost (see the relevance shift), reported alongside the v1 results.
 - **No fixed train/test split.** The off-the-shelf tools are not trained on our data, so every labeled comment is a test comment. The supervised baseline uses thread-grouped cross-validation, so comments from one thread never appear in both training and testing.
 - **Settings are fixed in advance** (VADER ±0.05, GoEmotions threshold 0.3). The sensitivity tables are descriptive; do not use them to pick a winner.
 - **Two kinds of uncertainty.** Comment-level intervals treat comments as independent. Thread-level intervals resample whole threads and are the more honest ones. A topic is called thread-robust only if both exclude zero.
-- **Development comments are kept out of the audit.** Comments used to discover Mixed subtypes are listed in `dev_ids_private.csv` and excluded from the human audit, so the subtypes are not checked on the comments that suggested them.
+- **Development comments are kept out of the audit.** Comments used to build or test the codebook are listed in `dev_ids_private.csv` and excluded from the human audit, so the rules are not checked on the comments that suggested them.
+- **The human audit oversamples hard cases.** Strata, sampling probabilities and weights are recorded. Report per-stratum results and the weighted estimate; the unweighted pooled number is not corpus accuracy.
 - **Thread baseline.** Notebook 04 shows what a topic's lean would be if its comments leaned like the rest of their own threads, to separate topic effects from thread effects.
 
 ## Limitations to state in the paper
 
-- All labels come from LLM reviewers of the same model family. Agreement shows consistency, not correctness. The human spot check, if done, is only about 40 comments.
+- All labels come from LLM reviewers of the same model family. Agreement shows consistency, not correctness. The human audit is only about 40 comments, and the labelers wrote the codebook, so they are not fully independent of it.
+- The strict relevance rule moved about 108 comments that both v1 reviewers called relevant to Irrelevant, shrinking the usable set from 534 to 401. Concern lost more than Benefit, so the overall lean and the topic-level results depend on this rule; report v1 and v2.
+- Reviewer A is more inclusive on relevance than reviewer B, and Neutral vs. Irrelevant is the largest source of disagreement.
+- Review was used on about 47% of comments by at least one reviewer (about 31% by both), so it is a weak signal of which comments are truly borderline.
+- v1.2 treats general but meaningful benefits or concerns as substantive, which made Mixed about twice as common as in v1. That reading was accepted for time reasons (`codebook/known_ambiguities.md`).
+- The codebook was built from 28 development comments and tested on 8 and 18 more, with two runs of the same model each time. Qualifiers (Scoped, Mitigated, Reframed, Trade-off) are used liberally and may not separate comments well.
 - The data is 12 hand-picked threads, so results do not generalize to Hacker News, all developers, or the whole year. The unit is a comment, not a person.
-- Only comments where both reviewers agree on a relevant label enter the stance shares, which is an easier subset than the full corpus.
+- Only comments where both reviewers agree on a stance label enter the stance shares, which is an easier subset than the full corpus.
 - Topics come from BERTopic with an unassigned group, tested over five seeds. Topic names were drafted with an LLM and checked by us against example comments; they are readings of the topics, not validated labels.
 - Quoted text is inline, so a comment may contain another person's words. Sarcasm and missing thread context were not audited systematically.
-- Mixed subtypes come from a small development set (about 28 to 50 comments) and the discovery runs use the same model family as the reviewers. Treat the subtypes as preliminary unless the saturation check passes.
 - Hacker News skews towards tech-industry voices.
 
 ## Troubleshooting
 
-- `FileNotFoundError` about replies in notebook 02: the reply files from the manual labeling step are missing.
+- `FileNotFoundError` about replies in notebook 02 or 02c: the reply files from the manual labeling step are missing (`results/replies/` for v1, `results/replies_v2/` for v2).
+- 02c stops with "N labels missing": send the batches in `results/label_batches_v2_redo/`, append the replies to the same reply file, and run the cell again. A parse error names the file and line; fix that line in the reply file (do not edit the labels).
 - Warning about names in notebook 04: `topic_names.csv` is missing or from an older run of notebook 01. Redo the naming step.
 - `embedding cache is inconsistent` in notebook 03: re-run notebook 01. It rebuilds the cache whenever `comments.csv` changes.
 - GoEmotions `top_k=None` rejected: use `return_all_scores=True` instead (comment in the notebook).
 - `round N is already in dev_ids_private.csv` in notebook 02b: that round was already drawn. Use the next `ROUND`, or set `FORCE = True` only if nobody has used the round yet.
 - `pool has X comments but Y are needed` in notebook 02b: not enough comments of that kind remain after earlier rounds. Lower that group's size in `PLAN`.
 - Warning `fewer than 10 agreed-Mixed comments left for the audit` in notebook 02b: stop adding development rounds.
+- 02b cell `FileNotFoundError` for the codebook: the path must be `codebook/codebook_v1.2_frozen.md` and start from the project root.
+- `the audit sample is already drawn` in notebook 05: the sheets may be with the labelers. Set `FORCE = True` only if nobody has seen them.
+- Notebook 05 stops with "the sheet does not contain exactly the assigned audit_ids" or an unknown label: fix that labeler's sheet in `filled/` (labels must be Benefit, Concern, Mixed, Neutral, Irrelevant or Unresolved).
 - To recompute GoEmotions scores, delete `results/goemotions_scores.csv`.
 
 ## Reproducibility notes
 
-- Seeds are set in each notebook's config cell. Notebook 01 saves its settings and package versions to `topic_run_config.json`; notebook 02 saves the reviewer details and a hash of the exact prompt to `labels_summary.json`.
-- Notebook 02b saves each round's seed, group sizes, pool sizes and a hash of the discovery prompt to `round<R>_config.json`. Discovery itself is manual, so the raw discovery outputs must be saved unedited.
-- The LLM labeling step is manual and cannot be reproduced exactly. The raw replies in `results/replies/` are the record, so keep them.
-- Run "Restart & Run All" before sharing a notebook.
+- Seeds are set in each notebook's config cell. Notebook 01 saves its settings and package versions to `topic_run_config.json`; notebook 02 saves the reviewer details and a hash of the exact prompt to `labels_summary.json`; notebook 02c saves them to `labels_summary_v2.json` and `label_batches_v2_config.json` (with the SHA-256 of the codebook and of the prompt header).
+- Notebook 02b saves each round's seed, group sizes, pool sizes and prompt hashes to `round<R>_config.json`. The LLM steps (discovery, codebook tests, relabeling) are manual, so the raw outputs must be saved unedited: `round2_runs/`, `validation_v1_2_runs/` and `replies_v2/`.
+- Tag the commit of each frozen codebook (`codebook-v1.1`, `codebook-v1.2`) and record its SHA-256; the v2 analysis outputs are tagged `labels-v2-results`.
+- Notebook 05 saves the seed, the strata sizes, each stratum's sampling probability and weight, and the codebook hash to `audit_config.json` and `audit_strata.csv`. The filled labeler sheets and the adjudication file are the record of the human decisions.
+- The LLM labeling steps cannot be reproduced exactly. The raw replies are the record, so keep them.
+- Run "Restart & Run All" before sharing notebooks 01, 03 and 04. Notebooks 02, 02b, 02c and 05 contain manual steps and saved draws: run their cells in order as described above instead.
