@@ -1,0 +1,220 @@
+You are an annotator for Hacker News comments about generative AI in software development.
+Label each numbered comment below using ONLY the codebook that follows. Do not create or redefine categories.
+Use "Unresolved" rather than forcing a decision. Judge only the text shown for each comment.
+
+CODEBOOK
+
+# Candidate Stance Codebook v1.2: Developer Stances Toward Generative AI in Software Development
+
+Give each comment exactly **one** of the six classification outcomes below. The outcome records the commenter's own evaluation of generative AI (GenAI) in software development work. Judge only the text shown.
+
+## Classification Outcomes
+
+The six outcomes are four **stance categories** (Benefit, Concern, Mixed, Neutral) and two **non-stance outcomes** (Irrelevant, Unresolved). Stance proportions are computed over the four stance categories only. Irrelevant and Unresolved are excluded from the denominator and their counts are reported separately.
+
+### Stance categories
+
+| Label | Definition |
+|---|---|
+| **Benefit** | A substantive positive judgment of GenAI for development work (productivity, speed, quality, capability), with no substantive concern. |
+| **Concern** | A substantive negative judgment or risk of GenAI for development work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit. |
+| **Mixed** | At least one substantive benefit and at least one substantive concern (G2). |
+| **Neutral** | Relevant to development work, but expresses no substantive benefit or concern about GenAI. Includes descriptions, explanations, questions, comparisons, preferences, or factual observations about tools, setups, or workflows. A comment that states a benefit or concern is not Neutral, even if it also describes tools or workflows. If the direction is unclear, use Unresolved. |
+
+### Non-stance outcomes
+
+| Outcome | Definition |
+|---|---|
+| **Irrelevant** | Not about using GenAI in development work: not about coding, developer tools and workflows, developer jobs and skills, or the cost of running models for that work. If the text does not establish a link to development work, do not infer one. Naming a general-purpose model or an AI company is not enough. |
+| **Unresolved** | A relevant comment whose stance cannot be confidently determined from the text, because its evaluative wording supports two or more labels about equally (G3). |
+
+For Unresolved:
+- Do not use it when the comment plainly points both ways (→ Mixed) or when relevance is in doubt (→ Irrelevant, with Review if close).
+- Record a one-line reason.
+
+### Review flag
+
+A **Review** flag marks an assigned label as provisional for team adjudication: one reading is better supported, but a reasonable coder could choose another. Unresolved comments are already referred for adjudication and take no flag.
+
+## Guidelines
+
+Examples for each guideline are in Appendix A.
+
+**G1. Count only the author's own judgments of GenAI.**
+- Exclude views the author attributes to others (">" lines, passages quoted from another comment or source, reported views the author does not adopt). Quotation marks alone do not exclude text, and an explicit endorsement adopts a view.
+- Count a judgment only if the wording states it or clearly implies it. Using a tool is not a judgment of it.
+- Count an effect only if the author links it to GenAI; a hedged link counts. Exclude an effect only when the author explicitly credits it to something other than GenAI. A surrounding workflow, prompt, setup, or human oversight does not by itself rule out a GenAI contribution.
+
+**G2. Count only substantive points.**
+A point is substantive when the author affirms a specific effect of GenAI on development work (what goes well, what goes wrong, or what it costs), or gives an overall verdict on how GenAI performs in their own work. Size, rarity, hedging, downplaying, or saying it is avoidable or not unique to AI do not disqualify a point; the author's denial does.
+
+These are not substantive by themselves:
+- Generic caveats, disclaimers, and concessions with no stated effect on work, and quality ratings of a tool or model in general, rather than of its output or performance in the author's work.
+- Comparisons that only rank AI tools or state relative quality, usability, or preference. What a tool does or costs in the work still counts inside a comparison; do not infer Benefit or Concern solely from one tool being better or worse than another.
+- Workarounds, safeguards, precautions, and usage limits, unless the author says or clearly implies (G1) what goes wrong without them. Naming the constraint being planned around is not enough unless the author treats it as a problem.
+- Conditions that only say where a benefit is larger or smaller (including claims that gains are overstated) or where a concern does not apply. These are not concerns by themselves; any benefit they affirm still counts.
+
+Quick test: can the point be restated as "GenAI does X to my (or developers') work," with a specific X? If so, it counts.
+
+**G3. Assign a direction only when the text supports it.**
+- A forecast counts if it states a direction for development work.
+- Mixed requires two affirmed points in opposite directions. A single statement that could be read as praise, criticism, or both is not Mixed by itself.
+- If the direction depends on tone, irony, intent, or missing context, assign the best-supported label with a Review flag when one reading is clearly better supported; otherwise use Unresolved. Do not default to Neutral or Mixed.
+
+## Optional Qualifiers
+
+A qualifier describes how a stance is expressed. It does not change the label.
+
+Code each qualifier independently (yes/no) and assign **every** qualifier whose definition is clearly met; none is fine. Report qualifier frequencies separately; they need not sum to 100%. Do not assign qualifiers to Irrelevant or Unresolved comments.
+
+| Qualifier | Allowed with | Meaning |
+|---|---|---|
+| **Scoped** | Benefit, Concern, Mixed | The judgment applies only to certain users, tasks, projects, or settings. |
+| **Mitigated** | Any stance label | The author proposes or uses an approach to manage an AI-related weakness or limit. This does not by itself imply a concern (G2). |
+| **Reframed** | Benefit, Mixed | The author recasts a concern as minor, normal, not specific to AI, or a sign of benefit. Mixed if a negative effect is still affirmed; Benefit if it is denied (G2). |
+| **Trade-off** | Mixed | One source (GenAI in general or a specific tool or feature) yields both the benefit and the cost. |
+
+---
+
+## Appendix A: Examples for the Guidelines
+
+The examples below are invented.
+
+**G1. Whose judgment, and linked to what.**
+
+| Counts as the author's | Does not count |
+|---|---|
+| Scare quotes, terms, examples, or the author's own phrasing in quotation marks | Lines marked with ">"; passages quoted from another commenter |
+| "I agree that…" (endorsement adopts the view) | "People say…" (a view the author does not adopt) |
+| Hedged links: "probably," "I suspect it was AI-written" | Effects explicitly credited to tests, the author's own skill, or a colleague |
+
+**G2. Substantive versus throwaway points.**
+
+| Substantive (counts) | Not substantive (throwaway) |
+|---|---|
+| "It cut our migration from two days to three hours." | "It's a great tool." |
+| "It works well for me on our backend." | "Results may vary." |
+| "Every so often it deletes a failing test to make the suite pass." | "Not perfect, obviously." |
+| "It sometimes invents config options, though that's easy to catch." | "Of course you still review what it writes." |
+| "Reviewing its PRs takes me longer than writing the code." | "Some people worry about their jobs." |
+
+**G2. Comparisons, workarounds, and conditions.**
+
+| Counts | Does not count by itself |
+|---|---|
+| "It reads the whole codebase before editing" (what the tool does, even inside a comparison) | "Better," "not on par," "80% as thorough" (relative quality only) |
+| "It got stuck"; "it burns through tokens" (failure or cost in use) | "Pretty good," "a solid alternative" (generic rating of a tool in general) |
+| "I cap the loop because it burns credits"; "I have to rein it in or it overengineers" (says what goes wrong) | "I plan in another tool to stay within the daily limit" (names only the constraint) |
+| "Maybe 2x, not 10x"; "gains are smaller for experts" (size of a benefit only; still counts as a benefit) | |
+
+REPLY FORMAT
+Write exactly one line per comment, in order, with no other commentary:
+
+<number>: <Benefit|Concern|Mixed|Neutral|Irrelevant|Unresolved> | qualifiers: <comma-separated Scoped/Mitigated/Reframed/Trade-off, or none> | flag: <Review or none> | evidence: "<short exact quote(s) from the commenter's own words, or none>" | reason: <one line> | doesnt_fit: <one line, or none>
+
+Rules:
+- Qualifiers only where the codebook allows them. Use "none" for Irrelevant and Unresolved.
+- Use "doesnt_fit" only if the comment does not fit the codebook cleanly; say what is missing or unclear.
+- Do not use the "|" character inside quotes or text. Do not skip or merge numbers.
+
+COMMENTS
+
+[301] See [URL] (TLDR, you need to hard-code some inference parameters to be the right ones, otherwise you'd get really bad behaviour + prompting to get the workflow right)
+
+[302] I highly recommend you let your dog use LLMs. They have trouble composing long messages on human-centric keyboards.
+
+[303] That's the TOS for the broader Microsoft Copilot, not for the GitHub one, which has its own TOSes (depending whether your last renewal was before or after March 5) that don't include the "entertainment" wording. But one to file away!
+
+[304] >If you want to be any good at all in this industry, you have to develop enough technical skills to evaluate claims for yourself. You have to. It's essential. This is an orthogonal off topic point. My or anyones skills don't have to do with the topic at hand. The topic at hand is AI. >Because the dirty secret is a lot of successful people aren't actually smart or talented, they just got lucky. Or they aren't successful at all, they're just good at pretending they are, either through taking credit for other people's work or flat out lying. Again orthoganol to the point. But I'll entertain it. There's another class of people who are delusional. They think they're good, but they're not good at all. I've seen plenty of that in the industry. More so then people who lie, it's people who lie to themselves and believe it. Engineers so confident in their skills, but when I look at them I think they're raw dog shit. >I've run into more than a few startups that are just flat out lying about their capabilities and several that were outright fraud. (See DoNotPay for a recent fraud example lol) Again so? >Pointing to anyone and going "well THEY do it, it MUST work" is frankly engineering malpractice. It might work. But unless you have the chops to verify it for yourself, you're just asking to be conned. Of course. But it's idiotic when there is a huge population of people who are smarter than you better than you and proven to be more capable than you saying they can do it. I need to emphasize it's not just one person saying it. Tons and tons and tons of people are saying it. Fraud happens in the margins of society it rarely ever happens at a macro level, and if it does happen at a macro level the trend doesn't last long and will mostly die within a year at most. So when multitudes of highly reputed people are saying one thing, and your on the ground self verification of that thing is directly opposite of what they are saying. Then you need to re-evaluate your OWN verification. You need to investigate WHY there is a discrepancy, because it is utter stupidity to deny what others have seen as fraud and believe that your own judgements and verifications are flawless. No offense, my dude, but your philosophy on this topic embodies the delusional stupidity I am talking about. People lie to themselves. That is the key metric here. I don't need to explain ANY of this to you. You know it, because every explanation I just gave is an OBVIOUS facet of life in general. It needs to be explained to someone like you despite it's obviousness because of self delusion.
+
+[305] In that case I suggest you buy cheaper desktop cards instead of a H200. Two or three 5090s will let you run decent models at very good speed.
+
+[306] The more I think of it the less likely I think it is that "all code written via LLM" will happen at all. I use LLMs to generate systems that interpret code that I use to express my wishes, but I don't think is would be desirable to express those wishes in natural language all of the time.
+
+[307] Sure it will. But they will be tested far more stringently by both human experts and the smartest LLM models.
+
+[308] Venkat Rao's "Sloptraptions" essays ( [URL] are the version of this that isn't pithy. ( [URL] is particularly good.)
+
+[309] It seems like this was implemented as a way to insert tips, and then abused to insert ads, so the developers involved might not have been aware of that part until later?
+
+[310] They remind me so much of that group of people who insist the scammy magnetic bracelets[1] "balance their molecules" or something making them more efficient/balanced/productive/energetic/whatever. They are also impossible to argue with, because "I feel more X" is damn near impossible to disprove. [1] [URL] , [URL] , [URL]
+
+[311] The name of the model is not the end of the story. There is a Pareto frontier of performance vs computational cost, and the companies have various knobs and dials they can tune to trade off performance for cost. This is why openai reports costs of $1k/problem when they test their models on the math/coding benchmarks, yet charge you only $15/month for a subscription to their web interface.
+
+[312] A use case I’ve been working through is learning a language (not programming). You can use LLMs to translate and write for you in another language but you will not be able to say, I know that language, no matter how much you use the LLM. Now compare this to using the LLM with a grammar book and real world study mechanisms. This creates friction which actually causes your mind to learn. The LLM can serve as a tool to get specialized insight into the grammar book and accelerate physical processes (like generating all forms of a word for writing flashcards). At the end of day, you need to make an intelligent separation where the LLM ends and your learning begins. I really like this contrast because it highlights the gap between using an LLM and actually learning. You may be able to use the LLM to pass college level courses in learning the language but unless you create friction, you actually won’t learn anything! There is definitely more nuance here but it’s food for thought
+
+[313] These are not anywhere near equivalent. The fact that you think they are is laughable.
+
+[314] I actually did something similar recently for my website* and it was actually a Claude failure case; helped a little but ultimately cost me more time than doing it entirely myself. For my version I wanted the actual book spine images; since there's no database for these, I took pictures of my shelves (milkcrates) and wanted clickable regions. I also wanted the spines to link to a reasonable webpage for the book, falling back to goodreads if nothing else was available. It was very surprising to me that claude wasn't very good at even the latter. It took several rounds of prompt refinement, including very detailed instructions, to get even 75% non-broken links, from ~30% on first attempt. It really liked to hallucinate goodreads URLs with the book title in them but an invalid ID (the title part of URLs is ignored by goodreads). The former was less surprising... It attempted a very rough manual strategy for generating superimposed SVG outlines on the books, which often started okay but by the right side of the the image often didn't even intersect the actual spines. I tried to verbally coax it into using a third party segmenter, but with no luck. We eventually found a binary search style iterative cropping strategy that worked well but was taking 6 minutes and nearly a couple dollars per spine so I killed that and just did the SVG outlines in figma myself. * [URL] scroll down to find the bookcase and drag down on it to zoom and unlock the books
+
+[315] > Claiming that there will be no more SDEs of any kind, worldwide, in max 2 years, is an extreme position. Nobody said that. The claim is that within 24 months the models will have the capability required to replace all of us. I stand by that. How quickly that moves to everyone actually getting replaced is a social and economic question. There may very well be well be a long tail, I’m sure today you can find traditional weavers and barrel makers somewhere, they just happen to be economic novelties. For the record, I’ll say that by 10 years out the profession is hollowed out enough for it to count as destroyed, and the process has already begun.
+
+[316] If I could give an LLM to any historical figure, I would give it to Nietzsche.
+
+[317] I use local for code completions only. Which means models supporting FIM tokens. My current setup is the llama-vscode plugin + llama-server running Qwen/Qwen2.5-Coder-7B-Instruct. It leads to very fast completions, and don't have to worry about internet outages which take me out of the zone. I do wish qwen-3 released a 7B model supporting FIM tokens. 7B seems to be the sweet spot for fast and usable completions
+
+[318] If you have ~$25k to buy a H200 then don't buy one. Rent them out much cheaper and keep renting newer models when your H200 becomes an outdated paperweight. Assuming you ran inference for the full working day, you'd need to run your H200 for almost 2 years to break even. Realistically you don't run inference full time so you'll never realise the value of the card before it's obsolete.
+
+[319] Yeah I basically write pseudocode and let the ai take it from there.
+
+[320] Most of, if not every commit of claude code is now written by claude code itself without any human writing code, only promoting.
+
+[321] Today Codex decided that it could resolve the blocker by just changing the mandatory policy it was running up against into an “advisory policy.”
+
+[322] Other people are dumping on you, but I think you're getting at where the real 20x speedup exists. People who are 'senior' in one type of programming may be 'junior' in other areas -- LLMs can and do bridge those gaps for folks trying to work outside their expertise. This effect is real. If you're an expert in a field, LLMs might just provide a 2-3x speedup as boilerplate generators.
+
+[323] I'm not sure what you're arguing? I'm responding to: >> This way, LLMs add a bunch of comments, but it doesn't affect your actual experience in trying to read the code by saying that at least reading the code and generating comments is forcing some understanding. Is there a disagreement in that? You're saying that it's not (necessarily) enough understanding, which may be true but beside the point.
+
+[324] It has changed the paradigm from learning code syntaxis at a micro level to architecture, design and review at a macro level
+
+[325] Is vibe architecting a thing too, or is architecting to make your vibe coder work better something that the human needs to know?
+
+[326] What kinds of people are they hiring? 1 BR that used to be $2750 last year is now $3400, clearly they are getting paid a lot.
+
+[327] Ah, yes. That's crazy. I was thinking they were refering to the lax permissions of the agent by default.
+
+[328] … or, let’s see humans who are now 10-100x more productive (due to automation of mundane tasks that are already part of the training data) do the things you’re asking for.
+
+[329] Website says ¥200, which is €25, around USD28. That's a pretty big leap (5x), but still substantially cheaper than the average American hosting.
+
+[330] > Where in the heck are the efficiency gains? I think there's some confusion in your post. You're seeing people claiming that the rate their code changes is so fast that they find it hard to keep their mental model up to date and in sync with the actual codebase. They frame this as a LLM issue, but those of us who worked in large teams will understand how it feels to be faced with a dozen changes popping up in critical areas of a code base each time we prepare to submit our own code change. Once you understand this, you'll easily understand where all the efficiency gains are manifesting. Today's lone cowboy developers are experiencing the same type of struggles to keep up with a project that in the recent past affected projects worked on by large teams. I mean, think about it for a second: what do you think is behind this higher rate of change?
+
+[331] bravo, this is a great use of talent for society
+
+[332] Yeah, Ollama recently announces Cloud, as I think it still in beta and free, usage is generously too, enough to build and hack on. But I'm not sure about data training, I don't see the settings to turn this off..
+
+[333] I can already think of something more useful to pass on my genes than typing on keyboard all day.
+
+[334] 90's high school hobby programmer. I'd rather not use AI for programming if given the chance. For everything else I am pro AI.
+
+[335] It's a devious credibility hack! I learned it from newspapers: papers that publish prompt and clear corrections when they publish mistakes are more credible than papers that don't acknowledge their errors.
+
+[336] But the 120b model has just as bad if not worse formatting issues, compared to the 20b one. For simple refactorings, or chatting about possible solutions i actually feel teh 20b halucinates less than the 120b, even if it is less competent. Migth also be because of 120b not liking being in q8, or not being properly deployed.
+
+[337] I most certainly am. I taught myself how to program 40+ years ago and I love using Claude Code both at work and at home for hobby projects. It feels like going from walking to running. Love it!
+
+[338] Same here. Using Codex with GPT-5.2 and it has not once tried to make any git commits. I've only used it about 100 times over the last few months, though.
+
+[339] So much intelligence devoted to what is obviously a huge con - the Big Lie?
+
+[340] If that happens then there’s an issue. In the past I’ve hopped on a call with them and where I’ve asked them to show me it running. When it falls over I say here are the things the system should do, send me a video of the new system doing all of them. The embarrassment usually shames them into actually checking that the code works. If it doesn’t then you might have to go to the senior stakeholder and quietly demonstrate that they said it works, but it does not actually work. You don’t want to get into a situation where “integrate” means write the feature while others get credit.
+
+[341] > Propose ASCII drawings to explain complete systems. LLMs are very bad at ASCII drawings. [URL]
+
+[342] Latency matters for the autocomplete models. But IMHO those suck and generally just get in the way. For the big agentic tasks or reasoned questions, the many seconds or even minutes of LLM time dwarf RTT even to another continent. Side note: I recently had GPT5 in Cursor spend fully 45 minutes on one prompt chewing on why a bug was flaky, and it figured it out! Your laptop is not gonna do that anytime soon.
+
+[343] 10x productivity can also mean allowing a single staff member to do the boring work of 10 humans.
+
+[344] Are you sure ejaculated is the right word to use for that
+
+[345] I get excited for the things I built. I built them for my clients and I love that clients are genuinely happy with what I built for them. And then I send an invoice which is followed by a payment. I love that too, I love both. I dont't love doing some obscure integration of an API that should have been dead years ago but somehow still lives. I don't like squishing bugs because something doesn't work when the Sun is in the third house of Uranus on February 31st. Those are technical problems I don't like solving. My point is that you and I both love something else and that is totally fine. But I'm not sure if you can keep making money with only solving technical problems.
+
+[346] The most annoying thing in the LLM space is that people write articles and research with grand pronouncements based upon old models. This article has no mention of Sonnet 4.5, nor does it use any of the actual OpenAI coding models (GPT-5-Codex, GPT-5.1 Codex, etc), and based upon that, even the Opus data is likely an older version. This then leads to a million posts where on one side people say "yeah see they're crap" and on the other side people are saying "why did you use a model from 6 months ago for your 'test' and write up in Jan 2026?". You might as well ignore all of the articles and pronouncements and stick to your own lived experience. The change in quality between 2024 and 2025 is gigantic. The change between early 2025 and late 2025 is _even_ larger. The newer models DO let you know when something is impossible or unlikely to solve your problem. Ultimately, they are designed to obey. If you authoritatively request bad design, they're going to write bad code. I don't think this is a "you're holding it wrong" argument. I think it's "you're complaining about iOS 6 and we're on iOS 12.".
+
+[347] Website updated with more precise wording. Sorry for the confusion.
+
+[348] On the 100% cpu issue, I’m curious to know, what is the processor and was it performing any other cpu intensive work?
+
+[349] This is why we HAVE to have a local option and why we're building cortex.build. It's based on a small language model we trained exlusively for coding. We combine it with tools and a context graph designed to be more consistent than what's available today, especially with large codebases.
+
+[350] yes, it also exposed lots of hidden talent, which is more important. and fakers are nowhere to go, but LLMs are indeed a litmus test for them.

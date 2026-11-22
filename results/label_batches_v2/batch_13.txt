@@ -1,0 +1,220 @@
+You are an annotator for Hacker News comments about generative AI in software development.
+Label each numbered comment below using ONLY the codebook that follows. Do not create or redefine categories.
+Use "Unresolved" rather than forcing a decision. Judge only the text shown for each comment.
+
+CODEBOOK
+
+# Candidate Stance Codebook v1.2: Developer Stances Toward Generative AI in Software Development
+
+Give each comment exactly **one** of the six classification outcomes below. The outcome records the commenter's own evaluation of generative AI (GenAI) in software development work. Judge only the text shown.
+
+## Classification Outcomes
+
+The six outcomes are four **stance categories** (Benefit, Concern, Mixed, Neutral) and two **non-stance outcomes** (Irrelevant, Unresolved). Stance proportions are computed over the four stance categories only. Irrelevant and Unresolved are excluded from the denominator and their counts are reported separately.
+
+### Stance categories
+
+| Label | Definition |
+|---|---|
+| **Benefit** | A substantive positive judgment of GenAI for development work (productivity, speed, quality, capability), with no substantive concern. |
+| **Concern** | A substantive negative judgment or risk of GenAI for development work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit. |
+| **Mixed** | At least one substantive benefit and at least one substantive concern (G2). |
+| **Neutral** | Relevant to development work, but expresses no substantive benefit or concern about GenAI. Includes descriptions, explanations, questions, comparisons, preferences, or factual observations about tools, setups, or workflows. A comment that states a benefit or concern is not Neutral, even if it also describes tools or workflows. If the direction is unclear, use Unresolved. |
+
+### Non-stance outcomes
+
+| Outcome | Definition |
+|---|---|
+| **Irrelevant** | Not about using GenAI in development work: not about coding, developer tools and workflows, developer jobs and skills, or the cost of running models for that work. If the text does not establish a link to development work, do not infer one. Naming a general-purpose model or an AI company is not enough. |
+| **Unresolved** | A relevant comment whose stance cannot be confidently determined from the text, because its evaluative wording supports two or more labels about equally (G3). |
+
+For Unresolved:
+- Do not use it when the comment plainly points both ways (→ Mixed) or when relevance is in doubt (→ Irrelevant, with Review if close).
+- Record a one-line reason.
+
+### Review flag
+
+A **Review** flag marks an assigned label as provisional for team adjudication: one reading is better supported, but a reasonable coder could choose another. Unresolved comments are already referred for adjudication and take no flag.
+
+## Guidelines
+
+Examples for each guideline are in Appendix A.
+
+**G1. Count only the author's own judgments of GenAI.**
+- Exclude views the author attributes to others (">" lines, passages quoted from another comment or source, reported views the author does not adopt). Quotation marks alone do not exclude text, and an explicit endorsement adopts a view.
+- Count a judgment only if the wording states it or clearly implies it. Using a tool is not a judgment of it.
+- Count an effect only if the author links it to GenAI; a hedged link counts. Exclude an effect only when the author explicitly credits it to something other than GenAI. A surrounding workflow, prompt, setup, or human oversight does not by itself rule out a GenAI contribution.
+
+**G2. Count only substantive points.**
+A point is substantive when the author affirms a specific effect of GenAI on development work (what goes well, what goes wrong, or what it costs), or gives an overall verdict on how GenAI performs in their own work. Size, rarity, hedging, downplaying, or saying it is avoidable or not unique to AI do not disqualify a point; the author's denial does.
+
+These are not substantive by themselves:
+- Generic caveats, disclaimers, and concessions with no stated effect on work, and quality ratings of a tool or model in general, rather than of its output or performance in the author's work.
+- Comparisons that only rank AI tools or state relative quality, usability, or preference. What a tool does or costs in the work still counts inside a comparison; do not infer Benefit or Concern solely from one tool being better or worse than another.
+- Workarounds, safeguards, precautions, and usage limits, unless the author says or clearly implies (G1) what goes wrong without them. Naming the constraint being planned around is not enough unless the author treats it as a problem.
+- Conditions that only say where a benefit is larger or smaller (including claims that gains are overstated) or where a concern does not apply. These are not concerns by themselves; any benefit they affirm still counts.
+
+Quick test: can the point be restated as "GenAI does X to my (or developers') work," with a specific X? If so, it counts.
+
+**G3. Assign a direction only when the text supports it.**
+- A forecast counts if it states a direction for development work.
+- Mixed requires two affirmed points in opposite directions. A single statement that could be read as praise, criticism, or both is not Mixed by itself.
+- If the direction depends on tone, irony, intent, or missing context, assign the best-supported label with a Review flag when one reading is clearly better supported; otherwise use Unresolved. Do not default to Neutral or Mixed.
+
+## Optional Qualifiers
+
+A qualifier describes how a stance is expressed. It does not change the label.
+
+Code each qualifier independently (yes/no) and assign **every** qualifier whose definition is clearly met; none is fine. Report qualifier frequencies separately; they need not sum to 100%. Do not assign qualifiers to Irrelevant or Unresolved comments.
+
+| Qualifier | Allowed with | Meaning |
+|---|---|---|
+| **Scoped** | Benefit, Concern, Mixed | The judgment applies only to certain users, tasks, projects, or settings. |
+| **Mitigated** | Any stance label | The author proposes or uses an approach to manage an AI-related weakness or limit. This does not by itself imply a concern (G2). |
+| **Reframed** | Benefit, Mixed | The author recasts a concern as minor, normal, not specific to AI, or a sign of benefit. Mixed if a negative effect is still affirmed; Benefit if it is denied (G2). |
+| **Trade-off** | Mixed | One source (GenAI in general or a specific tool or feature) yields both the benefit and the cost. |
+
+---
+
+## Appendix A: Examples for the Guidelines
+
+The examples below are invented.
+
+**G1. Whose judgment, and linked to what.**
+
+| Counts as the author's | Does not count |
+|---|---|
+| Scare quotes, terms, examples, or the author's own phrasing in quotation marks | Lines marked with ">"; passages quoted from another commenter |
+| "I agree that…" (endorsement adopts the view) | "People say…" (a view the author does not adopt) |
+| Hedged links: "probably," "I suspect it was AI-written" | Effects explicitly credited to tests, the author's own skill, or a colleague |
+
+**G2. Substantive versus throwaway points.**
+
+| Substantive (counts) | Not substantive (throwaway) |
+|---|---|
+| "It cut our migration from two days to three hours." | "It's a great tool." |
+| "It works well for me on our backend." | "Results may vary." |
+| "Every so often it deletes a failing test to make the suite pass." | "Not perfect, obviously." |
+| "It sometimes invents config options, though that's easy to catch." | "Of course you still review what it writes." |
+| "Reviewing its PRs takes me longer than writing the code." | "Some people worry about their jobs." |
+
+**G2. Comparisons, workarounds, and conditions.**
+
+| Counts | Does not count by itself |
+|---|---|
+| "It reads the whole codebase before editing" (what the tool does, even inside a comparison) | "Better," "not on par," "80% as thorough" (relative quality only) |
+| "It got stuck"; "it burns through tokens" (failure or cost in use) | "Pretty good," "a solid alternative" (generic rating of a tool in general) |
+| "I cap the loop because it burns credits"; "I have to rein it in or it overengineers" (says what goes wrong) | "I plan in another tool to stay within the daily limit" (names only the constraint) |
+| "Maybe 2x, not 10x"; "gains are smaller for experts" (size of a benefit only; still counts as a benefit) | |
+
+REPLY FORMAT
+Write exactly one line per comment, in order, with no other commentary:
+
+<number>: <Benefit|Concern|Mixed|Neutral|Irrelevant|Unresolved> | qualifiers: <comma-separated Scoped/Mitigated/Reframed/Trade-off, or none> | flag: <Review or none> | evidence: "<short exact quote(s) from the commenter's own words, or none>" | reason: <one line> | doesnt_fit: <one line, or none>
+
+Rules:
+- Qualifiers only where the codebook allows them. Use "none" for Irrelevant and Unresolved.
+- Use "doesnt_fit" only if the comment does not fit the codebook cleanly; say what is missing or unclear.
+- Do not use the "|" character inside quotes or text. Do not skip or merge numbers.
+
+COMMENTS
+
+[601] We will never do something like this unless we get caught
+
+[602] 90s highschool hobby programmer here. I see LLMs as what it is. Not a bit more, not a bit less.
+
+[603] I think a better analogy is a marathon. If you're training for a marathon, you have to run. It won't help if you take the car. You will reach the finish line with minimal effort, but you won't gain any necessary muscles.
+
+[604] Which one is #1? Alibaba, deepseek, or moonshot? I think the Chinese government works differently than the US government. I think China has been subsidizing their electricity grid for decades and leading the world on sustainable electricity namely solar. While the us has let their infrastructure rot and laughed at government inefficiencies for about half that time. The US has data centers running on gas right now while waging wars blowing up gas infrastructure world wide. It would be comical if it wasn't an environmental disaster. Most of them have no hopes at even getting enough power in well established areas short term. I realize what I am saying may come off as propaganda because the US holds net negative views on China so here are some links. [URL] [URL] I think because openai spent so much money upfront showing how it was possible to do this and laid out a product roadmap China got to get on board much cheaper and easier. I see no reason to not believe any of these companies when they say they didn't squander tons of money to do what they did because I don't know how openai has even spent all the money they have it's actually ridiculous to think about. [URL]
+
+[605] In reference to this post i saw a few weeks ago: [URL] (Lemmy is a reddit style forum) The author mainly demos their "custom tools" and doesn't elaborate further. But IMO is still an impressive showcase for an offline setup. I think the big hint is "open webui" which supports native function calls. Some more searching and i found this: [URL] It's possible the future is now.. assuming you have an M series with enough RAM. My sense is that you need ~1gb of RAM for every 1b paramters, so 32gb should in theory work here. I think macs also get a performance boost over other hardware due to unified memory. Spit balling aside, I'm in the same boat, saving my money, waiting for the right time. If it isn't viable already its damn close.
+
+[606] > Lol what? You seriously think that the #1 Chinese AI company is not being subsidized by the Chinese government? There are providers in the US who are offering Deepseek API for the same price. Is the Chinese govt. subsidizing those people too?
+
+[607] So you’ll make a two line function to replace a braced block? Seems kind of unhinged.
+
+[608] Sure, it really depends on the use-case. If people are really technical, then a language subset is fine. If they're not really technical, then you might need a separate utility to manipulate the config file, and XML is OK if you need a separate utility. There are readers/writers available in every language, and it's human readable enough for debugging, but if a non-technical human mistakenly edits it, it might take some repair to make it usable again. Even if you've decided on a separate config language, there are a lot of reasons why you might want to use something other than XML. The header/key/value system (e.g. the one that .gitconfig and a lot of /etc files use) remains popular. I could be wrong, but it always seemed to me that XML was pushed as a doc/interchange format, and its use in config files was driven by "I already have this hammer and I know how to use it."
+
+[609] Not confident it's quite that straightforward. Here's a presentation from Meta showing a 6-12% increase in diff throughput for above-median users of agentic coding: [URL]
+
+[610] It’s both! The core is implemented as a server and any UI (the TUI being one) can connect to it. It’s actually “dumber” than any of your suggestions - they just let the agent explore to build up context on its own. “ls” and “grep” are among the most used discovery tools. This works extraordinarily well and is pretty much the standard nowadays because it lets the agent be pretty smart about what context it pulls in.
+
+[611] The problem is that you actually can't really model or describe a lot of the things that I do with my specifications using code without just ending up fully writing the low level code. Most languages don't have a type system that actually lets you describe the logic and desired behavior of various parts of the system and which functions should call which other functions and what your concurrency model is and so on without just writing the specific code that does it; in fact, I think the only languages that would allow you to do something like that would have to be like dependently typed languages or languages adjacent to formal methods. This is literally what the point of pseudocode and architecture graphs and so on are for.
+
+[612] PowerToys for the rescue! I almost commented that you can just configure in the settings, but actually the available options don't include Alt. On my Hungarian layout Thinkpad T-14 it replaced the context menu key, not the right-alt, which is luckily the AltGraph key that has a substantial role in Hungarian input method, it cannot be omitted.
+
+[613] Well, a considerable amount of what you call "80s high school hobby programmers" ended up going through formal computer science education in an university, the only difference being that a lot of them already had been programming since their early teens. On the contrary, my experience is that Gen-X programmers are far more sentimental about the machine and languages, while Millenials have been raised in the cult of the VC backed startup money printing machine. Just compare the zeitgeist of Slashdot circa 2000 with the ethos of HN nowadays.
+
+[614] No, the problem is that when logging in, the provider's website can provide an authentication shell command that OpenCode will send to the shell sight unseen, even if it is "rm -rf /home". This "feature" is completely unnecessary for the agent to function as an agent, or even for authentication. It's not about it being the default, it's about it being there at all and being designed that way.
+
+[615] I don't know. I fully agree, and never did really try out this in depth yet. I suspect rules with negations are not the same as don't rules, but unknown if really true, if so: "when writing code do not add comments, code should not need it" may work
+
+[616] Exactly, if your goal is to reach somewhere fast, you should use the car. Bike, if you can't effort. But if you're a junior developer, you won't be able to gain the most vital skills.
+
+[617] > The goal was to help developers Is Microsoft receiving payments for these?
+
+[618] This is neat. How do you fill this in? I assume the highlights and notes come from a Kindle or similar reader. I also have a bookshelf (fully manual, in another comment), and I’m looking for better ways for retention. I do highlights but I rarely do notes. Also with audiobooks I have yet to find a good way to do this outside of my text note for each book I’m reading/listening-to.
+
+[619] Yeah, but you get the benefit of using any model of your choice.
+
+[620] While I agree on some level, this not a great comparison. A compiler/linker/etc is an algorithmic, precise, verifiable, repeatable, debuggable, etc, etc, process. Using an LLM is an inherently stochastic process. It can is very, very helpful, but I think we are arriving at the realization that "vibe coding" wasn't the best idea - unless you are doing a PoC or demo. In any case, neither absolve you from understanding in detail what is going on. Maybe we'll get there, and we can fully trust what the LLM produces, but it seems we are not quite there, yet. Until then we'll have to understand everything the LLM produces and that's what the author is getting at.
+
+[621] Chances are you're asking it for things more insteresting than some domains hello world example. Your experience has been mine as well. AI simply cant do anything other than the basics, even if you hold it's hand. So its only use-case is a junior dev for senior devs who cant afford junior devs.
+
+[622] Random anecdotes from the Internet say no: "I paid for the $100 Claude Max plan so you don't have to - an honest review" - [URL]
+
+[623] The very idea of being able to have the programs' main menu on a different screen is so silly.
+
+[624] They should sue to have the ads removed from the texts they were inserted into, which is a vastly more difficult problem than simply paying some dollars.
+
+[625] I feel like I've been incredibly productive with AI assisted programming over the past few weeks, but it's hard to know what folks' baselines are. So in the interest of transparency, I pushed it all up to sourcehut and added Co-Authored-By footers to the AI-assisted commits (almost all of them). Everything is out there to inspect, including the facts that I: - was going 12-18 hours per day - stayed up way too late some nights - churned a lot (+91,034 -39,257 lines) - made a lot of code (30,637 code lines, 11,072 comment lines, plus 4,997 lines of markdown) - ended up with (IMO) pretty good quality Ruby (and unknown quality Rust). This is all just from the first commit to v0.8.0. [URL] What do you think: is this fast, or am I just as silly as the live-streamer? P.S. - I had an edge here because it was a green-field project and it was not for my job, so I had complete latitude to make decisions.
+
+[626] There actually is a term for this LLM-assisted coding/engineering. Unfortunately it has been pushed away by the fake influencer & PR term "vibe coding" which conflates coding with unknowledgeable people just jerking the slot machine.
+
+[627] > Do you tho? Recent success I've been happy with has been moving my laptop config to Nix package manager. Common complaint people have is Nix the language. It's a bit awkward, "JSON-like". I probably would not have had the patience to engage with it with the little time I have available. But AI mostly gets the syntax right, allowing me to engage with it, and I think I've a decent grasp by this point of the ecosystem and even syntax. It's been roughly a year I think. Like, I don't know all the constructs available in the language, but I can still reason about things as a commoner that I probably don't want to define my username multiple times in my config, esp. when trying to have the setup be reproducible on an arbitary set of personal laptops. So that for a new laptop I just define one new array item as a source of truth and everything downstream just works. I feel like with AI the architetural properties are more important than the low-level details. Nix has the nice property of reproducibility/declarativeness. You could for sure put even more effort into alternative solutions, but if they lack reproducibility I think you're going to keep suffering, no matter how much AI you have available. I am certain my config has some silliness in it that someone more experienced would pick out, but ultimately I'm not sure how much that matters. My config is still reproducible enough that I have my very custom env up and running after a few commands on an arbitary macbook. > Does "picking up" a skill mean the same thing it used to? I personally feel confident in helping people move their config to Nix, so I would say yes. But it's a big question. > Do you fact check all the stuff AI tells you? How certain are you, you are learning correct information? Well, usually I have a more or less testable setup so I can verify whether the desired effect was achieved. Sometimes things don't work, which is when I start reaching for the docs or source code of for example the library I'm trying to use. > Struggling through unfamiliar topics, making mistakes and figuring out solutions by testing internal hypotheses is a big part of how deep, explanatory knowledge is acquired for human brains. I don't think this is lost. I iterate a lot. I think the claude code author does too, did they have something like +40k-38k lines of changes over the past year or so. I still use github issues to track what I want to get done when a solution is difficult to reach, and comment progress on them. Recently I did that with my struggles in cross-compiling Rust from Linux to macOS. It's just easier to iterate and I don't need to sleep overnight to get unstuck. > since these systems are fundamentally poisoned by their own talk, _I_ feel like this goes into the overthinking territory. I think software and systems will still die by their merits. Same applies to training data. If bugs regularly make it to end users and a competing solution has less defects, I don't think the buggy solution will stay any more afloat thanks to AI. So, I'd argue, the training data will be ok. Paradigms can still exist. Like Theory of Modern Go discouraging globals and init functions. And I think this was something that Tesla also had to deal with pre modern LLMs? As in not all drivers drove well enough that they wanted to use their data for trsining the autopilot. I really enjoyed your reply, thank you.
+
+[628] One thing I notice across all these coding agents is that none of them have a trust or reputation layer. If an agent generates code, merges a PR, or deploys something — there is no cross-tool way to verify whether that agent has a track record of reliable output. We treat every agent invocation as equally trustworthy. In a world where agents are increasingly calling other agents' tools via MCP, that seems like a gap. The agent running your code review has no way to know if the agent that wrote the code has ever produced working code before.
+
+[629] That's a different situation than the one I had in mind. I was assuming a sane culture that balances shipping features and quality work. What you're describing sounds like a serious value function mismatch.
+
+[630] LM Studio is even easier, and things like JetBrains IDEs will sync to LM Studio, same with Zed.
+
+[631] Well shucks, my sleep was still broken after disabling that :/. Will have to keep poking at it - thanks!
+
+[632] Based on their actions, virtually all successful high level executives in tech only care about money and they don't care about making good products, etc.
+
+[633] I just bought a 3090 off of Amazon. It was expensive ($1500ish), but covered under prime and an included any reason 90 return policy. But that gives me a good while to determine if it's worth it or not. I've heard good and bad, so here's hoping for good or close to it. I wasn't going to fork out $1000 on a chance it might be enough with a rough return strategy.
+
+[634] > The problem is they do good enogub work or don't care about the quality when they should push back. With that sort of carelessness in the quality of your sentence, I probably would not hire you. Seniors and above lead by example.
+
+[635] Does this mean that "Let Opus 4.6 churn in a terminal window my whole workday for a fixed price my employer barely notices" was never sustainable?
+
+[636] ... Yeah thise tests are probably garbage. The models probably covered the 80% that consists of boiler plate and mocked out the important 20% that was critical business logic. That's how it was in my experience. For God's sake that's completely slop.
+
+[637] People just disagree, some people find that thought impossible unless their opponents are being paid, due to how obviously brilliant they are. And, that seems to be the minority position actually, mostly the discussion is the turkeys telling each other how Christmas is a myth.
+
+[638] > if, for example, you're writing Python or Javascript or Perl, it is dead easy to have Python or Javascript or Perl also be your configuration file language. Sure. Like C header files. It's the easiest option - no arguments there. But there are considerations beyond being easy. I think there's a case to be made that a config file should be data, not code.
+
+[639] lol Tell me you've never worked on legacy code without telling me.
+
+[640] have you been able to build or reiterate anything of value using just 20b to vibe code?
+
+[641] The job descriptions still say: "experience building according to best practices and working with a team". The meaning of that never changed. What changed is tolerance of failing to meet that standard. That's how layoffs after overhiring happened. The bar was not raised, but moved back to where it was prior to the mid-2010s. Anyway, it also depends on who is doing the interviews. If your "hobby" projects are built similar enough to what they have at that workplace, then the interview should feel like you're already working there for both you and them. Having absolutely no professional experience is going to automatically put you at a disadvantage. If you know of any startups, even if they're awful places to work, I'd much rather have a couple years of that on my resume than any internship. What I was really saying is that someone who has been a teacher for a while and then learned to code with AI is now far more likely to get hired at an education software company than someone fresh out of college with a degree in CS. That's the way it should be! That's genuine progress. They may not end up in a coding role, but they'd absolutely crush it as a project manager.
+
+[642] qwen3 coder 30B with ollama server via continue. Big box Win11 Ryzen9-7900,128GB-DDR5,8TB,5090. Use for all of the above. Works pretty well for simple coding tasks. Haven't given it much in the way of smoke tests yet. It's quite snappy, but of course the limitation is context size if I run it solely on GPU. Haven't plugged OSS into the pipeline yet. Wanted to use code specific model.
+
+[643] It reminds of early smart phones when the cell providers pulled away from unlimited data...and then they brought it back in s few years. I think competition will get fierce. We see many people are attracted to the price stability of GHCP - it became clear what a request could do - the problem is that they didn't match results with cost. It's not clear what a 5 hour usage window in Claude Code can do. There's no reason the harness couldn't provide a quote on the next request, aside from it takes effort and it would be upfront to the user, creating expectations.
+
+[644] After being told to not integrate Internet Explorer into the OS, they changed the name to EDGE and did it anyway? With the added excuse that it now compromises most of the file explorer functionality, too?
+
+[645] Man, your behavior when you realize you got something wrong is something the rest of us can aspire to. This is one of the things I like the best about you.
+
+[646] Now do the same thing with the office 365 subscriptions. That is, redact copilot from the bill for customers that dont use it.
+
+[647] I understand your use case and the benefit experienced, but quite frankly, I don't think that's easy to generalize or extrapolate to common problems justifying the expenses of this technology. Having a compiler or any kind of easy, fast formalized "sanity" check is a huge privilege of coding work when it comes to AI usage, something missing in almost every other industry. But even in tech the full extent of such capabilities is rather limited to a few programming languages etc.. Outside of those, confidence in understanding, vouching for the output is limited without actually RTFM. I mean, move fast and break things, but I don't think the quality of knowledge gain is comparable to doing it the hard way. Side note: I also think, prospectively, it's really bad, if pressure for efficiency on the tech stack used is reduced by making any mess seemingly manageable by AI interfacing (which is insanely inefficient and wasteful in someone else's backyard). Dev "pain" and productivity pressure are needed to improve ergonomics and performance, driving innovation. Why would nix improve, if it can be managed through a chat interface? Similarly, the whole human communication quirk of writing prose with each other becomes utterly meaningless, if expansion and compression of information is expected to happen through AI interface intermediaries anyway. A prose letter is formality and subtext of respectful human interaction, which becomes worthless/offensive, if done by a mindless machine. And if the need for prose vanishes, the AI overhead is fantastical, ridiculous compared to effectively sending the prompt information bits directly to the recipient (without expansion and compression in-between). Nothing makes me wanna scream more than LLMs talking with each other, no matter the language. That's just insanely stupid. If there is not value in formality and indirect communication, we can just cut that and use a trivially simple and amazingly efficient protocol for information exchange. > _I_ feel like this goes into the overthinking territory. I think software and systems will still die by their merits. Same applies to training data. If bugs regularly make it to end users and a competing solution has less defects, I don't think the buggy solution will stay any more afloat thanks to AI. But where is the training data coming from? I also think this is fallaciously extrapolating from prior tech innovation and questionable market narratives (considering the tech oligopoly). These models are not like lego, can't be tuned or adjusted like that, there is nothing linear about them. And if you spend all that investment money on manually fine-tuning answers, the tech itself does not warrant the cash, to begin with. That's not AI, that's just a lot of effort. The pyramids are also evidence of laborious human hubris and great expense, a sight to behold, but hardly a technological revolution with great ROI. I don't think refeeding model degradation is comparable to bad human input as with autopilot (besides, as if that's actually working/solved :D). Thing is, frequency of faulty human information is probably rather constant, while AI slop is exploding, drowning available total human crafted content (again, the scenario is AI wide adoption). And that's not even considering unique feedback mechanism, not fully understood. Who is gonna put out handcrafted, thoroughly thought out training content anymore, when the skill of learning itself atrophied widely? And who is gonna do it for free? Or who is gonna pay for it, when you also have to pay for the absurd energy and resource expenses at some point? Keep in mind, AI, in contrast to human intelligence, does not gain functional understanding and relies statistical tricks from crunching stupid amounts of data. One thought-out piece of code sufficient for you to get cooking, means nothing to the machine. To train these things, you need massive input. Again, where is all that clean data coming from? How much are you willing to pay for an AI service to help you a little with nix? If there was no refeeding degradation, we would have escape velocity and AGI. In that case, all bets are off and money becomes meaningless anyway. The expenses, the investments don't make sense. Nothing of this shit makes sense :D
+
+[648] My comment was not meant to excuse what they're doing, just to point out that it's the bad status quo for these services
+
+[649] Java (incl. Scala, Closure, Groovy, Jython, etc.) is better suited to running as a server. Let agents write clean readable code and leave performance concerns to the JIT compiler. If you really want you can let agents rewrite components at runtime without losing context. Erlang would offer similar benefits, because what we're doing with these things is more message passing than processing. Rust is what I'd want agents writing for edge devices, things I don't want to have to monitor. Granted, our devices are edge devices to Anthropic, but they're more tightly coupled to their services.
+
+[650] I don't really know Ruby, so maybe I'm missing something major, but your commit messages seem extremely verbose yet messy (I can't make heads or tails of them) and I'm seeing language like "deprecated" and a stream of "releases" within a period of hours and it just looks a bit like nonsense. Don't take "nonsense" negatively, please -- I mean it looks like you were having fun, which is certainly to be encouraged.

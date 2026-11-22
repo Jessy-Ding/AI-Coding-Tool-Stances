@@ -1,0 +1,220 @@
+You are an annotator for Hacker News comments about generative AI in software development.
+Label each numbered comment below using ONLY the codebook that follows. Do not create or redefine categories.
+Use "Unresolved" rather than forcing a decision. Judge only the text shown for each comment.
+
+CODEBOOK
+
+# Candidate Stance Codebook v1.2: Developer Stances Toward Generative AI in Software Development
+
+Give each comment exactly **one** of the six classification outcomes below. The outcome records the commenter's own evaluation of generative AI (GenAI) in software development work. Judge only the text shown.
+
+## Classification Outcomes
+
+The six outcomes are four **stance categories** (Benefit, Concern, Mixed, Neutral) and two **non-stance outcomes** (Irrelevant, Unresolved). Stance proportions are computed over the four stance categories only. Irrelevant and Unresolved are excluded from the denominator and their counts are reported separately.
+
+### Stance categories
+
+| Label | Definition |
+|---|---|
+| **Benefit** | A substantive positive judgment of GenAI for development work (productivity, speed, quality, capability), with no substantive concern. |
+| **Concern** | A substantive negative judgment or risk of GenAI for development work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit. |
+| **Mixed** | At least one substantive benefit and at least one substantive concern (G2). |
+| **Neutral** | Relevant to development work, but expresses no substantive benefit or concern about GenAI. Includes descriptions, explanations, questions, comparisons, preferences, or factual observations about tools, setups, or workflows. A comment that states a benefit or concern is not Neutral, even if it also describes tools or workflows. If the direction is unclear, use Unresolved. |
+
+### Non-stance outcomes
+
+| Outcome | Definition |
+|---|---|
+| **Irrelevant** | Not about using GenAI in development work: not about coding, developer tools and workflows, developer jobs and skills, or the cost of running models for that work. If the text does not establish a link to development work, do not infer one. Naming a general-purpose model or an AI company is not enough. |
+| **Unresolved** | A relevant comment whose stance cannot be confidently determined from the text, because its evaluative wording supports two or more labels about equally (G3). |
+
+For Unresolved:
+- Do not use it when the comment plainly points both ways (→ Mixed) or when relevance is in doubt (→ Irrelevant, with Review if close).
+- Record a one-line reason.
+
+### Review flag
+
+A **Review** flag marks an assigned label as provisional for team adjudication: one reading is better supported, but a reasonable coder could choose another. Unresolved comments are already referred for adjudication and take no flag.
+
+## Guidelines
+
+Examples for each guideline are in Appendix A.
+
+**G1. Count only the author's own judgments of GenAI.**
+- Exclude views the author attributes to others (">" lines, passages quoted from another comment or source, reported views the author does not adopt). Quotation marks alone do not exclude text, and an explicit endorsement adopts a view.
+- Count a judgment only if the wording states it or clearly implies it. Using a tool is not a judgment of it.
+- Count an effect only if the author links it to GenAI; a hedged link counts. Exclude an effect only when the author explicitly credits it to something other than GenAI. A surrounding workflow, prompt, setup, or human oversight does not by itself rule out a GenAI contribution.
+
+**G2. Count only substantive points.**
+A point is substantive when the author affirms a specific effect of GenAI on development work (what goes well, what goes wrong, or what it costs), or gives an overall verdict on how GenAI performs in their own work. Size, rarity, hedging, downplaying, or saying it is avoidable or not unique to AI do not disqualify a point; the author's denial does.
+
+These are not substantive by themselves:
+- Generic caveats, disclaimers, and concessions with no stated effect on work, and quality ratings of a tool or model in general, rather than of its output or performance in the author's work.
+- Comparisons that only rank AI tools or state relative quality, usability, or preference. What a tool does or costs in the work still counts inside a comparison; do not infer Benefit or Concern solely from one tool being better or worse than another.
+- Workarounds, safeguards, precautions, and usage limits, unless the author says or clearly implies (G1) what goes wrong without them. Naming the constraint being planned around is not enough unless the author treats it as a problem.
+- Conditions that only say where a benefit is larger or smaller (including claims that gains are overstated) or where a concern does not apply. These are not concerns by themselves; any benefit they affirm still counts.
+
+Quick test: can the point be restated as "GenAI does X to my (or developers') work," with a specific X? If so, it counts.
+
+**G3. Assign a direction only when the text supports it.**
+- A forecast counts if it states a direction for development work.
+- Mixed requires two affirmed points in opposite directions. A single statement that could be read as praise, criticism, or both is not Mixed by itself.
+- If the direction depends on tone, irony, intent, or missing context, assign the best-supported label with a Review flag when one reading is clearly better supported; otherwise use Unresolved. Do not default to Neutral or Mixed.
+
+## Optional Qualifiers
+
+A qualifier describes how a stance is expressed. It does not change the label.
+
+Code each qualifier independently (yes/no) and assign **every** qualifier whose definition is clearly met; none is fine. Report qualifier frequencies separately; they need not sum to 100%. Do not assign qualifiers to Irrelevant or Unresolved comments.
+
+| Qualifier | Allowed with | Meaning |
+|---|---|---|
+| **Scoped** | Benefit, Concern, Mixed | The judgment applies only to certain users, tasks, projects, or settings. |
+| **Mitigated** | Any stance label | The author proposes or uses an approach to manage an AI-related weakness or limit. This does not by itself imply a concern (G2). |
+| **Reframed** | Benefit, Mixed | The author recasts a concern as minor, normal, not specific to AI, or a sign of benefit. Mixed if a negative effect is still affirmed; Benefit if it is denied (G2). |
+| **Trade-off** | Mixed | One source (GenAI in general or a specific tool or feature) yields both the benefit and the cost. |
+
+---
+
+## Appendix A: Examples for the Guidelines
+
+The examples below are invented.
+
+**G1. Whose judgment, and linked to what.**
+
+| Counts as the author's | Does not count |
+|---|---|
+| Scare quotes, terms, examples, or the author's own phrasing in quotation marks | Lines marked with ">"; passages quoted from another commenter |
+| "I agree that…" (endorsement adopts the view) | "People say…" (a view the author does not adopt) |
+| Hedged links: "probably," "I suspect it was AI-written" | Effects explicitly credited to tests, the author's own skill, or a colleague |
+
+**G2. Substantive versus throwaway points.**
+
+| Substantive (counts) | Not substantive (throwaway) |
+|---|---|
+| "It cut our migration from two days to three hours." | "It's a great tool." |
+| "It works well for me on our backend." | "Results may vary." |
+| "Every so often it deletes a failing test to make the suite pass." | "Not perfect, obviously." |
+| "It sometimes invents config options, though that's easy to catch." | "Of course you still review what it writes." |
+| "Reviewing its PRs takes me longer than writing the code." | "Some people worry about their jobs." |
+
+**G2. Comparisons, workarounds, and conditions.**
+
+| Counts | Does not count by itself |
+|---|---|
+| "It reads the whole codebase before editing" (what the tool does, even inside a comparison) | "Better," "not on par," "80% as thorough" (relative quality only) |
+| "It got stuck"; "it burns through tokens" (failure or cost in use) | "Pretty good," "a solid alternative" (generic rating of a tool in general) |
+| "I cap the loop because it burns credits"; "I have to rein it in or it overengineers" (says what goes wrong) | "I plan in another tool to stay within the daily limit" (names only the constraint) |
+| "Maybe 2x, not 10x"; "gains are smaller for experts" (size of a benefit only; still counts as a benefit) | |
+
+REPLY FORMAT
+Write exactly one line per comment, in order, with no other commentary:
+
+<number>: <Benefit|Concern|Mixed|Neutral|Irrelevant|Unresolved> | qualifiers: <comma-separated Scoped/Mitigated/Reframed/Trade-off, or none> | flag: <Review or none> | evidence: "<short exact quote(s) from the commenter's own words, or none>" | reason: <one line> | doesnt_fit: <one line, or none>
+
+Rules:
+- Qualifiers only where the codebook allows them. Use "none" for Irrelevant and Unresolved.
+- Use "doesnt_fit" only if the comment does not fit the codebook cleanly; say what is missing or unclear.
+- Do not use the "|" character inside quotes or text. Do not skip or merge numbers.
+
+COMMENTS
+
+[451] Did you see this last year about the origins of potatoes? I'd like to get into grafting fruit trees, my uncle was a major fruit eater and filled the yard with many varieties of apples and pears. The apple tree where I live was a mess and I've jsut started the pruning to get it under control. [URL]
+
+[452] Different architectures, different RL training loops, maybe memory modules [1][2] as part of the architecture, focusing on efficiency, the giant troves of data we're generating by using claude code/gemini-cli/opencode, there's lots of research to be made. [1] [URL] [2] [URL]
+
+[453] I am yet to see an "AI doesn't impress me" comment that added anything to the discussion. Yes, there's always going to be a state of the art and things that are as of yet beyond the state of the art.
+
+[454] If I told someone to just make changes and don’t provide any commentary, I would not be that surprised to get mystery changes. I’d say that was my fault to a large extent. I’d also consider that I was being a bit rude, and probably got what I deserved. But this is not a normal human interaction. I probably wouldn’t give somebody a “no feedback” rule, and if I was on the receiving end of such a request I would definitely want to clarify what they meant. Without the ability to negotiate or push-back, the bot is in a very tough position.
+
+[455] Under current kernels (6.17) it seems there is an issue with the webcam driver, [URL] . looks like there are still some issues with sleep/webcam at this time, they might be fixed by the 6.18 release. I got sleep working by disabling webcam in the bios for now.
+
+[456] One thing I don’t get with a lot of these agents.md and other skills are… why not throw as much mechanical checks and other stuff at the repo to constrain as you want instead of asking a non-deterministic agent (squishy or non-squishy) to maintain it. With the mechanical routes, we get checks, failures, and so much more. A bit wild to me. Make an agent operate within defined constraints and yell at it when it doesn’t.
+
+[457] this was bound to happen but the knee-jerk changes recently is just hilarious. having seen tens of millions of tokens (total; albeit not split by type) for a plan-agent workflow of a simple few line change, they should be also spending time on optimizing their internal orchestration. i think the claude licensing on time-based limits would have been the least frustrating outcome, even if for the short-term. anyways, it was fun while it lasted (especially when opus 4.6 was initially 1x lol). also, recession indicator anyone?
+
+[458] I’m not an AI hater and I still think it should be disclosed. That’s how it should be approached.
+
+[459] Sortof. Top research universities are mostly not vocational schools. But they do mostly figure on you picking up, say, Python on your own alongside the algorithms classs (and a ton of basic mechanical stuff). I was a TA in grad school and did some tutoring and some students just didn't have the math basics they needed. I could help with a few things but couldn't really teach remedial high school math.
+
+[460] you haven't contributed much to GitHub since 2022? *edit unless your commits are elsewhere?
+
+[461] This is a great break down and thanks for including the type of questions you ask depending what model you use. What coding tasks do you use Qwen3 Coder 30b model for? Simple function definitions and / or as autocomplete in VSC?
+
+[462] My problem is always the time necessary to get good at the tool is slightly more than just brute forcing it one more time.
+
+[463] >It seems we've uncovered several feasible answers to your question of "why would you want that?" Fair enough
+
+[464] Two thoughts: (1) the long-term health of the community has to be the priority here. Otherwise it won't survive—all the default internet vectors point the other way; (2) it's possible to push back, express skepticism, etc., in way that respects the person on the other side of the conversation and isn't just venting the impulse to shame the other. You guys (<-- by which I really mean all of us in this community) need to remember that you're not just addressing a $BigCo abstraction when you post replies to someone else's comments. You're talking to an individual human. Sure, they may be working for a large and powerful company; but in the HN context the power dynamic is actually quite the reverse. If you put yourself in their shoes for a minute, it shouldn't be so hard to recognize that. Like I said upthread, I agree with you on the underlying issue. But we also have to preserve the container, and the latter has to take precedence.
+
+[465] I use it purely as a search engine. It is pretty good at dehtml/dejs/decss or a distraction free access to articles / docs. I had dabbled with claude for purely writing testcases which I'm very lazy at. But man, people really oversell LLM's coding capabilities. It is good at pattern matching and replicating elsewhere. That's about it. I had asked a simple question to opus 4.5. > Python redis asyncio sample code. The 3 attempts at generation all failed at the import statement. I verified if such an import structure ever existed in older versions. Never. But it looked convincing enough though!? Is it because there is not much asyncio code (2014) is available for claude to train on?
+
+[466] So it turns out that a lot of these unix utilities have such bad UX that having a tool that knows how to really leverage them feels like a superpower. If you've ever used an LLM to deal with ffmpeg you'll know exactly what I mean.
+
+[467] Ok, but if you wrote some massive corpus of code with no testing it probably would not compile either. I think if you want to make this a useful experiment you should use one of the coding assistants that can test and iterate on its code, not some chatbot which is optimized to impress nontechnical people while being as cheap as possible to run.
+
+[468] Do you hate the "Ribbon" UI that got forced into everything in Win8+? That's what telemetry was used for. Every advanced user turned that off when they gave us the option, and now we have every UI on the computer designed for Grandma.
+
+[469] It's a multifaceted principled stand I take for reasons I do not wish to get into on HN. There are more than enough people I can associate with who feel similarly to me outside of work and HN that I will not feel particularly compelled to use LLMs anytime soon. I cannot say this will remain the case forever, however, I just don't experience FOMO about these things. As it stands today, I accomplish tasks at the speed of understanding, and that's with my "ancient" tooling.
+
+[470] Good project, nice write-up. However, to me as a person with an anti-library as well, this kind of defies the purpose of having it in the first place. I can't say I browse my books too often but when I want to find something, I'd rather browse physical things on a shelf rather than some out-of-date UI with fetched thumbnails. Of course the organization happens in physical space too: this is why we have shelves, labels and such. Obviously no judgement or criticism for the author, just sharing thoughts.
+
+[471] I work in an extremely security minded industry. There are strict guidelines about what we can and can't use. JetBrains isn't excluded for technical reasons, but geopolitical ones. The AI models we use are all internally hosted, and any software we use has to go through an extensive security review.
+
+[472] > > Many of the most renowned Romans in the original form of the Olympics and in Boxing were Roman Senators > In the original form of the Olympics, a Roman senator would have been ineligible to compete, since the Olympics was open only to Greeks. I did debate how to word that mixing of Greek and Roman things in the same sentence. I had emotional context I wanted to convey and considered a word like Decathlon there as more technically correct, but then fought the modern context that of the people that even know what the Decathlon is they know it in the context of it being a smaller event in the modern Olympics, from which perspective Olympics remains more technically correct as the modern English word for both. As to the text you are quoting, I think it as much supports my claims as you think it doesn't. Ignoring the subject change from "weightlifting" (and sports more generally) to farming and soldiering, it mostly describes the general state of armies and feudalism in general through much of time: you have the rank and file from blue collar classes, and you have the officer corps from white collar classes. The wealthier class is fewer, but given more charge and importance. The lower class does more of the grunt work. The Romans had rich Officers and blue collar "enlisted". The myth that I was referring to was that weightlifting is somehow a new invention because no one labors physically anymore. There have always been leisure classes that needed to lift weights as a hobby to get good at sports (and that class was also more often awarded medals in sports or important commands in armies, if we want to also connect to the blog post you quoted). As far as I'm aware there was never a period in recorded history where "everyone" was equally fit from physical labor and there was no such thing as training and gyms and needing leisure time to do that. [Further tangent: Even "pre-history" and the modern (mis)conception of the "paleo ideal" idea of tribes of equally buff hunter-gatherers starts to fall apart when you ask questions about family units or what they think the "gatherer" side of the equation meant (and manage to divorce it from modern ideas of agriculture being highly intense labor) or what those societies would look like if more people lived to old age or how those societies survived things like the Ice Age (fattier and more hibernatory, because we are a mammalian species, we cannot escape that).]
+
+[473] I have no idea in general, but I was an 80s high school hobby programmer and don't think this way, nor do the devs I know who are roughly of the same vintage.
+
+[474] The models I could reasonably run at home aren't experiencing big price hikes, as far as I'm aware. Price is a reason to escape many proprietary models, but not so much a reason to self host. Buying an expensive GPU mostly for AI purposes is not likely to save money unless you load it all day long.
+
+[475] Again, though, both of them agreed to that. Anthropic just didn't want to spy on Americans.
+
+[476] Exactly this. I can't count the number of enterprises with their whole stack inside of Microsoft's ecosystem. Many of these enterprises are grid-locked with the IT department and AI usage.
+
+[477] I'm being told by the corporate leadership that the future of software is basically babysitting agents. "You won't write code anymore, everything will be done through agents. Your job is to direct and review." It is deeply, deeply depressing.
+
+[478] Yes, that's right. I mainly read on the kindle and I make a lot of notes and highlights while reading. These notes are synced to Amazon's cloud, which I can access by scraping read.amazon.com. I read paperbacks too, but I just add these to the library manually. No highlights from these. I think highlighting is why I strongly prefer ebooks nowadays.
+
+[479] That depends a lot on the system prompt and the tooling available to the model. Are you trying thin in Claude code or Factory.ai, or are you using a chat interface? The difference in the outcome can be large.
+
+[480] I pretty well span the devops spectrum from building/maintaining services to running/integrating/monitoring them in prod. LLMs are definitely better at the dev side than the ops side, no doubt about that. And when it comes to firewalld and many other sysadmin tools I agree it can often be faster to just hand type than to have the LLM do it. Even just writing Dockerfiles it's often faster to do it by hand than the LLM because the LLM will screw it up 6 to 12 times before getting it right, and usually "getting it right" is because I told it something like, "dude you can't mount, you need to copy." It's especially insanely stupid when it comes to rootless podman. But that said, there are still plenty of ops-y situations where AI can be very helpful. Even just "here's a 125k lines of prod logs. Can you tell me what is going wrong?" has saved me lots of time in the past, especially for apps that I'm not super familiar with. It's (sometimes) pretty good at finding the needle in the haystack. The most common workflow I have now is to point an agent at it and while it's griding on it I'll do some hand greps and things. I've gotten to the bottom of some really tricky things much faster because of it. Sometimes it points me in the wrong direction (for example, one time it noticed that we were being rate-limited by the Cloudflare API, and instead of adding a single flag to the library calls it wrote it's own very convoluted queue system. But it was still helpful because at least it pinpointed the problem). The other "small pieces of software" I find it very helpful for are bash functions or small scripts to do things. The handwritten solution is usually quick, but rarely as resilient/informative as it could be because writing a bunch of error handling can 5x or 10x the handwritten time. I will usually write the quick version, then point AI at it and have it add arg passing/handling, error handling, and usage info/documentation. It's been great for that.
+
+[481] This specific example to me is less likely a consequence of model collapsing, but the "personality" adjustment about how aggressively it should read into the user's intention. From time to time, I enjoy the model guessing what I meant rather than what I wrote. For example, "Find the backend.py" can be auto-corrected into "find the app.py".
+
+[482] I literally have 3 folders, each on their own branch. But lately I use 1 folder a lot but work on different features (that won't introduce "merge conflicts" in a sense). Or I do readonly explorations (code auditing is fun!) and another one makes edits on a different feature, and maybe another one does something else in the Flutter app folder. So fairly easy to parallelize things like this. Next step is to install .net sdk + claude on some vm's and just trigger workflows from there, so no ide involved.. You won't be able to parallelize things if you just use the IDE's and their plugins. I do mine in the terminal with extra tabs, outside of the IDE.
+
+[483] ive been iterating on something very similar as well :D started in september and give it 30-60 mins here and there. i ended up with rows instead of a horizontal scroll. There definitely hve been a handful of times claude made terrible decisions and described them as brilliant, but with some very heavy guidance and worktrees its still (feels at least) quicker than if i wrote it out. cool to check out your version as well thanks for sharing.
+
+[484] I have to imagine those are the people being hit hardest at the moment.
+
+[485] Having access to internet could be important for looking up docs and things like that.
+
+[486] The real test for your theory is what people do when they're not getting paid. I have never in my life heard of a large forum/subreddit/WhatsApp group for cleaning toilets. There are no toilet cleaning meetups. Some, actually many, jobs are just shitty.
+
+[487] My biggest pet peeve with agents is when people beg their (non-deterministic) agents to do something that a lint rule could've accomplished
+
+[488] Note as of yesterday, they retired the lite coding plan you're talking about. New buy-in is $50/month for the pro plan unless you were already on the lite plan.
+
+[489] Not the OP, my two cents: Comments should be written only when there is (hidden) complexity or external context strictly required. Otherwise it is just easier to read the code. Comments then signal one of two things: a) the following code is really complex and I need to tread carefully, or b) this code is complicated, and could benefit from a refactor. In regards to agentic coding, all these comments are extra contents, driving down quality while increasing cost. Agents also tend to be inconsistent about updating comments, I've had cases repeatedly where a comment did not match the code, at which point it is just a documentation liability.
+
+[490] Seeing as you've chosen to be ambiguous, I'll interpret your comment positively :) Otherwise feel free to put forward a criticism
+
+[491] Laptop: Apple M2 Max, 32GB memory (2023) Setup: Terminal: - Ghostty + Starship for modern terminal experience - Homebrew to install system packages IDE: - Zed (can connect to local models via LM-Studio server) - also experimenting with warp.dev LLMs: - LM-studio as open-source model playground - GPT-OSS 20B - QWEN3-Coder-30B-AEB-quantized-4bit - Gemma3-12B Other utilities: - Rectangle.app (window tile manager) - Wispr.flow - create voice notes - Obsidian - track markdown notes
+
+[492] For the time being. Their manager is under constant pressure to lay them off and replace them with “ai”.
+
+[493] I use auto-complete mostly, so I'm somewhat relieved. When I do need to use the agent, I don't think I will use all of the tokens. $10 a month for auto-complete on a good UX is good value IMHO.
+
+[494] Nobody here claimed that Boris wasn't a biased source. I do however think he is not an actively dishonest source. When he says "In the last thirty days, I landed 259 PRs -- 497 commits, 40k lines added, 38k lines removed. Every single line was written by Claude Code + Opus 4.5." I believe he is telling the truth. That's what dogfooding your own product looks like! [URL]
+
+[495] True! I think it is more reasonable to expect that the corporate behavior @ MS would remain in spite of the turn-over, especially if it's valuable / profitable to MS. See "Tim Cook" at Apple and the preparation (the "we will do things Steve's way" pledge) run-up to him taking over after Steve Jobs's exit from CEO-ship was announced. Apple is still doing many business activities in the same way.
+
+[496] You do a year worth of work in 3.65 days? These multipliers are getting pretty laughable
+
+[497] They literally broke 40yr standard keyboard layouts on laptops by replacing right alt buttons with their bullshit AI button. Are they going to fix hardware they've already sold? On every OEM?
+
+[498] I got a degree in mechanical engineering. There's these two technicians under me that for years I thought we just hired off the street and maybe they graduated high school. I have to show them how to use terminal. I have to show them how to fix a Python script. Imagine my horror when I found out recently both of them have a computer science bachelor's degree from a UC Santa Cruz.
+
+[499] No, Simon, we don't "refuse". We are just very selective and there is a lot of paperwork involved to confirm the contribution is in the public domain and does not contaminate the SQLite core with licensed code. Please put the false narrative that "SQLite refuses outside contributions" to rest. The bar is high to get there, but the SQLite code base does contain contributed code.
+
+[500] > Even CS students start with pretty high level of abstraction, very few start from x86 asm instructions. > We need to make them implement ALU's on logical gates and wires Things must have certainly changed since I was a CS student :-/ We did an assembler course in second year, and implemented a basic adder in circuitry in a different course. This was in the mid-90s, when there was definitely little need for assembly programmers outside of EE (I was CS).
