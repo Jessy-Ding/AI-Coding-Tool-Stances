@@ -1,0 +1,9 @@
+,estimate,lo,hi,n
+share_Concern,32.4,28.0,37.1,130.0
+share_Benefit,21.9,18.2,26.3,88.0
+share_Mixed,21.2,17.5,25.5,85.0
+share_Neutral,24.4,20.5,28.9,98.0
+Concern_minus_Benefit (comment-level CI),10.5,3.5,17.5,401.0
+Concern_minus_Benefit (thread-level CI),10.5,0.0,22.1,401.0
+pct_both_relevant,44.6,41.5,47.7,452.0
+pct_agreed_relevant,39.5,36.6,42.6,401.0
