@@ -1,6 +1,6 @@
 # Known Ambiguities in Codebooks v1.1 and v1.2
 
-This note records the ambiguities found when the codebook was tested: v1.1 on 8 fresh comments (round 2), and v1.2 on a combined set of 18 comments (v1.2 validation, last section). It does not change any codebook. `codebook_v1.1_frozen.md` stays as it is, and any further change would be a new version with a new file name and tag.
+This note records the ambiguities found when the codebook was tested and used: v1.1 on 8 fresh comments (round 2), v1.2 on a combined set of 18 comments (v1.2 validation), the full v2 relabel, and the human audit of the v2 labels (last sections). It does not change any codebook. `codebook_v1.1_frozen.md` stays as it is, and any further change would be a new version with a new file name and tag.
 
 ## Test setup
 
@@ -83,13 +83,13 @@ Option A: keep v1.2 as is and proceed to the relabel. This accepts the v1.2 read
 |---|---|---|
 | **General but meaningful statements (G2)** | "Very, very helpful" counted as a substantive benefit, so Concern became Mixed. "Inconsistently on its own" counted as an affirmed concern, so Benefit became Mixed. | Accepted as the intended reading. Expect Mixed to be somewhat more common than under v1.1. |
 | **Cited sources** | A figure cited as the author's evidence (the Meta throughput figure) was labeled Benefit (Scoped, Review). A paper's claim reported without the author's own evaluation was labeled Neutral. The line between adopting and reporting a claim is unclear. | Keep the Review flag. Report these in the sensitivity check. |
-| **Tooling and hardware comments** | The GPU-memory, local search setup and installer comments were labeled Irrelevant under the strict relevance rule, although both original reviewers had labeled them Neutral. The installer comment split the runs because the tool may be an AI CLI, but the text does not say so. | Intended. Expect more Irrelevant than in the original labels, and show it in the v1-to-v2 transition table. |
+| **Tooling and hardware comments** | The GPU-memory, local search setup and installer comments were labeled Irrelevant under the strict relevance rule, although both original reviewers had labeled them Neutral. The installer comment split the runs because the tool may be an AI CLI, but the text does not say so. | Intended. The original reviewer instructions already had a strict relevance rule, but v1.2 adds "do not infer a link to development work", so some comments move to Irrelevant. Show it in the v1-to-v2 transition table. |
 | **Unresolved fragments** | Replies that lack their antecedent (a fragment, a forecast that agrees with an unseen comment) were Unresolved: 2 of the 10 Neutral candidates. | Excluded from the stance shares and counted separately. The relabel will show how large this share is. |
 
 ## How these are handled in the relabel
 
 - Review flags and Unresolved comments are kept and counted. Report stance shares with and without Review-flagged comments, and without Unresolved comments.
-- Compare the original and new labels in the v1-to-v2 transition table. Expect fewer Mixed boundary cases to be one-sided, more Irrelevant, and a new Unresolved group.
+- Compare the original and new labels in the v1-to-v2 transition table. Expect a new Unresolved group, some comments moving to Irrelevant, and changes at the Mixed boundary (some one-sided comments may become Mixed, as in the two round 2 flips, and the reverse).
 - The human audit oversamples boundary comments, so the types above get a human check.
 
 ## Limits of this test
@@ -97,3 +97,56 @@ Option A: keep v1.2 as is and proceed to the relabel. This accepts the v1.2 read
 - Ten Neutral candidates and eight round 2 comments, with two runs of the same model. Agreement shows consistency, not correctness.
 - The original Neutral labels came from the older definitions and are not ground truth.
 - Qualifiers appeared on most non-Neutral comments again, so check whether they separate comments on the full relabel.
+
+---
+
+# v2 relabel observations
+
+From the full relabel of 1,014 comments with the frozen v1.2 codebook (`labels_summary_v2.json`, `label_transitions_v1_v2.csv`):
+
+| Topic | What happened | How it is handled |
+|---|---|---|
+| **Relevance shift** | 108 comments that both v1 reviewers called relevant became agreed Irrelevant in v2 (Concern 49, Neutral 41, Benefit 16, Mixed 2). The usable set fell from 534 to 401. | Report v1 and v2 side by side. `relevance_shift_v1_v2.csv` lists the comments. The human audit checked a sample (see below). |
+| **Review flag used often** | At least one reviewer flagged 479 comments (47%), both reviewers 317 (31%), so the flag is a weak signal of true borderline cases. | Stance shares barely change when flagged comments are dropped (`label_sensitivity_v2*.csv`). Treat the flag as a coarse signal. |
+| **Reviewer A is more inclusive on relevance** | A called 487 comments relevant and B 459. Neutral vs. Irrelevant is the largest disagreement: 25 of 87, in 23 cases A Neutral and B Irrelevant. | Report both reviewers. Compare them in the audit. |
+| **Unresolved is rare** | 6 comments were agreed Unresolved (A 7, B 13). | Excluded from the stance shares and counted separately. |
+| **Mixed roughly doubled** | Agreed Mixed went from 60 to 85 (11.2% to 21.2% of usable comments). 50 v1 Mixed comments stayed Mixed, and 35 came from other classes. | The v1.2 reading of G2 was accepted. Report Mixed shares next to Concern minus Benefit. |
+
+---
+
+# Human audit of the v2 labels
+
+## Setup
+
+- **Sample:** 40 comments from a frame of 968 (the 1,014 comments minus the 46 development comments), in seven mutually exclusive groups: relevance_shift 6, boundary 5, mixed 9, concern 6, benefit 6, neutral 5, irrelevant_other 3. Fixed seed (2026), spread across threads, sampling probabilities and weights in `results/human_audit/audit_strata.csv`.
+- **Labeling:** three team members, each comment labeled blind by two of them (pairs split by hand: 13, 14 and 13 comments per pair; every comment has exactly two labelers). They saw only the text, with the frozen v1.2 codebook and a short guide. Independent sheets were kept unedited. The 20 disputed comments were settled together by applying the codebook wording.
+- **Comparison with the LLM reviewers:** a human label matches if it equals reviewer A's or reviewer B's label.
+- Full results are in `audit_summary_report.md`.
+
+## Results
+
+- **Humans disagree among themselves.** Pairs agree on 46% to 54% of comments (kappa 0.32 to 0.36); 20 of 40 were disputed. Relevance agreement alone is 69% to 93%. 17 of the 20 disputes involve Neutral (Benefit vs. Neutral 6, Irrelevant vs. Neutral 6, Concern vs. Neutral 3, Mixed vs. Neutral 2).
+- **After adjudication,** the human label matches at least one reviewer on 27 of 40 comments (reviewer A 26, reviewer B 24). Per group: relevance_shift 1 of 6, boundary 4 of 5, mixed 6 of 9, concern 5 of 6, benefit 4 of 6, neutral 5 of 5, irrelevant_other 2 of 3. The weighted estimate is 0.68 (95% interval 0.41 to 0.87).
+- **Final human labels:** Neutral 14, Mixed 8, Benefit 7, Concern 6, Irrelevant 5, Unresolved 0.
+
+## Ambiguities recorded from the audit
+
+| Topic | What happened | How it is handled |
+|---|---|---|
+| **Relevance rule is stricter than the humans** | For the 6 comments that both v1 reviewers called relevant and both v2 reviewers Irrelevant, humans judged 5 relevant (Wilson interval 44% to 97%). Across the sample, humans called 6 of the 9 agreed-Irrelevant comments relevant (4 as Neutral, 2 as Mixed), and at most 2 comments went the other way. | Accepted as a known limitation of the v1.2 relevance rule. Present v1 and v2 side by side and say the usable set probably lies between 401 and 534. The codebook stays frozen. A second, larger audit of this group would test it better. |
+| **Neutral boundary (substantive judgment)** | 17 of the 20 human disputes involve Neutral. When humans and the reviewers differ on stance (6 comments), in 5 the reviewers saw more substance than the humans (Mixed vs. Benefit 2, Benefit vs. Neutral 2, Mixed vs. Neutral 1); in 1, the humans saw a benefit where the reviewers saw none. | Consistent with the G2 ambiguity recorded above: the reviewers count general but meaningful statements as substantive more readily than the humans. Keep the v1.2 reading, report the sensitivity tables, and say that people disagree most about this boundary. |
+| **Human agreement is low** | Pairwise agreement 46% to 54% on the 6 labels, against 91.4% between the LLM reviewers. The LLM reviewers agreed on at least 35 of these same 40 comments. | LLM agreement shows consistency, not that the labels are unambiguous. Report the human agreement as it is, pooled, and note the pairs have only 13 to 14 comments each. |
+| **Reviewer A vs. B** | In the boundary group, humans sided with A on 3 comments and with B on 1. Humans labeled 4 of the comments A called Irrelevant as Neutral, and 6 of those B called Irrelevant. | Fits A being more inclusive on relevance. The counts are tiny, so report them only as a pattern. |
+| **Unresolved** | Not used in any final human label (humans never needed it in 40 comments). One reviewer used it for a comment the humans labeled Benefit. | Unresolved stays rare and excluded from the stance shares. |
+
+## How these are handled
+
+- The codebooks are not edited. Any change would be a v1.3 with a new file name and tag and a new relabel.
+- Adjudicated labels come from the people who wrote the codebook, so agreement with the reviewers after adjudication is not independent of it, and is not comparable to the human-human agreement.
+- The weighted estimate depends heavily on two groups that are large in the frame but small in the sample (`irrelevant_other` and `relevance_shift`), so report per-group results first.
+
+## Limits of the audit
+
+- Forty comments in seven groups of 3 to 9, so each group-level number has a wide interval.
+- Humans may infer relevance from context (they know the project is about AI coding), which is the inference the v2 rule tells reviewers not to make.
+- Hard cases were oversampled, so the pooled agreement is not corpus accuracy.

@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-25",
+  "assignment": "pairs",
+  "n_comments": 40,
+  "n_with_human_label": 40,
+  "n_disputed_before_adjudication": 20,
+  "n_no_human_label": 0,
+  "n_single_labeler": 0,
+  "include_single_labeled": false,
+  "pairwise_agreement": [
+    {
+      "pair": "Mengyuan-Ran",
+      "n": 13,
+      "agree_6labels": 0.462,
+      "kappa_6labels": 0.326,
+      "agree_relevance": 0.846
+    },
+    {
+      "pair": "Mengyuan-tiantian",
+      "n": 14,
+      "agree_6labels": 0.5,
+      "kappa_6labels": 0.324,
+      "agree_relevance": 0.929
+    },
+    {
+      "pair": "Ran-tiantian",
+      "n": 13,
+      "agree_6labels": 0.538,
+      "kappa_6labels": 0.361,
+      "agree_relevance": 0.692
+    }
+  ],
+  "per_stratum": [
+    {
+      "stratum": "relevance_shift",
+      "drawn": 6,
+      "n": 6,
+      "agree_llm": 0.167,
+      "relevance_agree": 0.167,
+      "human_calls_relevant": 0.833
+    },
+    {
+      "stratum": "boundary",
+      "drawn": 5,
+      "n": 5,
+      "agree_llm": 0.8,
+      "relevance_agree": 1.0,
+      "human_calls_relevant": 0.8
+    },
+    {
+      "stratum": "mixed",
+      "drawn": 9,
+      "n": 9,
+      "agree_llm": 0.667,
+      "relevance_agree": 1.0,
+      "human_calls_relevant": 1.0
+    },
+    {
+      "stratum": "concern",
+      "drawn": 6,
+      "n": 6,
+      "agree_llm": 0.833,
+      "relevance_agree": 0.833,
+      "human_calls_relevant": 0.833
+    },
+    {
+      "stratum": "benefit",
+      "drawn": 6,
+      "n": 6,
+      "agree_llm": 0.667,
+      "relevance_agree": 1.0,
+      "human_calls_relevant": 1.0
+    },
+    {
+      "stratum": "neutral",
+      "drawn": 5,
+      "n": 5,
+      "agree_llm": 1.0,
+      "relevance_agree": 1.0,
+      "human_calls_relevant": 1.0
+    },
+    {
+      "stratum": "irrelevant_other",
+      "drawn": 3,
+      "n": 3,
+      "agree_llm": 0.667,
+      "relevance_agree": 0.667,
+      "human_calls_relevant": 0.333
+    }
+  ],
+  "unweighted_agreement_with_llm": 0.675,
+  "weighted_agreement_with_llm": 0.6789,
+  "weighted_ci": [
+    0.411,
+    0.867
+  ],
+  "note": "strata oversample hard cases: the unweighted pooled number is not corpus accuracy"
+}
