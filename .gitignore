@@ -7,3 +7,4 @@ results/mixed_dev/dev_ids_private.csv
 results/mixed_dev/round*_controls_check.csv
 results/human_audit/audit_sample_private.csv
 results/human_audit/audit_discrepancies_private.csv
+results/topic_check/sample_key.csv

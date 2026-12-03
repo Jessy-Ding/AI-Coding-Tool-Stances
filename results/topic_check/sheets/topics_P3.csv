@@ -1,0 +1,7 @@
+topic,topic_name,role,size,usable,top_words,top_thread_share,eff_threads,verdict,proposed_name,notes
+2,Agents and code comments,primary,61,43,"comments, agent, code, agents, write, comment, context, time, md, using",0.54,3.0,,,
+5,Vibe coding vs. software engineering,primary,54,31,"vibe, software, coding, engineering, code, engineer, engineers, technical, ai, care",0.2,7.3,,,
+7,"Claude, Codex and model comparisons",primary,39,26,"claude, opus, code, codex, pi, gpt, user, sonnet, plan, use",0.21,6.9,,,
+13,Copilot ads in pull requests,primary,25,6,"ads, copilot, ad, tips, pr, prs, tip, microsoft, include, github",0.92,1.2,,,
+-1,Unassigned (no name: describe what it contains),primary,328,70,,,,,,
+4,"Pricing, costs and inference economics",second,57,19,"models, cost, price, model, run, request, harness, hardware, cheaper, pricing",0.49,3.5,,,

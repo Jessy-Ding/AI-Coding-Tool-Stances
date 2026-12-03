@@ -1,0 +1,7 @@
+topic,topic_name,role,size,usable,top_words,top_thread_share,eff_threads,verdict,proposed_name,notes
+1,Code understanding and productivity,primary,87,57,"llm, llms, code, understanding, people, use, written, productivity, time, coding",0.37,5.0,,,
+4,"Pricing, costs and inference economics",primary,57,19,"models, cost, price, model, run, request, harness, hardware, cheaper, pricing",0.49,3.5,,,
+11,Testing and AI-generated tests,primary,28,14,"tests, code, testing, minutes, hours, coverage, time, guarantee, unit, logic",0.39,4.7,,,
+9,Honesty and good faith in discussion,primary,33,2,"people, fraud, point, mean, dishonesty, smart, talking, lie, honest, need",0.45,4.0,,,
+10,Consumer choice and regulation,primary,31,0,"business, educated, airbnb, buy, people, expect, fine, consumer, use, services",0.35,4.3,,,
+0,General AI and coding discussion,second,112,56,"ai, human, use, code, work, coding, level, people, data, time",0.19,7.8,,,
