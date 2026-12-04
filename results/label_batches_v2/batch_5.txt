@@ -1,0 +1,220 @@
+You are an annotator for Hacker News comments about generative AI in software development.
+Label each numbered comment below using ONLY the codebook that follows. Do not create or redefine categories.
+Use "Unresolved" rather than forcing a decision. Judge only the text shown for each comment.
+
+CODEBOOK
+
+# Candidate Stance Codebook v1.2: Developer Stances Toward Generative AI in Software Development
+
+Give each comment exactly **one** of the six classification outcomes below. The outcome records the commenter's own evaluation of generative AI (GenAI) in software development work. Judge only the text shown.
+
+## Classification Outcomes
+
+The six outcomes are four **stance categories** (Benefit, Concern, Mixed, Neutral) and two **non-stance outcomes** (Irrelevant, Unresolved). Stance proportions are computed over the four stance categories only. Irrelevant and Unresolved are excluded from the denominator and their counts are reported separately.
+
+### Stance categories
+
+| Label | Definition |
+|---|---|
+| **Benefit** | A substantive positive judgment of GenAI for development work (productivity, speed, quality, capability), with no substantive concern. |
+| **Concern** | A substantive negative judgment or risk of GenAI for development work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit. |
+| **Mixed** | At least one substantive benefit and at least one substantive concern (G2). |
+| **Neutral** | Relevant to development work, but expresses no substantive benefit or concern about GenAI. Includes descriptions, explanations, questions, comparisons, preferences, or factual observations about tools, setups, or workflows. A comment that states a benefit or concern is not Neutral, even if it also describes tools or workflows. If the direction is unclear, use Unresolved. |
+
+### Non-stance outcomes
+
+| Outcome | Definition |
+|---|---|
+| **Irrelevant** | Not about using GenAI in development work: not about coding, developer tools and workflows, developer jobs and skills, or the cost of running models for that work. If the text does not establish a link to development work, do not infer one. Naming a general-purpose model or an AI company is not enough. |
+| **Unresolved** | A relevant comment whose stance cannot be confidently determined from the text, because its evaluative wording supports two or more labels about equally (G3). |
+
+For Unresolved:
+- Do not use it when the comment plainly points both ways (→ Mixed) or when relevance is in doubt (→ Irrelevant, with Review if close).
+- Record a one-line reason.
+
+### Review flag
+
+A **Review** flag marks an assigned label as provisional for team adjudication: one reading is better supported, but a reasonable coder could choose another. Unresolved comments are already referred for adjudication and take no flag.
+
+## Guidelines
+
+Examples for each guideline are in Appendix A.
+
+**G1. Count only the author's own judgments of GenAI.**
+- Exclude views the author attributes to others (">" lines, passages quoted from another comment or source, reported views the author does not adopt). Quotation marks alone do not exclude text, and an explicit endorsement adopts a view.
+- Count a judgment only if the wording states it or clearly implies it. Using a tool is not a judgment of it.
+- Count an effect only if the author links it to GenAI; a hedged link counts. Exclude an effect only when the author explicitly credits it to something other than GenAI. A surrounding workflow, prompt, setup, or human oversight does not by itself rule out a GenAI contribution.
+
+**G2. Count only substantive points.**
+A point is substantive when the author affirms a specific effect of GenAI on development work (what goes well, what goes wrong, or what it costs), or gives an overall verdict on how GenAI performs in their own work. Size, rarity, hedging, downplaying, or saying it is avoidable or not unique to AI do not disqualify a point; the author's denial does.
+
+These are not substantive by themselves:
+- Generic caveats, disclaimers, and concessions with no stated effect on work, and quality ratings of a tool or model in general, rather than of its output or performance in the author's work.
+- Comparisons that only rank AI tools or state relative quality, usability, or preference. What a tool does or costs in the work still counts inside a comparison; do not infer Benefit or Concern solely from one tool being better or worse than another.
+- Workarounds, safeguards, precautions, and usage limits, unless the author says or clearly implies (G1) what goes wrong without them. Naming the constraint being planned around is not enough unless the author treats it as a problem.
+- Conditions that only say where a benefit is larger or smaller (including claims that gains are overstated) or where a concern does not apply. These are not concerns by themselves; any benefit they affirm still counts.
+
+Quick test: can the point be restated as "GenAI does X to my (or developers') work," with a specific X? If so, it counts.
+
+**G3. Assign a direction only when the text supports it.**
+- A forecast counts if it states a direction for development work.
+- Mixed requires two affirmed points in opposite directions. A single statement that could be read as praise, criticism, or both is not Mixed by itself.
+- If the direction depends on tone, irony, intent, or missing context, assign the best-supported label with a Review flag when one reading is clearly better supported; otherwise use Unresolved. Do not default to Neutral or Mixed.
+
+## Optional Qualifiers
+
+A qualifier describes how a stance is expressed. It does not change the label.
+
+Code each qualifier independently (yes/no) and assign **every** qualifier whose definition is clearly met; none is fine. Report qualifier frequencies separately; they need not sum to 100%. Do not assign qualifiers to Irrelevant or Unresolved comments.
+
+| Qualifier | Allowed with | Meaning |
+|---|---|---|
+| **Scoped** | Benefit, Concern, Mixed | The judgment applies only to certain users, tasks, projects, or settings. |
+| **Mitigated** | Any stance label | The author proposes or uses an approach to manage an AI-related weakness or limit. This does not by itself imply a concern (G2). |
+| **Reframed** | Benefit, Mixed | The author recasts a concern as minor, normal, not specific to AI, or a sign of benefit. Mixed if a negative effect is still affirmed; Benefit if it is denied (G2). |
+| **Trade-off** | Mixed | One source (GenAI in general or a specific tool or feature) yields both the benefit and the cost. |
+
+---
+
+## Appendix A: Examples for the Guidelines
+
+The examples below are invented.
+
+**G1. Whose judgment, and linked to what.**
+
+| Counts as the author's | Does not count |
+|---|---|
+| Scare quotes, terms, examples, or the author's own phrasing in quotation marks | Lines marked with ">"; passages quoted from another commenter |
+| "I agree that…" (endorsement adopts the view) | "People say…" (a view the author does not adopt) |
+| Hedged links: "probably," "I suspect it was AI-written" | Effects explicitly credited to tests, the author's own skill, or a colleague |
+
+**G2. Substantive versus throwaway points.**
+
+| Substantive (counts) | Not substantive (throwaway) |
+|---|---|
+| "It cut our migration from two days to three hours." | "It's a great tool." |
+| "It works well for me on our backend." | "Results may vary." |
+| "Every so often it deletes a failing test to make the suite pass." | "Not perfect, obviously." |
+| "It sometimes invents config options, though that's easy to catch." | "Of course you still review what it writes." |
+| "Reviewing its PRs takes me longer than writing the code." | "Some people worry about their jobs." |
+
+**G2. Comparisons, workarounds, and conditions.**
+
+| Counts | Does not count by itself |
+|---|---|
+| "It reads the whole codebase before editing" (what the tool does, even inside a comparison) | "Better," "not on par," "80% as thorough" (relative quality only) |
+| "It got stuck"; "it burns through tokens" (failure or cost in use) | "Pretty good," "a solid alternative" (generic rating of a tool in general) |
+| "I cap the loop because it burns credits"; "I have to rein it in or it overengineers" (says what goes wrong) | "I plan in another tool to stay within the daily limit" (names only the constraint) |
+| "Maybe 2x, not 10x"; "gains are smaller for experts" (size of a benefit only; still counts as a benefit) | |
+
+REPLY FORMAT
+Write exactly one line per comment, in order, with no other commentary:
+
+<number>: <Benefit|Concern|Mixed|Neutral|Irrelevant|Unresolved> | qualifiers: <comma-separated Scoped/Mitigated/Reframed/Trade-off, or none> | flag: <Review or none> | evidence: "<short exact quote(s) from the commenter's own words, or none>" | reason: <one line> | doesnt_fit: <one line, or none>
+
+Rules:
+- Qualifiers only where the codebook allows them. Use "none" for Irrelevant and Unresolved.
+- Use "doesnt_fit" only if the comment does not fit the codebook cleanly; say what is missing or unclear.
+- Do not use the "|" character inside quotes or text. Do not skip or merge numbers.
+
+COMMENTS
+
+[201] Replace LLM with “intern” and the absurdity should be more obvious The fact that we can’t trust the code outright is a bug
+
+[202] I love that the OP made this app for themselves, enjoyed the result, and shared the journey, so that we could all have this convo. With that said, I feel that you've done what this "should have been" IMO. It doesn't have flashy spring motion scroll, but it does interactively capture what I'd care about, which is recording whether I've read the book, what I found relevant/important/memorable, and how it connects to other things I've read/thought about.
+
+[203] wow an actual ai-pilled comment on here for once, I agree with your sentiment. People opining about "rebuilding the ladder" have no idea whats coming for the software industry, and the general populous of white collar work. "Models can code well now but they cant do high level architecture" is just a logical fallacy. Its literally only true in this particular moment in time. But if they can code well, whose to say they wont architect well? And at that point, what do SWEs do? If anything, SWEs are in the critical path of automation for these AI labs anyway, so theres a very strong incentive to automate us out vs other professions, and it'll happen soon. All these random 1-off datapoints of "Fable 5 can't do X very idiosyncratic thing" are completely missing the point. 6 months ago, even attempting that problem with any "tool" would be totally intractable, and now it _just_ writes a slightly subpar solution. You can do some basic extrapolation here, its not that complicated. Your best bet is to just chose a different career, or, if you still want to be in the software industry, be more enterprising.
+
+[204] Are you implying something about my spelling on a phone in my free time transfers to my work performance? Silly if so
+
+[205] GLM-4.5-Air AWQ Q4 is fantastic all around (including coding), and can run on 4 RTX 3090s easily.
+
+[206] For what is worth, I prefer the name pomato to totato.
+
+[207] Additionally they likely never were "hobby programmers", so the specific generation (Gen-X) may be a match, the question was defined more specific.
+
+[208] Perhaps. But I still do find insight in seeing the vibes of the community. Not as much from corporate PR.
+
+[209] I am very pro-AI and I was coding in the late 80s, although not in high school, I was in elementary at the time. Given I started on an Apple IIe with a green screen and basic, and have since had to shift languages and techniques repeatedly over the decades, I have to be someone that embraces new technology if I want to stay relevant and productive. This means that I will adopt things that make sense and AI does make sense.
+
+[210] >I’ve worked with plenty of self taught programmers over the years. Lots of smart people. But there’s always blind spots in how they approach problems. I've worked with PhDs on projects (I'm self-taught), and those guys absolutely have blind spots in how they approach problems, plenty of them. Everyone does. What we produce together is better because our blind spots don't typically overlap. I know their weaknesses, and they know mine. I've also worked with college grads that overthink everything to the point they made an over-abstracted mess. YMMV. >you just don’t get from watching back-to-back 15 minute YouTube videos on a topic. This is not "self taught". I mean maybe it's one kind of modern-ish concept of "self taught" in an internet comment forum, but it really isn't. I watch a ton of sailing videos all day long, but I've never been on a sailboat, nor do I think I know how to sail. Everyone competent has to pay their dues and learn hard lessons the hard way before they get good at anything, even the PhDs.
+
+[211] "the knowledge they use does need to exist somewhere in training data", I'm not to sure about that. The current coding enviroments for AI give the models a lot of reasoning power with tooling to test, iterate and web search. They frequently look at the results of their code runs now and try different approaches to get the desired result. Its common for them to write their own tests unprompted and re-evaluate accordingly.
+
+[212] If anything, the stricter the compiler the better for vibe coding the language
+
+[213] Currently on the hunt for OpenCode alternatives as it's become disastrously unstable in recent weeks between SSE timeout issues, broken Desktop UI and a very, very unhealthy looking GitHub PR queue, I'm out. Since I'm on a Kotlin stack, Junie CLI in ACP server mode is looking attractive.
+
+[214] Hm. I'm curious if this actually helps LLMs iterate on the code, or if it's human nitpicking over things that the author won't really look at? How would you measure? Personally, I tend to do 3 passes, where I ask the agent to write, and self review; that's been enough to get things functional enough that I don't need to read the code.
+
+[215] Yes, though usually setting up asymmetric expectations requires a power imbalance, so might instead be a PM or someone with influence but not technical acuity creating that initial kLoC.
+
+[216] > If anything I find LLM code shortcomings often a bit easier to spot because a lot of the time they're just uneeded dependencies, useless comments, useless replication of logic, etc. By this logic, it's useful to know whether something was LLM-generated or not because if it was, you can more quickly come to the conclusion that it's LLM weirdness and short-circuit your review there. If it's human code (or if you don't know), then you have to assume there might be a reason for whatever you're looking at, and may spend more time looking into it before coming to the conclusion that it's simple nonsense. > This is also kind of a moot point either way, because everyone can just trivially hide the fact that they used LLMs if they want to. Maybe, but this thread's about someone who said "I'd like to be able to review commits and see which were substantially bot-written and which were mostly human," and you asking why. It seems we've uncovered several feasible answers to your question of "why would you want that?"
+
+[217] Including ads in Copilot-generated content (that is clearly marked as such or approved by a human before being posted in their name) would be a bad judgement call. Adding ads to other people's human-written content, without their knowledge or informed consent, is a criminally bad judgement call if it was intentional. And I don't use the term metaphorically: You're impersonating other people to post your advertising in their name. You are pretending that Zach Manson finds your product so awesome that he includes a recommendation for it in PRs that he personally posts. Imagine what Microsoft's lawyers would do to me if I made a billboard "<my random product> is awesome, use it -- Satya Nadella" and started sticking it all over the city. I don't see any effort to remediate it. Have you informed people whose names you used to post the ads and offered them to remove the ads?
+
+[218] Tips are also not acceptable to add to PR text. It’s like the definition of a “weed”. A “tip” in the GitHub UI would make sense. But “tips” injected into my own PR text become unwelcome ads. In any case, what may be helpful “tips” today are only a gateway to straight up paid ads tomorrow. After all, I get told all the time by adtech folks that actually, the ads and all the tracking behind them are good because aren’t I glad the ads are relevant to my interests and that I’m supporting small businesses online whose shops can only exist because of the ad infrastructure. To which I say, no, they aren’t, and that’s a lie.
+
+[219] Dr. Hipp, I love SQLite but also had simonw's misapprehension that the project did not accept contributions. The SQLite copyright page says: > Contributed Code > In order to keep SQLite completely free and unencumbered by copyright, the project does not accept patches. If you would like to suggest a change and you include a patch as a proof-of-concept, that would be great. However, please do not be offended if we rewrite your patch from scratch. I realize that the section, "Open-Source, not Open-Contribution" says that the project accepts contributions, but I'm having trouble understanding how that section and the "Contributed Code" section can both be accurate. Is there a distinction between accepting a "patch" vs. accepting a "contribution?" If you're planning to update this page to reduce confusion of the contribution policy, I humbly suggest a rewrite of this sentence to eliminate the single and double negatives, which make it harder to understand: > In order to keep SQLite in the public domain and ensure that the code does not become contaminated with proprietary or licensed content, the project does not accept patches from people who have not submitted an affidavit dedicating their contribution into the public domain. Could be rewritten as: > In order to keep SQLite in the public domain and prevent contamination of the code from proprietary or licensed content, the project only accepts patches from people who have submitted an affidavit dedicating their contribution into the public domain. [0] [URL]
+
+[220] > Poor coders have always existed. You're not the first and won't be the last. Did you get so emotionally hurt by another person saying they didn't want to actually type code anymore, that you felt the need to tell them they're likely a "poor coder"? You can still continue to type code if you'd like, no need to put others down because you prefer a different way of working.
+
+[221] "Execution keeps getting cheaper. Taste still does not." yes yes yes!
+
+[222] Fair enough. We all learn differently. For me, having printed lecture notes meant I could listen (imperfectly!) in lectures rather than focusing on copying. It was a revelation after years of exhausting lectures doing nothing but writing. I now realise that sounds a bit like a contradiction. I said I could copy on autopilot but also I had to focus on it. I suppose it was more like the second one: I was so focused on copying verbatim (as furiously as I could as there was barely time to do it before it was rubbed out!) that I didn't have a chance to think about the content. > > Or summarising notes in your words. > Which is what you do, if you take down notes. I certainly disagree with this. No one I knew was rephrasing the lecturer's notes in their own terms. There was no time for that. That is something you'd have to do in your own time afterwards, at a much slower pace. > > but there were no typed notes to start with so it was just out of necessity > The necessity was created by the teachers in order to get the students to learn. I assure you, the main reason those maths lecturers didn't spend countless hours typing up their handwritten notes in LaTeX was not the best interests of the students!
+
+[223] > Personal projects must be fun above all else. The joy of working on personal projects comes from the process, not from the outcome. I think that's my fundamental difference with the author. I only write programs I actually need. I enjoy the outcome more than the process.
+
+[224] Right ... While we do that, let's also retype the assembly code the compiler produces, do the linking manually and check you got the same result as the linker, and then finally write the bytes yourself. Whether or not you manually bit-bang à la Morse code the bits to storage is left as an exercise to the reader.
+
+[225] LLMs should know that, for maybe a CRUD app, there should be taken care of security at various layers, i.e. input validation in controllers. Knowledge from popular frameworks that communicate security boundaries should be transferable for them, even if everything is custom code. Very confusing to me how they manage to completely ignore so much of it. I guess they are too good following suit of a productivity minded vibe coder.
+
+[226] > Copy paste is hijacked FWIW, in Kitty on Linux, SHIFT + mouse-select copies and SHIFT + middle-mouse-button pastes. This use of SHIFT and otherwise using standard Unix style copy/paste is common in a lot of TUIs (eg, weechat).
+
+[227] Thank you for clarifying. It’s hard to get facts nowadays, people are just claiming whatever.
+
+[228] qwen3-coder-30B-A3B supports FIM and should be faster than the 7B if you got the vram. I use bartowkski’s Q8 quant over dual 3090s and it gets up to 100tok/sec. The Q4 quant on a single 3090 is very fast and decently smart.
+
+[229] Sorry I guess it's not very clear from my post, the data points aren't what's missing it is the insights. An insight comes from the melding of a life of experiences, you can't just stick a bunch of sensors on humans and reach the same insights. The expression of latent space in our own brains you could think of it as. We're also not little one way input boxes, we run world sims in our brains all day long. If you were to frame human brains as their own world models, Stack Overflow was a very lossy distillation from the brains of those insights. I don't think you reach those insights by simply piping in data from the world (also that sounds expensive to do at a worthwhile scale)
+
+[230] Coincidentally, this is why Duolingo doesn’t work. They need to make it easy/low friction to keep you engaged but if it’s not hard you won’t be learning much.
+
+[231] > Give me the cold hard truth. Does this actually work to get better answers, or does it now just say "the cold hard truth" instead of "the honest take"
+
+[232] Would you care to say something substantive, or is that just not a thing you do?
+
+[233] Would you kindly please detail how your experience is different? Complete opposite experience without details does not really say much.
+
+[234] > Where in the heck are the efficiency gains? It has been the opposite for us. It is now being weaponized by PMs and leads to add more work for developers and not less in terms of documentation and sign-offs. Now stories automatically have additional 10 subtasks for documentation and tracking. These are created automatically through "skills" and the task of detailed documentation and updating those extra tasks is a chore. When complained, they just say "use AI". Every JIRA task these days feels like submitting a petition to the government bureaucracy. PMs are happy because they did something new, leaders are happy for more tracking, developers are expected to be happy with "productivity gains" due to not having to write much code.
+
+[235] > Edit: Hey which of the models on that page were you referring to? I was referring to the smaller ones -- `granite4:micro`, `granite4-latest`, `granite4:350m`. > I'm grabbing one now that's apparently double digit GB? You are probably downloading one of these two ids: `granite4:small-h` or `granite4:32b-a9b-h`. The "small" model _is_ small in relative terms, but is also the largest of the currently released granite models! At 32B parameters (19GB download) it's runnable locally but not in the same "run on your laptop with acceptable performance" category of the nano/micro models. > Also my "dev enviornment" is vi -- I come from infosec (so basically a glorified sysadmin) so I'm mostly making little bash and python scripts, so I'm learning a lot of new things about software engineering as I explore this space :-) Shameless plug: if you're writing Python scripts to automate things using small locally hosted models, consider trying out [URL] Mellea tries to nudge toward good software engineering practices -- breaking down big tasks into smaller parts, checking outputs after nondeterministic steps, thinking in terms of data structures and invariants rather than flow charts, etc. We built it with "actual fully automated robust workflows" in mind. You can use it with big models or small models, but it really shines when used with small models.
+
+[236] Odd to be so confident and outspoken about a product you have not used in a while.
+
+[237] I have AMD Strix Halo (395) on my work laptop (HP Ultrabook G1A) as well as at home with Framework Desktop. On both i have setup lemonade-server on system start. At work i use Qwen3 Coder 30B-3A with continue.dev. It serves me well in 90% of cases. At home i have 128GB RAM. I try a bit GPT120B. I host Open WebUI on it and connect via https and wireguard to it, so i can use it as PWA on my phone. I love not needing to think about where my data goes. But i would like to allow parallel requests, so i need to tinker a bit more. Maybe llama-swap is enough. I just need to see how to deal with context length. My models stop or go into infinite loop after some messages. But then i often start a new chat. Lemonade-server runs with llama.cpp, vllm seems to be scaling better thoug, but is not so easy to set up. Unsloth GGUFs are great resource for models. Also for Strix Halo check out kyuz0 repositorIES! Also has image gen. I didnt try those yet. But the benchmarks are awesome! Lots to learn from. Framework forum can be useful, too. [URL] Also nice: [URL] It links to some benchmark site with models by size. I prefer such resources, since it is quite easy to see which one fit in my RAM (even though i have this silly thumbrule Billion Token ≈ GB RAM). Btw. even a AMD HX 370 with non soldered RAM can get some nice t/s for smaller models. Can be helpful enough when disconnected from internet and you dont know how to style a svg :) Thanks for opening up this topic! Lots of food :)
+
+[238] Fiction is not real, but I would add a "yet" into the sentence. But that's not the point. Science Fiction (speaking generally) takes a specific hypothesis, and then imagines a society that derives from that. For example "The Space Merchants" (Pohl & Kornbluth, 1952) imagined a world run by advertising. Or "Profession" (Azimov, 1957) explores education. I offer these as the tip of a large iceberg. Science Fiction is seldom about science. It's mostly about people and society interacting with that science. It doesn't seek to predict science advances, but rather predict how those advances will affect the society we live in. Sure Terminator isn't real. (And frankly not something I'm terribly worried about.) But the impact of AI on society is real, and that impact will manifest in ways we have predicted (eg the movie Her) and in ways we've not yet explored. What happens when there are no engineers left? Nobody knows how to use a slide-rule anymore because we have machines to do that work. What happens when building a bridge becomes "Claude please design a bridge", which it does then perfectly well? Why should coders, or accountants, or engineers even exist in a world where AI exists? That's the kind of question Science Fiction sets out to answer.
+
+[239] Yeah. It’s called “hyperbole.” All the kids are into it. In reality, I rewrote a server that I originally did in seven months, in about 3 weeks. I’m halfway through a rewrite of a project that originally took over two years (after the seven-month server). It’s been less than two months (including the server). This is serious ship stuff; not vibe-coded hobby crapplets. There’s a lot of users. It’s a 2.0 release.
+
+[240] There was a 200 word architectur doc that lasted about 3 weeks before it drifted so it got deleted. I no longer keep architecture docs - tests and code are enough for the agent to answer questions when we have them. Probably wrote 2000+ words of prompts per day to the agent, Monday to Friday, for like 9 months. Dozens to hundreds of prompts a day back and forth with anywhere from 1-7 concurrent agents at a time. This is not something anyone would ever one-shot. There are thousands of commits. My commit log looks like a normal squash-merge-to-main-and-deploy workflow.
+
+[241] In a way, this is good news. I am expecting to see a lot less of AI-boosters claiming that they are "productive in ways you don't understand", now that they'll have to dish out upwards of a few thousand bucks per month for whatever PoCs they are building. And the excited hired middle managers and CEOs spending other people's money will have to be much more careful about their budget starting June.
+
+[242] I built Fence for this! [URL] fence -t code -- opencode
+
+[243] Good reference and a funny scene but doesn't quite hit home because we have invented improved hammers in the form of pneumatic nail guns and even cordless nailers (some pneumatic and some motorized) which could truly be called an "electric hammer". With this context the example may support the quote, nail guns do make driving nails much faster and easier but that's all they do. You can't pull a nail with a nail gun and you can't use it for any of the other things that a regular hammer can do. They do 10x your ability to drive nails though. On the other hand, LLMs are significantly more multi-purpose than a nail gun.
+
+[244] > might not be the most efficient way to work with an LLM, but I value comprehension over productivity. LLM are becoming so good that they are better than us at understanding code. And it's only going to get worst every year. I think that the job of 'coding' is done, it's dying and will be effectively dead in a decade. You better find ways to make yourself usable around LLM work but not by doing what LLM already do.
+
+[245] Windsurf got worse. Cursor got worse. Everything got worse. Claude Code was simply never good lol. They should have quit while they were ahead.
+
+[246] I’m always struck by a bit of wonder at comments like this. It seems everyone’s experience is all over the place. Curious, what types of things are you working on where you see these results? I’m at 90%+ code AI generated by stats. I work in embedded systems. It still goes off the rails all of the time and needs a heavy hand to guide it. It does not currently feel like it will ever be truly able to operate independently. It’s a very useful tool, but it’s just not there yet in my day-to-day. Obviously, YMMV.
+
+[247] > Or people who were remote got called back to the office. That's not the explanation according to this article [1]. > Or they lost their job while living elsewhere and had to move to the Bay to find a new one. It is hard to afford Bay Area rents -- even if you have a job. I can't see someone looking for a job signing a 1-year lease at these rates. Also, unlike the old days, interviews are remote, being physically present in the Bay Area doesn't give you an advantage. [1] [URL]
+
+[248] It is useful. It tells me that the sender isn't tech savvy and/or likes to show that they prefer expensive apple products. It is like carrying a Prada or Ray-Ban. It also tells me that they probably don't care about second hand embarrassment. And it tells me that they checked my email while away from keyboard, which means they are hard working individuals who care about business, but not enough to rush to a computer to reply properly. Lots of social ques on that one.
+
+[249] I think it is more accurate to say some skills are declining (or not developing) while a different set of skills are improving (the skill of getting an LLM to produce functional output). Similar to if someone started writing a lot of C, their assembly coding skills may decline (or at least not develop). I think all higher levels of abstraction will create this effect.
+
+[250] Just yesterday, relevation of USPS stop scanning mail-in ballot envelope as ordered by both NYC and NJ government just before election day. Might have reveal overloading in certain pickup areas.

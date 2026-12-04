@@ -1,0 +1,220 @@
+You are an annotator for Hacker News comments about generative AI in software development.
+Label each numbered comment below using ONLY the codebook that follows. Do not create or redefine categories.
+Use "Unresolved" rather than forcing a decision. Judge only the text shown for each comment.
+
+CODEBOOK
+
+# Candidate Stance Codebook v1.2: Developer Stances Toward Generative AI in Software Development
+
+Give each comment exactly **one** of the six classification outcomes below. The outcome records the commenter's own evaluation of generative AI (GenAI) in software development work. Judge only the text shown.
+
+## Classification Outcomes
+
+The six outcomes are four **stance categories** (Benefit, Concern, Mixed, Neutral) and two **non-stance outcomes** (Irrelevant, Unresolved). Stance proportions are computed over the four stance categories only. Irrelevant and Unresolved are excluded from the denominator and their counts are reported separately.
+
+### Stance categories
+
+| Label | Definition |
+|---|---|
+| **Benefit** | A substantive positive judgment of GenAI for development work (productivity, speed, quality, capability), with no substantive concern. |
+| **Concern** | A substantive negative judgment or risk of GenAI for development work (code quality, review burden, skill loss, jobs, security, cost, lock-in), with no substantive benefit. |
+| **Mixed** | At least one substantive benefit and at least one substantive concern (G2). |
+| **Neutral** | Relevant to development work, but expresses no substantive benefit or concern about GenAI. Includes descriptions, explanations, questions, comparisons, preferences, or factual observations about tools, setups, or workflows. A comment that states a benefit or concern is not Neutral, even if it also describes tools or workflows. If the direction is unclear, use Unresolved. |
+
+### Non-stance outcomes
+
+| Outcome | Definition |
+|---|---|
+| **Irrelevant** | Not about using GenAI in development work: not about coding, developer tools and workflows, developer jobs and skills, or the cost of running models for that work. If the text does not establish a link to development work, do not infer one. Naming a general-purpose model or an AI company is not enough. |
+| **Unresolved** | A relevant comment whose stance cannot be confidently determined from the text, because its evaluative wording supports two or more labels about equally (G3). |
+
+For Unresolved:
+- Do not use it when the comment plainly points both ways (→ Mixed) or when relevance is in doubt (→ Irrelevant, with Review if close).
+- Record a one-line reason.
+
+### Review flag
+
+A **Review** flag marks an assigned label as provisional for team adjudication: one reading is better supported, but a reasonable coder could choose another. Unresolved comments are already referred for adjudication and take no flag.
+
+## Guidelines
+
+Examples for each guideline are in Appendix A.
+
+**G1. Count only the author's own judgments of GenAI.**
+- Exclude views the author attributes to others (">" lines, passages quoted from another comment or source, reported views the author does not adopt). Quotation marks alone do not exclude text, and an explicit endorsement adopts a view.
+- Count a judgment only if the wording states it or clearly implies it. Using a tool is not a judgment of it.
+- Count an effect only if the author links it to GenAI; a hedged link counts. Exclude an effect only when the author explicitly credits it to something other than GenAI. A surrounding workflow, prompt, setup, or human oversight does not by itself rule out a GenAI contribution.
+
+**G2. Count only substantive points.**
+A point is substantive when the author affirms a specific effect of GenAI on development work (what goes well, what goes wrong, or what it costs), or gives an overall verdict on how GenAI performs in their own work. Size, rarity, hedging, downplaying, or saying it is avoidable or not unique to AI do not disqualify a point; the author's denial does.
+
+These are not substantive by themselves:
+- Generic caveats, disclaimers, and concessions with no stated effect on work, and quality ratings of a tool or model in general, rather than of its output or performance in the author's work.
+- Comparisons that only rank AI tools or state relative quality, usability, or preference. What a tool does or costs in the work still counts inside a comparison; do not infer Benefit or Concern solely from one tool being better or worse than another.
+- Workarounds, safeguards, precautions, and usage limits, unless the author says or clearly implies (G1) what goes wrong without them. Naming the constraint being planned around is not enough unless the author treats it as a problem.
+- Conditions that only say where a benefit is larger or smaller (including claims that gains are overstated) or where a concern does not apply. These are not concerns by themselves; any benefit they affirm still counts.
+
+Quick test: can the point be restated as "GenAI does X to my (or developers') work," with a specific X? If so, it counts.
+
+**G3. Assign a direction only when the text supports it.**
+- A forecast counts if it states a direction for development work.
+- Mixed requires two affirmed points in opposite directions. A single statement that could be read as praise, criticism, or both is not Mixed by itself.
+- If the direction depends on tone, irony, intent, or missing context, assign the best-supported label with a Review flag when one reading is clearly better supported; otherwise use Unresolved. Do not default to Neutral or Mixed.
+
+## Optional Qualifiers
+
+A qualifier describes how a stance is expressed. It does not change the label.
+
+Code each qualifier independently (yes/no) and assign **every** qualifier whose definition is clearly met; none is fine. Report qualifier frequencies separately; they need not sum to 100%. Do not assign qualifiers to Irrelevant or Unresolved comments.
+
+| Qualifier | Allowed with | Meaning |
+|---|---|---|
+| **Scoped** | Benefit, Concern, Mixed | The judgment applies only to certain users, tasks, projects, or settings. |
+| **Mitigated** | Any stance label | The author proposes or uses an approach to manage an AI-related weakness or limit. This does not by itself imply a concern (G2). |
+| **Reframed** | Benefit, Mixed | The author recasts a concern as minor, normal, not specific to AI, or a sign of benefit. Mixed if a negative effect is still affirmed; Benefit if it is denied (G2). |
+| **Trade-off** | Mixed | One source (GenAI in general or a specific tool or feature) yields both the benefit and the cost. |
+
+---
+
+## Appendix A: Examples for the Guidelines
+
+The examples below are invented.
+
+**G1. Whose judgment, and linked to what.**
+
+| Counts as the author's | Does not count |
+|---|---|
+| Scare quotes, terms, examples, or the author's own phrasing in quotation marks | Lines marked with ">"; passages quoted from another commenter |
+| "I agree that…" (endorsement adopts the view) | "People say…" (a view the author does not adopt) |
+| Hedged links: "probably," "I suspect it was AI-written" | Effects explicitly credited to tests, the author's own skill, or a colleague |
+
+**G2. Substantive versus throwaway points.**
+
+| Substantive (counts) | Not substantive (throwaway) |
+|---|---|
+| "It cut our migration from two days to three hours." | "It's a great tool." |
+| "It works well for me on our backend." | "Results may vary." |
+| "Every so often it deletes a failing test to make the suite pass." | "Not perfect, obviously." |
+| "It sometimes invents config options, though that's easy to catch." | "Of course you still review what it writes." |
+| "Reviewing its PRs takes me longer than writing the code." | "Some people worry about their jobs." |
+
+**G2. Comparisons, workarounds, and conditions.**
+
+| Counts | Does not count by itself |
+|---|---|
+| "It reads the whole codebase before editing" (what the tool does, even inside a comparison) | "Better," "not on par," "80% as thorough" (relative quality only) |
+| "It got stuck"; "it burns through tokens" (failure or cost in use) | "Pretty good," "a solid alternative" (generic rating of a tool in general) |
+| "I cap the loop because it burns credits"; "I have to rein it in or it overengineers" (says what goes wrong) | "I plan in another tool to stay within the daily limit" (names only the constraint) |
+| "Maybe 2x, not 10x"; "gains are smaller for experts" (size of a benefit only; still counts as a benefit) | |
+
+REPLY FORMAT
+Write exactly one line per comment, in order, with no other commentary:
+
+<number>: <Benefit|Concern|Mixed|Neutral|Irrelevant|Unresolved> | qualifiers: <comma-separated Scoped/Mitigated/Reframed/Trade-off, or none> | flag: <Review or none> | evidence: "<short exact quote(s) from the commenter's own words, or none>" | reason: <one line> | doesnt_fit: <one line, or none>
+
+Rules:
+- Qualifiers only where the codebook allows them. Use "none" for Irrelevant and Unresolved.
+- Use "doesnt_fit" only if the comment does not fit the codebook cleanly; say what is missing or unclear.
+- Do not use the "|" character inside quotes or text. Do not skip or merge numbers.
+
+COMMENTS
+
+[351] I run a small data operation - mostly background jobs processing - with a small layer of CRUD stuff on top could be Django | Rails. I have found A.I to be good when given guard-rails e.g I can write the initial models & functions by hand - then A.I (smarter autocomplete) completes the rest. Also good - after the initial setup - if I prompt it I no longer have to spend time reading some library docs I won't likely use Bad - it can create bad code or go off the rails (hence you've to be a skilled operator i.e skilled engineer before) Bad - Vibecoding doesn't work when you're dealign with external data whose APIs are mostly undocumented etc (writing types | dataclasses is useful for the smarter autocomplete)
+
+[352] How do you stop LLMs from making comments? In my experience, LLMs treat requirements for code output as suggestions
+
+[353] My running joke and justification to our money guy (to pay for expensive tools), is that its like I have 10 junior devs on my side with infinite knowledge (domain expert with too much caffeine), no memory or feelings (I curse it without convo's with HR), can code decent enough (better than most juniors actually), can do excellent system admin....all for a couple hundred dollars a month, which is a bargain!
+
+[354] I'm somewhat optimistic... I think a lot of companies and managers are in a wait and see mode. The AI tooling can be genuinely helpful, but IMO definitely needs manual review and testing for function and security. Personally, mostly just using it for personal projects that I've been sitting on for years... it's been pretty motivating and I'm actually making progress, though I'm split across half a dozen things so it's slower going. I'm also far more interactive than vibe coding one and done efforts. I'm finicky when it comes to UX for user facing apps, and DevEx for developer APIs on libraries I work on. It's nice, far from perfect... I still liken it to managing foreign developer teams... the more you specify ahead of time, the better the results. The difference is a turn around in minutes instead of the next business day. Iteration is very fast by comparison. That said, sometimes the agent will make toddler decisions like rewriting all the broken tests and updating the docs to match the behavior instead of correcting the behavior to match the api and tests.
+
+[355] Ah, perhaps. I understood it a little more broadly to include everything beyond pseudocode, rather than purely being able to use your fingers. You can solve a problem with pseudocode, and seasoned devs won't have much of an issue converting it to actual code, but it's not a fun process for everyone.
+
+[356] This is an unfortunate side effect of bridging an API from a language that supports function overloading, into a language that does not
+
+[357] Does it need to be added? I don't think anything legal considers copying theft. Copyright infringement and theft are literally just different crimes. I don't think copyright should exist at all, but conflating infringement with theft helps no one. Well, maybe Disney and other copyright empires.
+
+[358] But then you don't know about where the load bearing seams are!
+
+[359] Sorry, I would need to burn more tokens for that.
+
+[360] I am doing these things to avoid using all tokens and hitting rate limits in a day: - I plan everything in ChatGPT. I provide project trees and create an execution plan for Claude Code, Codex, or Copilot agents. - I clearly say I do not want the agent to explain what it will do or what it did. I only want "I finished". That saves extra tokens. My projects include tools to gather file contents in bulk. A single command like bun copy-paste FILES="<file1> <file2>" lets the agent collect many files into one file. - I also provide a bun create-empty-files command so the agent can create all needed files at once instead of one by one. With this setup, I managed to build 4 major features (more than 80 file edits or creations) using the 3 daily resets on a standard plan.
+
+[361] Disagree. No plan survives first contact. I can spend all the time I want inside my ivory tower, hatching out plans and architecture, but the moment I start hammering letters in the IDE my watertight plan suddenly looks like Swiss cheese: constraints and edge cases that weren't accounted for during planning, flows that turn out to be unfeasible without a clunky implementation, etc... That's why Writing code has become my favorite method of planning. The code IS the spec, and English is woefully insufficient when it comes to precision. This makes Agentic workflows even worse because you'll only your architectural flaws much much later down the process.
+
+[362] Currently in my third year working full time and sort of realizing two things. 1. AI ( specifically Claude code and codex ) is really good and can do quite a bit of the work that when I started I had to myself. 2. AI can’t do all of the work and the last 10% ( or 5 or whatever percent it can’t do ) is something I need to do and the only way I can do it properly is if I have a good mental model from the other 90% which doesn’t happen if I use Claude code So far this year I’ve realized I’m better of not using it except for simple questions I would otherwise google. Not necessarily because it’s bad but because it makes me worse. Edit: this also sort of applies to my side projects as well. I’m realizing more the value of side project wasn’t the end result ( since those are mostly my own personal apps ) but the learnings gleaned from them I don’t get if I use Claude code.
+
+[363] Does anybody know what their Enterprise offering actually offers? I read through it but still don't get it.
+
+[364] They are hiring far too much and far too quickly for this to be the case, right now at least.
+
+[365] It is different from before. The programmers are used to read the code of smart or creative people, or the code of knolled people working for years to solve a specific problem, and within this process they analyze and learn to improve, thanks to this self-learning path, eureka moments included. This process includes to search (to read the voice of different perspectives and knowledges, to learn to use critical thinking). Now is being proposed to read LLMs' slope and unrevised code constructed from statistics as the way to learn? This is a big mistake. IMHO.
+
+[366] There is literally no reason to write it in a JVM language in 2026 when better options exists. Either Go for simplicity and maintaininability or Rust to get the most out of the machine works. Also, it'll be hard for them to lure good people to work on that thing. Absolutely no one is getting excited to write, vibe, or maintain Java.
+
+[367] No, we are not animals. But life has become so increasingly complex that is infeasible for the average person to be that invested in everything in order to have an educated opinion. I do NOT want to have to research the business model of companies before I buy their products or services. I would like to outsource that to the government, and spend my time actually enjoying life. Am I supposed to be invested in every change that happens around me ? What if I am a baker, using chatGPT to experiment with recipes and develop them. Am I supposed to read about LLMs, tokens, and the silicon valley playbook ? No. I should not have to do any of those things.
+
+[368] > ASML's secret sauce is not that secret or uncopyable. You must've watched a different video. They took a decade to get there and they're happy to show all the how-to's because they know the devil is in the details.
+
+[369] I would love to know about the classes your Dad runs. Is there any info online about the curriculum etc? Thanks
+
+[370] Do you understand reinforcement learning environments? This already a solved problem
+
+[371] His reviews are very amateurish and slapdash. He has no test methodology and just throws together random datapoints that can't be compared to anything. In his Pro 6000 video he compares it with an M3 128GB with empty context. Then he runs a large context (a first for him!) on the 6000 and notes how long prompt processing takes, and never mentions the M3 again!
+
+[372] No, in that it's something inherently much more unstable than a bicycle and needs a trained human onboard to have any hope of getting anywhere without falling over spectacularly
+
+[373] Sol adds comments when I use it, but it's not nearly as verbose as Opus 5/Fable. For the latter I'll often include an example of a comment it wrote, along with my own rephrasing, and tell it that "future readers will understand code context; good naming is the best documentation". This works alright if I include in the actual prompt, but annoyingly it often doesn't in CLAUDE.md or memory.
+
+[374] I can fully see pi doing the same. It talks about a whole bunch of stuff it proudly doesn't do. New techniques will come around still, and if pi adopts them, it becomes bloated/unusable/unusable like opencode, and if it doesn't, then it falls behind SoTA and gets overtaken by next-big-thing. I think shitty AI software is a product of being in a bubble and the pressure to move fast and stay relevant. Just like there was a bunch of shitty blockchain software, and a bunch of shitty VR software, and a bunch of shitty mobile app software when they were booming. I don't think pi has been around long enough to prove it's immune to this yet.
+
+[375] You are not going far enough given that the world is changing faster than you can hire seniors. So why wait? Why not go further by spinning up hundreds of Claude agents without the need to hire any engineers? You just manage them. Or even at least offshore that job to a very cheap staff engineer with more cost savings?
+
+[376] A very reasonable and fair markup that is clear and well articulated and not changing (at least so far) on a whim.
+
+[377] yes. even in my province that's relatively behind on tech, at least +-20% were already strongly relying on Microsoft (Azure) and thought adopting Copilot was a no-brainer. That ofcourse comes with autonomous programming, because we're paying for it anyway! These companies already lost the spark/innovation years ago. They're just using LLM's as a way to survive. Wonder how long that lasts.
+
+[378] Nah, PR text is a completely inappropriate place for a tip to appear. A PR description should describe the contents of the PR, not include unrelated, unsolicited advice. It’d be like submitting a bug fix, and saying “this PR fixes bug X, and also, have you considered using a different linter in this project?” Completely inappropriate.
+
+[379] I’m not sure why any of this matters? I was looking at top, and the only two non-idle processes were claude and codex.
+
+[380] I suppose that for me the tool rarely contributes to the design and execution. At work and for any project I care about, I prompt once I know what I want, in terms of both function and the shape of the program to do it. If the model gen matches the shape closely enough, I accept, otherwise iterate from there. To me this is authorship. When I vibe code - which for me, means using very high level prompts and largely not reading the output - then I could see attributing authorship to a model; but then I wonder what the purpose of authorship attribution is to begin with. Is it to tell you who to talk to about the code? Is it personal attestation to quality, or to responsibility? Is it credit? Some combination of these certainly, but AI can hold none except the last, and the last is, to me, rather pointless. Objects don't have feelings and therefore are unaffected by whether credit is given or not; that's purely a human concern. I suppose the dividing line is fuzzy and perhaps best judged on the basis of the obscenity rule, that is, I know it when I see it.
+
+[381] No. None of the coders are overwhelmingly pro-ai. But, all are learning it and ramping up. The GenX money people are 100% into AI now. They are the same people who always had "an great idea for an app you should make." We have seen multiple waves of technology appear and then get exploited and collapse. Personally, I think coding is the least interesting use of these things. If I was independently weathly I would point AI at pesticide reduction in farming, water management and distribution, and drug addiction mitigation through chemistry.
+
+[382] With AI LLM, the power of smart copy pasting is now also in the hands of non-geeky people. And also more senior developers can spin up and manage dozens of juniors via agentic AI Juniors now need to be more skilled than before
+
+[383] >Meta measured a 6-12% uplift in productivity from adopting agentic coding. Thats paltry. That feels like the right ballpark. I would have estimated 10-20%. But I'd say that's not paltry at all. If it's a 10% boost, it's worth paying for. Not transformative, but worthwhile. I compare it to moving from a single monitor to a multi-monitor setup, or getting a dev their preferred IDE.
+
+[384] In theory it should give the LLM better tools to explore and edit the code. So instead of working with the code as text, it's a tree of stuff it can read and edit. I don't know how much it works in practice though.
+
+[385] not if LTV is already only a little higher than CAC and all the marketing channels are already saturated
+
+[386] Yeah, people learned. I created a 4 subagents that polled for new tasks, and restart after ~5h. It was a great run.
+
+[387] Ok... let's say the profession is destroyed. Who maintains all these ever increasing piles of code? Who figures out the requirements, who creates specifications? Who solves issues that are reported by users? LLMs/turtles all the way down?
+
+[388] It's not hard, but it's BORING. I get my dopamine from solving problems, not trying to figure out why that damn API is returning the wrong type of field for three hours. Claude will find it out in minutes - while I do something else. Or from writing 40 slightly different unit tests to cover all the edge cases for said feature.
+
+[389] If the real cost where really 1900 / 50% = 3800 USD per month then you could rent your own H200 with 140 GB VRAM. The issue currently is capacity. Servicing the models cost just peanuts of electricity but the popularity is killing them.
+
+[390] Tiny team; big technically challenging project across a several compute domains from microcontrollers to S3 buckets. We don’t really do real vibe coding except on web. (Basically static site) App development: 4x. Lots of interface. Firmware development c++: 10x+, with a huge increase in code quality. This requires extremely methodical planning, where planning and specification is 80 percent or more of the workflow…. But the results are outstanding. The “trick” is that planning and specification is basically code generation. By the time something is fully specified it’s basically done. The LLM just allows the humans to work in a more productive layer of abstraction and also offloads a whole lot of burdensome calculation and research. Backend development: 10x at the prototype level it’s basically 100x magic. Everything one-shots if you go with simple python based cli tools with tests. Then you string them together to make the workflow. Once it works, you go over each tool with more testing and optimisation, library deletions where practical, etc. By building each significant function as a separate cli tool it makes testing/fuzzing automatable, simple and reliable.
+
+[391] This was obviously a terrible error of judgement. Will you be resigning over this?
+
+[392] After 2 months of using copilot pro, they've charged us 22$ in premium requests for my user, i spend roughly 1900$ in tokens, going of the on-demand pricing. This is estimated to be around 40-60% of real costs. They are undercharging by a factor 50 to 90! This is just the start of the rug-pull
+
+[393] I do like OpenCode, and have been using it in and off since last July. But I feel like they’re trying to stuff too much GUI into a TUI? Due to this I find myself using Codex and Pi more often. But am still glad OpenCode and their Zen product exist.
+
+[394] I'm not convinced, yet, that eliminating LLM-generated comments is the right path for me. I do review everything written by an LLM and some comments are actually pretty good, but sometimes I'm just too tired to try to figure out how to reword an oddly worded one. I just added Sanglard's rules to my ~/.claude/CLAUDE.md file, did another code review, and found some LLM-generated comments were really hard to understand. I think they're due to invented metaphors and flowery language instead of using standard terms, so I've added this: - Comments must be literal. Don't invent figurative language for what a plain technical term already says — write "rows still reference it," not "rows still wear it." Improving LLM code generation is an iterative process. I'm glad people share their efforts to improve it.
+
+[395] > then you're a part of the problem. Sure, enshitification is my fault because I do not read the fine print, or research business models before I buy stuff. I am not saying that the consumer has no ethical responsibilities, I am saying that is infeasible for the average consumer to do so. > If you're a baker then you need to figure out how LLMs work I completely disagree. I should not have to research about which types of grain are destructive to the farming industry before buying bread. > If you want to have a brain, but decide not to use it, then I think you're just being lazy and entitled. I have the right to choose where I spend my brain power on, and there are much, much more interesting and gratifying things to me than trying to analyse the behaviours of megacorps in order to have a fully educated decision in everything, in the this hyper complex and hyperconnected world we live in. We disagree completely, no reason to keep repeating the same arguments. Have a nice day and enjoy reading the fine print in everything you buy, if it makes you feel better.
+
+[396] Yes, using at @ sign; CC and Codex use this too.
+
+[397] Who really cares? The goalpost of "AI is useless because I can't vibe code novel discoveries" is a strawman. AI and vibe coding are transformational. So are AI-enhanced efforts to solve longstanding, difficult scientific problems. If cancer is cured with AI assistance, does it really matter if it was vibe-cured or state-of-the-art-lab-cured?
+
+[398] I use windows and absolutely hate the mac UI. Having the current window title bar always at the top of the screen doesn't make any sense when you have a very big monitor. It only made sense with the tiny monitors available when the mac UI was originally created.
+
+[399] It's a terminal only (TUI) tool today. They're releasing a graphical (GUI) version in the future.
+
+[400] They’re also developers and probably do care. I’d wager, as always, someone in management with bonus targets to hit probably told them to do it anyway. :/

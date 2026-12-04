@@ -1,0 +1,12 @@
+HUMAN AUDIT: HOW TO LABEL
+
+1. Label each comment with the frozen codebook (codebook/codebook_v1.2_frozen.md). You may read the codebook. Judge only the text shown.
+2. Do NOT look at the LLM labels, the results files or other labelers' sheets, and do not discuss the comments until all labelers have finished.
+3. Fill these columns in your sheet (audit_<name>.csv):
+   label      exactly one of: Benefit, Concern, Mixed, Neutral, Irrelevant, Unresolved
+   qualifiers optional, comma-separated from: Scoped, Mitigated, Reframed, Trade-off (leave empty for Irrelevant and Unresolved)
+   flag       write Review if the comment is borderline, otherwise leave empty
+   evidence   a short exact quote from the commenter's own words (or none)
+   notes      optional
+4. Save your finished sheet as results/human_audit/filled/audit_<name>.csv (same file name, same columns).
+5. Do not commit or share your sheet until all labelers have finished. Decisions stay independent until adjudication.

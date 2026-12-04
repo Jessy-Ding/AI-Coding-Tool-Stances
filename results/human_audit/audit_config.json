@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-21",
+  "seed": 2026,
+  "labels_file": "results/labels_all_v2.csv",
+  "codebook": "codebook/codebook_v1.2_frozen.md",
+  "codebook_sha256": "a5ecccadae7d317cfa37aae26cbe42fe08c2fb1426e3c45bb554b019fd4638b9",
+  "frame_size": 968,
+  "excluded_development_comments": 46,
+  "strata_n": {
+    "relevance_shift": 6,
+    "boundary": 5,
+    "mixed": 9,
+    "concern": 6,
+    "benefit": 6,
+    "neutral": 5,
+    "irrelevant_other": 3
+  },
+  "humans": [
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "assignment": "all"
+}

@@ -1,0 +1,20 @@
+TOPIC NAME CHECK: HOW TO REVIEW
+
+You have two sheets: items_<name>.csv (comments) and topics_<name>.csv (one row per topic).
+
+1. Read the topic row first (current name, top words, size, top_thread_share), then the comments for that topic.
+2. In items_<name>.csv, fill the `fits` column for every comment: Yes, Partly or No.
+     Yes     = the comment is about what the topic name says
+     Partly  = related, but the name is too broad, too narrow, or only part of the comment fits
+     No      = the comment is about something else
+   Use `note` for anything odd (for example "driven by the quoted parent comment", "only fits because of this one thread").
+   Some topics are marked "second read": the same rule applies, you just read 5 comments.
+3. In topics_<name>.csv, fill for each topic:
+     verdict        keep / rename / keep with a caveat
+     proposed_name  2 to 6 words that say what people are talking about; NO stance (not "fears about ...", not "benefits of ...")
+     notes          why, and whether the topic mostly reflects one thread (see top_thread_share)
+4. Judge the commenter's own words. Comments that start with ">" contain a quoted parent comment.
+5. Unassigned (topic -1) has no name: skim the 8 comments and write one line in `notes` of its topic row on what the group contains.
+6. Do not look at stance labels or results files while you review (names must not depend on stance).
+7. Save the finished sheets as results/topic_check/filled/items_<name>.csv and filled/topics_<name>.csv (same names, same columns).
+8. Do not discuss your verdicts with the other reviewers until everyone has finished.

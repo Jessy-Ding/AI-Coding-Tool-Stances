@@ -1,0 +1,11 @@
+case,id,text_clean
+1,d_0c38b63a95a341af,Not confident it's quite that straightforward. Here's a presentation from Meta showing a 6-12% increase in diff throughput for above-median users of agentic coding: [URL]
+2,d_7fbab0e41f2741be,That page compares models that easily fit inside the ram on either GPU. The biggest difference comes when one card can fit a model and the other cannot.
+3,d_8bc4445a8374464d,"in code you do not care enough to read, in experimental code, one off things, tests, reading a codebase with no documentation, re jobs"
+4,d_5ebd94a2c9114c71,"The hombrew version doesn’t say anything about the native installer, but still bugs you to update after every minor version (which is every day, sometimes multiple times per day) The npm version tells you there’s a native installer and to use it instead The native installer never says anything. Not sure how it gets updated"
+5,d_4eb8ded5d78d4acc,"I've come recently across arxiv 2604.20911 which claims ""do"" rules persist much better then ""don't"" rules."
+6,d_eb71e6275e1f4398,"The more I think of it the less likely I think it is that ""all code written via LLM"" will happen at all. I use LLMs to generate systems that interpret code that I use to express my wishes, but I don't think is would be desirable to express those wishes in natural language all of the time."
+7,d_f0945bc0c9224d0f,"It won’t unless you ask it to. It will review your PRs and it will create PRs if you don’t turn those things off, I believe, but it won’t edit or modify any PR. My employer pushes copilot quite hard and I’ve never seen copilot do anything without me telling it to act in some way."
+8,d_fffd05f425474aa4,"You should read my other comment - I did check that the test was actually checking the logic, so I guess I did some level of review with it."
+9,d_9b7fd66f81a546d0,I think it’s 24 to 36 until businesses really trust an autonomous developer. But I agree otherwise
+10,d_2186d0868f0e4355,"just setup searxng yesterday and mcp for it in lm studio to be able to search the net for answers to simple queries. small ibm granite worked surpassingly well, while oss20b seemed to be looping searches."

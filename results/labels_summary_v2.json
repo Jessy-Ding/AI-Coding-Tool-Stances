@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-21",
+  "codebook": "codebook/codebook_v1.2_frozen.md",
+  "codebook_sha256": "a5ecccadae7d317cfa37aae26cbe42fe08c2fb1426e3c45bb554b019fd4638b9",
+  "header_sha256": "2ce68eb78ba1205d3545bf738799fc8ab98a263615ae85e6c989ff7d6f05252a",
+  "n_comments": 1014,
+  "reviewers": {
+    "A": "Claude Opus 5.5, medium effort, fresh chat",
+    "B": "Claude Opus 5.5, medium effort, separate fresh chat"
+  },
+  "batch_size": 50,
+  "agreement": 0.9142,
+  "kappa": 0.8704,
+  "kappa_ci": [
+    0.844,
+    0.896
+  ],
+  "relevance_only_kappa": 0.9168,
+  "relevant_by_both": 452,
+  "agreed_relevant": 401,
+  "agreed_relevant_by_class": {
+    "Concern": 130,
+    "Neutral": 98,
+    "Benefit": 88,
+    "Mixed": 85
+  },
+  "unresolved": {
+    "A": 7,
+    "B": 13,
+    "both": 6
+  },
+  "review_flagged_either": 479
+}

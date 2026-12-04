@@ -1,0 +1,22 @@
+{
+  "round": 2,
+  "date": "2026-11-15",
+  "seed": 23,
+  "plan": {
+    "mixed": 5,
+    "disagree": 1,
+    "control": 2,
+    "hard_controls": 1
+  },
+  "pool_sizes": {
+    "mixed_by_either": 61,
+    "mixed_disagreements": 12,
+    "controls": 466
+  },
+  "n_drawn": 8,
+  "discovery_prompt_sha1": "4006e9add8",
+  "prompt_choice": "B_v2",
+  "prompt_confirmed": true,
+  "development_total_so_far": 36,
+  "agreed_mixed_left_for_audit": 44
+}
