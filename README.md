@@ -2,6 +2,8 @@
 
 Practical NLP final project. We analyze 1,014 public Hacker News comments about generative AI in software development: what topics developers discuss, and which topics lean towards **Concern** or **Benefit**.
 
+The [proposal](docs/Project_Proposal.docx), [report](REPORT.md), and [review](docs/REVIEW_2026-10-24.md) describe the project and its limitations. Supplementary analyses are in `appendix/`.
+
 The pipeline is four main notebooks that share one helper module (01 to 04), plus three notebooks for the label refinement and the human check: 02b (development and test comments for the codebook), 02c (relabel everything with the frozen codebook) and 05 (human audit). Labels come from two blind LLM reviewers, so most of the work is topic modeling, label agreement, and checking that off-the-shelf sentiment tools can or cannot recover those labels.
 
 There are two label versions. **v1** is the original reviewer labels (notebook 02, original instructions, files without a suffix). **v2** is the same comments relabeled with the frozen codebook v1.2 (notebook 02c, files ending in `_v2`). The paper uses v2 as the main result and v1 as a sensitivity analysis.
@@ -72,6 +74,8 @@ labels ───────────┤
 "labels" is `labels_all.csv` (v1) or `labels_all_v2.csv` (v2). Notebooks 03 and 04 have two settings in their config cell: `LABELS_FILE` (default `labels_all_v2.csv`) and `OUT_SUFFIX` (default `_v2`, which keeps the v1 outputs untouched). Set them to `labels_all.csv` and `""` to reproduce the v1 results.
 
 Notebooks 01 and 02 do not depend on each other, so two people can work on them in parallel. Notebook 04 does not need 03. Notebooks 02b, 02c and 05 only read files that earlier notebooks wrote; they never edit them. 02b and 05 refuse to redraw a round or sample that is already saved, so do not use "Run All" on them after that. 02c rewrites its batch files but never touches the reply files; the cells after the manual labeling step need `results/replies_v2/` to be filled first.
+
+Notebooks 01–03 validate cache provenance using metadata sidecars; an absent or incompatible sidecar requires regeneration or explicit audit, not automatic reuse. Notebooks 03 and 04 save version-suffixed provenance/configuration for the selected labels. Previously saved results predate these checks and should be regenerated before treating them as outputs of the merged notebooks.
 
 ### Manual steps (not automated)
 

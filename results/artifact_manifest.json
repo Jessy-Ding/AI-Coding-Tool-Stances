@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-24",
+  "source_branch": "ran-fukazawa",
+  "source_commit": "b78910636875d6b5810441bb4fa18660c35ffb53",
+  "base_main_commit": "1c623656e62057b6fd31f1582921e184fa5da1e8",
+  "integration": "clean squash excludes raw archive from main ancestry",
+  "inputs": {
+    "data/comments.csv": "4d5ec8b30c59348e41236a6cf15cf792b66a896d5c54cddd168e7addbebc6fd4"
+  },
+  "machine_reference": {
+    "labels_file_sha256": "a123f0c9b21da2988d4be55224afcb60785e7c6fd40ae99f68698a09397dbbbb",
+    "prompt_sha256": "3a2ba396b887a9e742b3189db584929fd2ba5d29a64fe3bb041274c847e47366",
+    "label_input_sha256": "c39d3b519f9dfe7b8db3d145b6d5c978988247be3aa28024b6ef1012ccbc90f2",
+    "human_gold": false,
+    "reviewer_model_identity": "self-reported, not independently verified"
+  },
+  "verification": {
+    "status": "pass_with_documented_research_limitations",
+    "input_rows": 1014,
+    "thread_groups": 12,
+    "reviewers_agree": 917,
+    "agreed_relevant": 534,
+    "data_checksum_unchanged": true,
+    "predictions_and_reference_ids_match": true,
+    "classification_point_metrics_recomputed": true,
+    "notebook_syntax": "pass",
+    "relative_document_links": "pass",
+    "statistics_repeated_execution": "identical CSVs and figure",
+    "cache_and_reply_integrity_checks": 23,
+    "proposal_pages": 1,
+    "raw_archive_in_working_tree": false,
+    "models_refitted": false,
+    "human_validation_completed": false
+  },
+  "review_runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "code_sha256": {
+    "01_embed_topics.ipynb": "cc745d88fe6ebdf6ee3f39b62c29de2dc725d82fefdb55ecc46fcb93c6919edc",
+    "02_labels.ipynb": "4bc02cd5d569df0153344004aa1d06011ad008657256c1ce6ca9721caa6ef6f6",
+    "03_sentiment_baselines.ipynb": "087ae625990e05a026b9bade8dc0a6328c7918f98f023fcd91ed81c38a5adb01",
+    "04_stance_by_topic.ipynb": "ac3c3b38b7977e5d068a84bc121db08e66c7eb0818657d6abed4eec105d4223b",
+    "src/utils.py": "895e184706cbb50baab02967b50bbcd343f4bd409675d23978d6278de0b4d752"
+  },
+  "artifacts": {
+    "results/embedding_ids.csv": {
+      "sha256": "f7e3db7487653c47cfe419f49e6299d207104b9e4584d8986c6314990bbcfd69",
+      "origin": "supplied_by_ran"
+    },
+    "results/embeddings_minilm.npy": {
+      "sha256": "38b5c2118800a971a350bec2a0982447470392482a5af27f3a4724e16b087016",
+      "origin": "supplied_by_ran"
+    },
+    "results/embeddings_minilm.npy.meta.json": {
+      "sha256": "11a225384d127fbb688bdb015a28dc4ea3274afc85b9f645e42b7d4bc6e90eb5",
+      "origin": "review_recomputed_or_added"
+    },
+    "results/forest_stance_by_topic.png": {
+      "sha256": "7264c9e84e2be66be1006662554fb11ab90ded9cbf6465b95503a0b9c78950e0",
+      "origin": "review_recomputed_or_added"
+    },
+    "results/goemotions_scores.csv": {
+      "sha256": "0fc9abe2f36c0e7c748dbe460ebbafafc4a84978dea4d36cfc0571d9dc3e09ce",
+      "origin": "supplied_by_ran"
+    },
+    "results/goemotions_scores.csv.meta.json": {
+      "sha256": "13e91e96eb958fdc8d5113b3d46933f0f27d6d3c1fb6943b5fa61778d24900b9",
+      "origin": "review_recomputed_or_added"
+    },
+    "results/human_spot_check.csv": {
+      "sha256": "fdd8eeac8186d7af094c6a9dbec651b9cd9eea3508036fefbaac805e02791169",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_1.txt": {
+      "sha256": "c6c483cfcc2aabbf9efbead8c49114c9d218987fabba0bd0d1c2d5660929fcab",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_10.txt": {
+      "sha256": "c8bea263da7b7c1f6b53c1adb316117dfa1dd56f6f21135e921df62437b0aba9",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_11.txt": {
+      "sha256": "68a86f95aaec9c25e9eb7f87cf667c51c514c81ab98f4e889aad59e508e4c6af",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_12.txt": {
+      "sha256": "f5dd6fa417af7df47b5e83fb7da16a8b092a031938c74e23070fb7a76315be26",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_13.txt": {
+      "sha256": "e76df3710337a72879c65932e4cd7533c9239c9470b32dfcfe3ad9e21b8cfb0a",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_14.txt": {
+      "sha256": "158c354b98a736c68975067bfbec6396b9b8311a929ad04709e9d5ded83dc486",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_15.txt": {
+      "sha256": "5f64f114e491acf359e0833811d759cee9a58897e138649a808c112c6d33bfca",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_16.txt": {
+      "sha256": "3d30b055d42e620b0869533d4d72d628cf0e513eb6f2e8d6e0df83b915a2638d",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_17.txt": {
+      "sha256": "9e79b0fdd66e97d6a059ac5e6d1b95b8498764dcb67c9c5bf30f884e15a24999",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_18.txt": {
+      "sha256": "5d4a424abc38c4f32ec02926f49f97bc86c1f38da5f401f11c0611c4f8d0d708",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_19.txt": {
+      "sha256": "6dc843b0788d00ea1eecc8498d601b8c3fd56c1aab8761f2a807d432d85ee3ce",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_2.txt": {
+      "sha256": "d3f594bc0f2431b2bf3e1e3593d235c491a9664227001ea84a5011e188f47631",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_20.txt": {
+      "sha256": "681c45a9a0ff0537658c4024673c78e9ebb364f6e9b6659d76ccd7a01c354f3c",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_21.txt": {
+      "sha256": "8631748ac6293fb7a899a7d3b5a1aa0ae5735f07e8ff619673c5c45c9c72ef93",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_3.txt": {
+      "sha256": "5dabb4787626881f494cb084fbecd067a5f1381c079b8cf2ac6690ea14433d1f",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_4.txt": {
+      "sha256": "5deac70684268df88d4877c0b9801675578c24efa64917076e223ed43bb29658",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_5.txt": {
+      "sha256": "a1a31f83ba023a3b6ff06886f8d18c5061f80bec20bc65a7cd1fd34adeb50dd6",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_6.txt": {
+      "sha256": "12a4104d4e67d5e77f693fe7541d5db4ab3d66adb3115029468849fc5e091020",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_7.txt": {
+      "sha256": "18ea19edc38349dc8e3d7a57a77ee6bb8f642e7df4e4f72389729341100fc2db",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_8.txt": {
+      "sha256": "e1ffcc77b98541d62bb84cdec53ea94e2b071c40143f78c4ec514112ab1e4b08",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_batches/batch_9.txt": {
+      "sha256": "80bd490aea9761212c46a832d4400acd6adcad9bba1c8e18881770a058c500cc",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_disagreements.csv": {
+      "sha256": "c56f9576440e1bd6665f8ade98cb4d85cc451176613256209b7b8e64830906fc",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_input.csv": {
+      "sha256": "c39d3b519f9dfe7b8db3d145b6d5c978988247be3aa28024b6ef1012ccbc90f2",
+      "origin": "supplied_by_ran"
+    },
+    "results/label_input.csv.meta.json": {
+      "sha256": "924663b881a322981cacd812137fbb2819bda76a4a8ff83f04ab875f32d2fa62",
+      "origin": "review_recomputed_or_added"
+    },
+    "results/label_instructions.txt": {
+      "sha256": "3a2ba396b887a9e742b3189db584929fd2ba5d29a64fe3bb041274c847e47366",
+      "origin": "supplied_by_ran"
+    },
+    "results/labels_all.csv": {
+      "sha256": "a123f0c9b21da2988d4be55224afcb60785e7c6fd40ae99f68698a09397dbbbb",
+      "origin": "supplied_by_ran"
+    },
+    "results/labels_summary.json": {
+      "sha256": "96478213af5d31b23f7ccfe79c48656426502071e9d33a1bd418279f6c163c22",
+      "origin": "supplied_by_ran"
+    },
+    "results/paired_method_comparisons.csv": {
+      "sha256": "2af7bd0c3885afce814a5227f325c11dad674be4699cb5d41a4632216b43e093",
+      "origin": "review_recomputed_or_added"
+    },
+    "results/replies/reply_a.txt": {
+      "sha256": "299ba370aa2889820b1e75f25253dd16ce0b05bed4fe680bc107c4761a24439a",
+      "origin": "supplied_by_ran"
+    },
+    "results/replies/reply_b.txt": {
+      "sha256": "eadf88c584d295d2d7aa3fcfee51802dd8d98d9cbe32d1b2975fdbe8d89e328f",
+      "origin": "supplied_by_ran"
+    },
+    "results/sentiment_config.json": {
+      "sha256": "d6509e812604dabf7b709a4a287d857d060ba9a92a115c28d203c8e099604f1f",
+      "origin": "supplied_by_ran"
+    },
+    "results/sentiment_metrics.csv": {
+      "sha256": "3dd9aaaf5c1afceff99586e23a30eb9b1c78726577a9064a58c015ab41d3c376",
+      "origin": "supplied_by_ran"
+    },
+    "results/sentiment_predictions.csv": {
+      "sha256": "d68a5a938a755ffcb1ca3d2921faf08381010c4063cb0f9439dc47f52f07ec42",
+      "origin": "supplied_by_ran"
+    },
+    "results/sentiment_scores_all.csv": {
+      "sha256": "21a6550721c47f0b720e16afad0f1e0add79b647b7b4277b29dbdfd3d846eae9",
+      "origin": "supplied_by_ran"
+    },
+    "results/stance_by_thread.csv": {
+      "sha256": "aa4077844fd970f435a4868a5e94a072d081ea6c2ca292cd23d2286229684675",
+      "origin": "supplied_by_ran"
+    },
+    "results/stance_by_topic.csv": {
+      "sha256": "90e2fa8faa5442edc2b3a6fcebb0d6d93d31b8d4afef75dc99f380eec9742f82",
+      "origin": "review_recomputed_or_added"
+    },
+    "results/stance_config.json": {
+      "sha256": "e3b6fa588c44a8e8fc7f154c748ed0150e417d26d651681429a3aae1586da94b",
+      "origin": "review_recomputed_or_added"
+    },
+    "results/stance_overall.csv": {
+      "sha256": "7b060c6be4922cc535001c8b7771833d0125bbff2cbc0b56a81fbb03e82dc3ee",
+      "origin": "review_recomputed_or_added"
+    },
+    "results/topic_assignments.csv": {
+      "sha256": "fbf69f3b5e8dcdd1e49c34f40ce34e3baa3aba5d6ff196a4d00adfeed0b43018",
+      "origin": "supplied_by_ran"
+    },
+    "results/topic_model_comparison.csv": {
+      "sha256": "0e1434e003170cd56e1d994eea1097b8fcb851218b4b04f58569089f41851840",
+      "origin": "supplied_by_ran"
+    },
+    "results/topic_names.csv": {
+      "sha256": "3136cb6800ae6c3e9b7866a5f7a0eae34aa0afe191723572e5c11daf55e91a74",
+      "origin": "supplied_by_ran"
+    },
+    "results/topic_names_draft.csv": {
+      "sha256": "009a89f8b19fa364df5a82ac05ba28f263155c6560fc6c2644957b7794b221ee",
+      "origin": "supplied_by_ran"
+    },
+    "results/topic_run_config.json": {
+      "sha256": "192fdf221b8454fb560c0c8cb4a3240f96dcb666efd2f964fe72c9aa8ddf30a4",
+      "origin": "supplied_by_ran"
+    },
+    "results/topics_bertopic_mcs25.csv": {
+      "sha256": "903d9eb2da036f9f110362a2360819cfd5e66418ca166ab90b2431a6af585b52",
+      "origin": "supplied_by_ran"
+    },
+    "results/topics_lda_K4.csv": {
+      "sha256": "b340299d2fe674e62879077ae57ca5c1af435d640e8427f89ef9b844f8cfd50b",
+      "origin": "supplied_by_ran"
+    }
+  },
+  "limitations": [
+    "Inherited model revision identifiers are unknown; cache sidecars mark explicit adoption.",
+    "Original topic/encoder/emotion/classifier fitting was not repeated.",
+    "New intervals condition on saved machine labels and selected threads.",
+    "Old remote branch history was not rewritten or erased."
+  ]
+}

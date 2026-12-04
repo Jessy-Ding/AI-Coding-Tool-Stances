@@ -3,7 +3,7 @@ share_Concern,36.9,32.9,41.1,197.0
 share_Benefit,19.9,16.7,23.4,106.0
 share_Mixed,11.2,8.8,14.2,60.0
 share_Neutral,32.0,28.2,36.1,171.0
-Concern_minus_Benefit (comment-level CI),17.0,11.0,23.2,534.0
+Concern_minus_Benefit (comment-level CI),17.0,11.0,23.4,534.0
 Concern_minus_Benefit (thread-level CI),17.0,5.6,28.1,534.0
 pct_both_relevant,57.6,54.5,60.6,584.0
 pct_agreed_relevant,52.7,49.6,55.7,534.0

@@ -15,8 +15,11 @@ Folder convention: read the dataset from DATA, write everything else to RESULTS.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from collections import Counter
+from datetime import datetime, timezone
 from math import sqrt
 from pathlib import Path
 
@@ -44,18 +47,107 @@ def load_corpus(path: str | Path = DATA / "comments.csv") -> pd.DataFrame:
     `story_title` holds the anonymised thread key (it plays the role the HN story
     title played before), so thread-grouped code keeps working unchanged.
     """
-    d = pd.read_csv(path, dtype={"doc_id": str, "thread_group": str})
+    d = pd.read_csv(path, dtype=str, keep_default_na=False)
     missing = {"doc_id", "thread_group", "text"} - set(d.columns)
     if missing:
         raise ValueError(f"{path} is missing columns: {sorted(missing)}")
     d = d.rename(columns={"doc_id": "id", "thread_group": "story_title", "text": "text_clean"})
     d = d[["id", "story_title", "text_clean"]].copy()
+    if d.empty:
+        raise ValueError("the corpus is empty")
+    for column in ("id", "story_title", "text_clean"):
+        if d[column].isna().any() or d[column].str.strip().eq("").any():
+            raise ValueError(f"some comments have missing or blank {column}")
+    for column in ("id", "story_title"):
+        if d[column].ne(d[column].str.strip()).any():
+            raise ValueError(f"{column} values contain surrounding whitespace")
     if not d["id"].is_unique:
         raise ValueError("doc_id values are not unique")
-    if d["text_clean"].isna().any():
-        raise ValueError("some comments have empty text")
     d["n_words"] = d["text_clean"].str.split().str.len()
     return d.reset_index(drop=True)
+
+
+def file_sha256(path: str | Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def corpus_fingerprint(corpus: pd.DataFrame) -> str:
+    """Hash exact IDs, thread keys and text in their current row order."""
+    records = corpus[["id", "story_title", "text_clean"]].values.tolist()
+    payload = json.dumps(records, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def cache_sidecar(path: str | Path) -> Path:
+    return Path(str(path) + ".meta.json")
+
+
+def write_cache_metadata(path: str | Path, corpus: pd.DataFrame, config: dict, *,
+                         model_revision: str | None, origin: str = "generated",
+                         tokenization: dict | None = None, evidence: dict | None = None) -> dict:
+    """Record a newly generated cache, or an explicitly audited one-time adoption.
+
+    Existing caches must be adopted by a separate audit utility, never merely
+    because IDs match. Unknown model revisions must be passed as None.
+    """
+    if origin not in {"generated", "adopted_existing_cache"}:
+        raise ValueError("unknown cache origin")
+    if origin == "adopted_existing_cache" and not evidence:
+        raise ValueError("cache adoption requires explicit verification evidence")
+    path = Path(path)
+    metadata = dict(schema_version=1, artifact=path.name, artifact_sha256=file_sha256(path),
+                    corpus_sha256=corpus_fingerprint(corpus), n_comments=len(corpus),
+                    config=config, model_revision=model_revision, origin=origin,
+                    recorded_at_utc=datetime.now(timezone.utc).isoformat())
+    if tokenization is not None:
+        metadata["tokenization"] = tokenization
+    if evidence is not None:
+        metadata["evidence"] = evidence
+    cache_sidecar(path).write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return metadata
+
+
+def validate_cache_metadata(path: str | Path, corpus: pd.DataFrame, config: dict) -> dict:
+    """Reject absent, changed or incompatible metadata instead of blessing old IDs."""
+    path = Path(path)
+    sidecar = cache_sidecar(path)
+    if not sidecar.exists():
+        raise ValueError(f"{path.name} has no provenance sidecar. Explicitly audit/adopt it with a separate utility, or remove it and regenerate it.")
+    metadata = json.loads(sidecar.read_text(encoding="utf-8"))
+    expected = dict(schema_version=1, artifact=path.name, artifact_sha256=file_sha256(path),
+                    corpus_sha256=corpus_fingerprint(corpus), n_comments=len(corpus), config=config)
+    if any(metadata.get(key) != value for key, value in expected.items()):
+        raise ValueError(f"{path.name}: cache content, current text/order, or model configuration changed; regenerate or explicitly audit it")
+    if "model_revision" not in metadata or metadata.get("origin") not in {"generated", "adopted_existing_cache"}:
+        raise ValueError(f"{path.name}: incomplete cache provenance")
+    if metadata["origin"] == "adopted_existing_cache" and not metadata.get("evidence"):
+        raise ValueError(f"{path.name}: adopted cache has no verification evidence")
+    return metadata
+
+
+def validate_embeddings(embeddings: np.ndarray, corpus: pd.DataFrame, dimension: int = 384) -> None:
+    if embeddings.shape != (len(corpus), dimension) or not np.issubdtype(embeddings.dtype, np.floating):
+        raise ValueError("embedding array has an unexpected shape or dtype")
+    if not np.isfinite(embeddings).all() or np.any(np.linalg.norm(embeddings, axis=1) == 0):
+        raise ValueError("embedding array contains non-finite or zero vectors")
+
+
+def validate_emotion_scores(scores: pd.DataFrame, corpus: pd.DataFrame, emotion_labels: list[str]) -> None:
+    if list(scores.columns).count("id") != 1 or set(scores.columns) != {"id", *emotion_labels}:
+        raise ValueError("emotion cache has missing or unexpected columns")
+    if scores.id.tolist() != corpus.id.tolist() or not scores.id.is_unique:
+        raise ValueError("emotion cache IDs/order do not match the corpus")
+    values = scores[emotion_labels].to_numpy(dtype=float)
+    if not np.isfinite(values).all() or np.any((values < 0) | (values > 1)):
+        raise ValueError("emotion scores must be finite probabilities in [0, 1]")
+
+
+def write_output_provenance(path: str | Path, *, inputs: list[Path], outputs: list[Path], settings: dict) -> None:
+    """Tie a newly saved result set to the files and declared settings it used."""
+    metadata = dict(recorded_at_utc=datetime.now(timezone.utc).isoformat(),
+                    inputs_sha256={str(p): file_sha256(p) for p in inputs},
+                    outputs_sha256={str(p): file_sha256(p) for p in outputs}, settings=settings)
+    Path(path).write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def strip_placeholders(text: str) -> str:
@@ -70,6 +162,17 @@ def strip_placeholders(text: str) -> str:
 # ---------------------------------------------------------------------------
 # 2. Reviewer labeling
 # ---------------------------------------------------------------------------
+
+def validate_label_input(order: pd.DataFrame, corpus: pd.DataFrame) -> None:
+    """Keep reviewer numbering fixed and verify the exact text shown to them."""
+    if list(order.columns) != ["id", "text_clean"] or not order.id.is_unique:
+        raise ValueError("label_input.csv must contain unique id,text_clean rows")
+    if len(order) != len(corpus) or set(order.id) != set(corpus.id):
+        raise ValueError("label_input.csv IDs do not match the current corpus")
+    current = corpus.set_index("id").text_clean
+    if order.text_clean.isna().any() or not order.text_clean.eq(order.id.map(current)).all():
+        raise ValueError("label_input.csv text differs from the current corpus; do not reuse reviewer labels")
+
 
 def make_batches(df: pd.DataFrame, instructions: str, out_dir: str | Path,
                  size: int = 50, text_col: str = "text_clean",
@@ -93,18 +196,27 @@ def make_batches(df: pd.DataFrame, instructions: str, out_dir: str | Path,
     return n_batches
 
 
-def parse_reply(path: str | Path) -> dict[int, str]:
+def parse_reply(path: str | Path, expected_numbers=None) -> dict[int, str]:
     """Parse a reviewer reply with lines like '12,Concern', '[12]: benefit' or '12. Mixed'.
 
-    Lines that do not match are ignored. If a number appears twice the last one wins,
-    so replies to re-sent comments can simply be appended to the same file.
+    Nonblank malformed lines, invalid labels, conflicting duplicates and numbers
+    outside expected_numbers are errors. An identical repeated label is harmless.
     """
     valid = {l.capitalize() for l in ALL_LABELS}
     out: dict[int, str] = {}
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
-        m = re.match(r"\s*\[?(\d+)\]?\s*[,:.)\-]\s*(\w+)", line)
-        if m and m.group(2).capitalize() in valid:
-            out[int(m.group(1))] = m.group(2).capitalize()
+    expected = set(expected_numbers) if expected_numbers is not None else None
+    for line_number, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        m = re.fullmatch(r"\s*(?:\[(\d+)\]|(\d+))\s*[,:.)\-]\s*(\w+)\s*", line)
+        if not m or m.group(3).capitalize() not in valid:
+            raise ValueError(f"{Path(path).name}: unrecognized reply at line {line_number}")
+        number, label = int(m.group(1) or m.group(2)), m.group(3).capitalize()
+        if number < 1 or (expected is not None and number not in expected):
+            raise ValueError(f"{Path(path).name}: comment number {number} is out of range")
+        if number in out and out[number] != label:
+            raise ValueError(f"{Path(path).name}: conflicting labels for comment {number}")
+        out[number] = label
     return out
 
 
@@ -115,7 +227,7 @@ def merge_labels(df: pd.DataFrame, reply_a: str | Path, reply_b: str | Path) -> 
     """
     d = df.reset_index(drop=True).copy()
     d["n"] = np.arange(1, len(d) + 1)
-    a, b = parse_reply(reply_a), parse_reply(reply_b)
+    a, b = parse_reply(reply_a, d.n), parse_reply(reply_b, d.n)
     print(f"parsed A: {len(a)}  B: {len(b)}  (want {len(d)} each)")
     print("missing A:", sorted(set(d.n) - set(a))[:20], "| missing B:", sorted(set(d.n) - set(b))[:20])
     d["label_a"], d["label_b"] = d.n.map(a), d.n.map(b)
@@ -152,8 +264,8 @@ def cluster_bootstrap(df: pd.DataFrame, stat_fn, group_col: str = "story_title",
                       B: int = 2000, seed: int = 0) -> np.ndarray:
     """Percentile bootstrap 95% interval of stat_fn(df), resampling whole threads.
 
-    Wider than a comment-level bootstrap because comments in one thread are not
-    independent. With only 12 threads treat it as a rough sensitivity check.
+    Resamples dependent comments together; the interval need not be wider than
+    a comment-level interval. With 12 selected threads it is a sensitivity check.
     """
     rng = np.random.default_rng(seed)
     groups = {g: x for g, x in df.groupby(group_col)}
@@ -169,6 +281,54 @@ def concern_minus_benefit(labels) -> float:
     """Concern share minus Benefit share, in percentage points."""
     s = pd.Series(labels)
     return 100 * ((s == "Concern").mean() - (s == "Benefit").mean()) if len(s) else np.nan
+
+
+def paired_method_comparisons(predictions: pd.DataFrame, B: int = 2000,
+                              seed: int = 20261024) -> pd.DataFrame:
+    """Paired whole-thread bootstrap differences of saved held-out predictions.
+
+    Predictions stay fixed; these intervals do not include model-refit variation.
+    Positive differences favor method_a. This is a descriptive 12-thread check.
+    """
+    methods = ["majority", "vader", "goemotions", "supervised_cv", "supervised_loto"]
+    if predictions.empty or not predictions.id.is_unique:
+        raise ValueError("paired comparison needs nonempty, unique reference IDs")
+    if predictions.story_title.isna().any() or predictions.story_title.astype(str).str.strip().eq("").any():
+        raise ValueError("paired comparison needs nonblank thread groups")
+    if not predictions[["label", *methods]].isin(LABELS).all().all():
+        raise ValueError("paired comparison contains missing or unknown labels")
+    groups = sorted(predictions.story_title.unique())
+    counts = np.zeros((len(groups), len(methods), len(LABELS), len(LABELS)))
+    for ti, thread in enumerate(groups):
+        rows = predictions[predictions.story_title == thread]
+        for mi, method in enumerate(methods):
+            for actual, predicted in zip(rows.label, rows[method]):
+                counts[ti, mi, LABELS.index(actual), LABELS.index(predicted)] += 1
+
+    def metrics(cm):
+        diagonal = np.diagonal(cm, axis1=-2, axis2=-1)
+        accuracy = diagonal.sum(-1) / cm.sum((-2, -1))
+        denominator = cm.sum(-2) + cm.sum(-1)
+        macro_f1 = np.divide(2 * diagonal, denominator, out=np.zeros_like(diagonal),
+                             where=denominator > 0).mean(-1)
+        return {"accuracy": accuracy, "macro_f1": macro_f1}
+
+    weights = np.random.default_rng(seed).multinomial(
+        len(groups), np.ones(len(groups)) / len(groups), size=B)
+    boot = metrics(np.einsum("bt,tmij->bmij", weights, counts))
+    observed = metrics(counts.sum(0))
+    pairs = [("goemotions", "vader"), ("supervised_cv", "goemotions"),
+             ("supervised_loto", "goemotions"), ("supervised_cv", "majority")]
+    rows = []
+    for method_a, method_b in pairs:
+        ia, ib = methods.index(method_a), methods.index(method_b)
+        for name, values in boot.items():
+            lo, hi = np.percentile(values[:, ia] - values[:, ib], [2.5, 97.5])
+            rows.append(dict(method_a=method_a, method_b=method_b, metric=name,
+                             n_reference=len(predictions), n_threads=len(groups), replicates=B, seed=seed,
+                             delta_observed=float(observed[name][ia] - observed[name][ib]),
+                             delta_ci_lo=float(lo), delta_ci_hi=float(hi)))
+    return pd.DataFrame(rows)
 
 
 # ---------------------------------------------------------------------------
