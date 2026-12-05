@@ -144,22 +144,20 @@ def main():
     old_names = pd.read_csv(ROOT / "results/topic_names.csv").set_index("topic").name.to_dict()
     old_names[-1] = "Unassigned (BERTopic)"
     positions = {v: i for i, v in enumerate(corpus.id)}
-    revised, strict = original.copy(), original.copy()
-    provisional = np.zeros(len(corpus), dtype=bool)
+    revised = original.copy()
     review_status = np.full(len(corpus), "unchanged", dtype=object)
     for r in review.itertuples():
         i = positions[r.doc_id]
         target = int(float(r.proposed_topic_id)) if r.proposed_topic_id != "" else NO_CONTEXT
-        revised[i] = strict[i] = target
+        revised[i] = target
         review_status[i] = r.decision_status
-        if r.decision_status == "provisional_fit":
-            provisional[i] = True
-            strict[i] = NO_CONTEXT
+    assert not review.decision_status.eq("provisional_fit").any()
 
     # Only topic memberships supply prototypes. Names, stance labels and the
-    # human stance-audit labels are not classifier inputs. Provisional rows
-    # are excluded from prototypes. A score is similarity, not a probability.
-    members = [(revised == k) & ~provisional for k in range(14)]
+    # human stance-audit labels are not classifier inputs. The three former
+    # provisional rows are now confirmed by Mengyuan and included in Topic 12.
+    # A score is similarity, not a probability.
+    members = [revised == k for k in range(14)]
     sums = np.stack([x[m].sum(0) for m in members])
     assert all(m.sum() > 1 for m in members)
     centers = sums / np.linalg.norm(sums, axis=1, keepdims=True)
@@ -179,7 +177,7 @@ def main():
     assert np.array_equal(auto[original != -1], revised[original != -1])
 
     assignments = pd.DataFrame(dict(id=corpus.id, original_topic=original,
-                                    review26_topic=revised, review26_no_provisional_topic=strict,
+                                    review26_topic=revised,
                                     review26_plus_auto_topic=auto, review_status=review_status,
                                     auto_candidate=selected))
     assignments.to_csv(OUT / "assignments_preview.csv", index=False)
@@ -196,8 +194,7 @@ def main():
 
     labs = {"v1": read_labels("labels_all.csv", corpus),
             "v2": read_labels("labels_all_v2.csv", corpus)}
-    scenarios = dict(original=original, review26=revised, review26_no_provisional=strict,
-                     review26_plus_auto=auto)
+    scenarios = dict(original=original, review26=revised, review26_plus_auto=auto)
     tables, summary, transitions = [], [], []
     for scenario, a in scenarios.items():
         transitions.append(pd.DataFrame(dict(original_topic=original, preview_topic=a))
@@ -268,7 +265,9 @@ def main():
                   method="L2-normalized cached MiniLM vectors; normalized topic centroid; cosine and top-two gap",
                   model_id="all-MiniLM-L6-v2 (existing cache); no new inference",
                   model_revision=None, prototype_sizes={str(k): int(m.sum()) for k, m in enumerate(members)},
-                  prototype_exclusions="6 insufficient-context and 3 provisional project comments",
+                  prototype_exclusions="6 insufficient-context reviewed comments; original outliers excluded",
+                  confirmed_review_rows=review.loc[review.decision_status.eq("confirmed_fit"),
+                                                   ["review_id", "approval_status"]].to_dict("records"),
                   default_cosine=COSINE, default_margin=MARGIN,
                   threshold_selection="exploratory fixed defaults, not tuned against stance or validation accuracy",
                   threshold_grid=GRID, other_topic_flags=int(boundary.sum()),

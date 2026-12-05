@@ -1,6 +1,6 @@
 cosine_threshold,margin_threshold,added_outlier_candidates,added_v2_usable,assigned_comments,assigned_usable,comment_leaning_topics,thread_robust_topics
 0.4,0.05,74,30,754,361,0;2,0
-0.4,0.1,26,11,706,342,0;2,0
+0.4,0.1,27,11,707,342,0;2,0
 0.5,0.05,36,22,716,353,0;2,0
 0.5,0.1,17,9,697,340,0;2,0
 0.6,0.05,12,10,692,341,0;2,0
