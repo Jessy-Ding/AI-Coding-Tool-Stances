@@ -4,6 +4,8 @@ Practical NLP final project. We analyze 1,014 public Hacker News comments about 
 
 The [proposal](docs/Project_Proposal.docx), [report](REPORT.md), and [review](docs/REVIEW_2026-10-24.md) describe the project and its limitations. Supplementary analyses are in `appendix/`.
 
+The [topic-refinement preview](results/topic_refinement/README.md) contains the proposed 26-comment regrouping and rerun comparisons for team review; it does not replace the original topic assignments.
+
 The pipeline is four main notebooks that share one helper module (01 to 04), plus three notebooks for the label refinement and the human check: 02b (development and test comments for the codebook), 02c (relabel everything with the frozen codebook) and 05 (human audit). Labels come from two blind LLM reviewers, so most of the work is topic modeling, label agreement, and checking that off-the-shelf sentiment tools can or cannot recover those labels.
 
 There are two label versions. **v1** is the original reviewer labels (notebook 02, original instructions, files without a suffix). **v2** is the same comments relabeled with the frozen codebook v1.2 (notebook 02c, files ending in `_v2`). The paper uses v2 as the main result and v1 as a sensitivity analysis.

@@ -1,0 +1,101 @@
+{
+  "status": "EXPERIMENTAL PREVIEW; group approval and candidate validation pending",
+  "base_commit": "a6717e13cece56e3cb144dd7be3508d70380ca22",
+  "method": "L2-normalized cached MiniLM vectors; normalized topic centroid; cosine and top-two gap",
+  "model_id": "all-MiniLM-L6-v2 (existing cache); no new inference",
+  "model_revision": null,
+  "prototype_sizes": {
+    "0": 112,
+    "1": 89,
+    "2": 63,
+    "3": 61,
+    "4": 57,
+    "5": 54,
+    "6": 39,
+    "7": 42,
+    "8": 34,
+    "9": 33,
+    "10": 31,
+    "11": 28,
+    "12": 9,
+    "13": 25
+  },
+  "prototype_exclusions": "6 insufficient-context and 3 provisional project comments",
+  "default_cosine": 0.5,
+  "default_margin": 0.1,
+  "threshold_selection": "exploratory fixed defaults, not tuned against stance or validation accuracy",
+  "threshold_grid": [
+    [
+      0.4,
+      0.05
+    ],
+    [
+      0.4,
+      0.1
+    ],
+    [
+      0.5,
+      0.05
+    ],
+    [
+      0.5,
+      0.1
+    ],
+    [
+      0.6,
+      0.05
+    ],
+    [
+      0.6,
+      0.1
+    ]
+  ],
+  "other_topic_flags": 2,
+  "other_topic_flags_applied": false,
+  "no_context_sentinel": -2,
+  "new_external_api_calls": 0,
+  "stance_labels_modified": false,
+  "bootstrap_replicates": 2000,
+  "seed": 0,
+  "minimum_usable": 15,
+  "thread_replicate_min_comments": 1,
+  "min_valid_fraction": 0.8,
+  "rng_policy": "statistic-specific deterministic streams, as current notebook 04",
+  "validation": {
+    "v1": {
+      "original_point_estimates_match": true,
+      "historical_interval_cells_differ": 0
+    },
+    "v2": {
+      "original_point_estimates_match": true,
+      "historical_interval_cells_differ": 28
+    }
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "corpus_sha256": "2d56ec2385242f3e7a6f6cbfc34e6e6681b7908f0701f4d45d38cb72ef267fdd",
+  "inputs_sha256": {
+    "data/comments.csv": "4d5ec8b30c59348e41236a6cf15cf792b66a896d5c54cddd168e7addbebc6fd4",
+    "results/topic_assignments.csv": "fbf69f3b5e8dcdd1e49c34f40ce34e3baa3aba5d6ff196a4d00adfeed0b43018",
+    "results/topic_names.csv": "3136cb6800ae6c3e9b7866a5f7a0eae34aa0afe191723572e5c11daf55e91a74",
+    "results/embeddings_minilm.npy": "38b5c2118800a971a350bec2a0982447470392482a5af27f3a4724e16b087016",
+    "results/embedding_ids.csv": "f7e3db7487653c47cfe419f49e6299d207104b9e4584d8986c6314990bbcfd69",
+    "results/labels_all.csv": "a123f0c9b21da2988d4be55224afcb60785e7c6fd40ae99f68698a09397dbbbb",
+    "results/labels_all_v2.csv": "b8f2da3b1f0eb16c386ed70786fc81ee07a47d1b6671b106ed34f1edf397f248",
+    "04_stance_by_topic.ipynb": "56ab6b2b4e7de286b99111eefd00ecec7f4c47029ea1e5a6881387e6f560fe60",
+    "results/topic_refinement/proposed_names_v2.csv": "449b1deb6000674c140e86621a0f6af6194e7dbcf7faee1834c0665ad81165ea",
+    "results/topic_refinement/topic12_proposed_grouping_v2.csv": "b81f453094513c16856882f611c5df868e8127b5331a2974c85d3b2f4d5c3840",
+    "scripts/refine_topics.py": "8ff65d3754d012a087d7ba29d2fae91c84633dd8c48db2b2d238dafdf8dbe407"
+  },
+  "outputs_sha256": {
+    "results/topic_refinement/assignments_preview.csv": "b420738925104e84366a7fd7170897b025cd393c796d3e85ce287b4d66b34456",
+    "results/topic_refinement/other_topic_flags.csv": "4fe86b862efb566625df99e66aaa3603653578d0de2352fc60479ef17ea548ed",
+    "results/topic_refinement/scenario_summary.csv": "a67b982f58ecd5026d2f4c920f92543422c48d8cd0ffabba7e3e8dd3e5286e0a",
+    "results/topic_refinement/stance_comparison.csv": "a516c3c7249a53eb8ddc16575ea98c0f8e2e8283b3455b4a69beb4e85928894b",
+    "results/topic_refinement/threshold_sensitivity.csv": "7ced902f6361ca8e03fcf0ce528ccdde951c72c448abe195779a0f2c6a54cca1",
+    "results/topic_refinement/topic_transitions.csv": "cf3fecefaf7883e25328b128a34e7ca35752ea025c835e0140b7b57289acdd0d",
+    "results/topic_refinement/unassigned_candidates.csv": "611579bd4eb7e7001184019899f407dc09787cdace0894f079b002a8055560d7"
+  }
+}

@@ -1,0 +1,9 @@
+scenario,stance_version,assigned_comments,original_outliers_remaining,reviewed_context_unresolved,assigned_usable,all_usable,eligible_topics,comment_leaning_topics,thread_robust_topics
+original,v1,686,328,0,417,534,9,0;2;4,0;4
+original,v2,686,328,0,331,401,8,2,
+review26,v1,680,328,6,417,534,9,0;2;4,0;4
+review26,v2,680,328,6,331,401,8,2,
+review26_no_provisional,v1,677,328,9,417,534,9,0;2;4,0;4
+review26_no_provisional,v2,677,328,9,331,401,8,2,
+review26_plus_auto,v1,697,311,6,427,534,9,0;2;4,0;4
+review26_plus_auto,v2,697,311,6,340,401,8,0;2,0
