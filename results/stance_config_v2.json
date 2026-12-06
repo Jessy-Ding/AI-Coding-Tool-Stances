@@ -1,0 +1,16 @@
+{
+  "input_sha256": "4d5ec8b30c59348e41236a6cf15cf792b66a896d5c54cddd168e7addbebc6fd4",
+  "corpus_fingerprint": "2d56ec2385242f3e7a6f6cbfc34e6e6681b7908f0701f4d45d38cb72ef267fdd",
+  "labels_sha256": "b8f2da3b1f0eb16c386ed70786fc81ee07a47d1b6671b106ed34f1edf397f248",
+  "topics_sha256": "fbf69f3b5e8dcdd1e49c34f40ce34e3baa3aba5d6ff196a4d00adfeed0b43018",
+  "topic_names_sha256": "27f3a4ba19432cd5c2023879c6f80d65110074b7629d0ff5e17b6750879f358e",
+  "topic_names_file": "results/topic_names.csv",
+  "bootstrap_replicates": 2000,
+  "seed": 0,
+  "rng_policy": "statistic-specific deterministic streams",
+  "thread_replicate_min_comments": 1,
+  "min_nonempty_replicate_fraction": 0.8,
+  "min_usable_comments": 15,
+  "labels_are_human_gold": false,
+  "interpretation": "conditional exploratory resampling sensitivity, not population coverage"
+}

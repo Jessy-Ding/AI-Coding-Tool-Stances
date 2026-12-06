@@ -1,15 +1,15 @@
 # Developer Stances Toward Generative AI
 
-**Dataset:** 1,014 Hacker News comments from 12 threads | **Pipeline:** notebooks 01–04 | **Date:** October 24, 2026
+**Dataset:** 1,014 Hacker News comments from 12 threads | **Role:** v1 sensitivity report | **Topic names and stance outputs updated:** December 5, 2026
 
-> **Status: exploratory course results, reviewed October 24, 2026.** All labels are machine generated; the human spot check and topic-name validation have not been completed. Topic assignments and classifier predictions were supplied by Ran. Counts and classification metrics were independently checked; stance intervals and paired method comparisons were recomputed from the saved data. See [the review](docs/REVIEW_2026-10-24.md) for changes and [artifact_manifest.json](results/artifact_manifest.json) for provenance.
+> **Status: v1 sensitivity analysis.** The current v2 main results, completed human audit and topic-name review are in [summary_report_v2.md](summary_report_v2.md). This report retains v1 labels and the original BERTopic assignments, with finalized names and rerun stance outputs. The October review and its artifact manifest are historical provenance, not the manifest for today's stance outputs; see `results/stance_config.json` for those inputs/settings.
 
 ## 1. Summary
 
 - **Reviewers agree closely.** Two blind LLM reviewers agreed on 90.4% of comments (κ = 0.87). Both judged 57.6% of comments relevant to developer work, and 52.7% (534 comments) received the same relevant label from both. Stance results use only those 534 comments.
 - **Concern is more frequent within the machine-reference subset.** Among the 534 agreed-relevant comments, 36.9% are Concern, 19.9% Benefit, 11.2% Mixed and 32.0% Neutral. Concern minus Benefit is +17.0 points (thread-level 95% interval 5.6 to 28.1).
 - **Topic models.** BERTopic gives more stable and more distinct topics than LDA but leaves roughly 31–32% of comments unassigned and has lower NPMI coherence. Seven of the 14 topics draw at least 40% of their comments from a single thread.
-- **Supported raw topic gaps are on the Concern side.** Pricing and inference costs (+30.2) and agents and code comments (+28.6) lean Concern, and so do the catch-all and unassigned groups. No sufficiently supported topic has an interval wholly on the Benefit side. Most topics are inconclusive, and the leaning topics sit close to what their own threads show overall.
+- **Supported raw topic gaps are on the Concern side.** Pricing and inference costs (+30.2) and agents and code comments (+28.6) lean Concern, as does General AI and coding discussion; Unassigned is reported separately. No sufficiently supported topic has an interval wholly on the Benefit side. Most topics are inconclusive, and the leaning topics sit close to what their own threads show overall.
 - **Baselines show different agreement** with the reviewers' labels (macro-F1 0.24 for VADER and 0.33 for GoEmotions, against 0.13 for always guessing Concern). A supervised model on embeddings reaches 0.45, which is better but still modest.
 
 ## 2. Data and methods
@@ -18,7 +18,7 @@
 
 **Labels.** Two blind reviewers (reported by Ran as Claude Sonnet 5.5, medium effort, separate fresh chats, labeled 2026-10-22) labeled every comment as Concern, Benefit, Mixed, Neutral or Irrelevant under a strict rule: a comment is relevant only if it ties generative AI to developer work. Because every comment is labeled, no sampling weights or classifier are needed. Stance shares use *agreed-relevant* comments: both reviewers gave the same non-Irrelevant label.
 
-**Topics.** LDA (K = 4, 6, 8, 10) and BERTopic (MiniLM embeddings, UMAP, HDBSCAN, minimum cluster size 10, 15, 20, 25), each with five seeds. The default rule picked, among settings with topic diversity of at least 0.8, the one with the highest NPMI, and fell back to NPMI alone if none qualified. No setting was changed by hand. The final topics use seed 42. Full model fitting was not repeated during review; the saved model outputs were inherited from Ran. Topic names were drafted with an LLM following the naming guidelines in the project README; they are readings of the topics, not validated labels.
+**Topics.** LDA (K = 4, 6, 8, 10) and BERTopic (MiniLM embeddings, UMAP, HDBSCAN, minimum cluster size 10, 15, 20, 25), each with five seeds. The default rule picked, among settings with topic diversity of at least 0.8, the one with the highest NPMI, and fell back to NPMI alone if none qualified. No setting was changed by hand. The final topics use seed 42. Full model fitting was not repeated during review; the saved model outputs were inherited from Ran. Topic names were drafted with an LLM and checked against examples by the team. Final names were applied in notebook 06 without changing assignments; they remain interpretive descriptions, not validated membership labels.
 
 **Stance by topic.** For each topic, Concern share minus Benefit share in percentage points, with two exploratory 95% resampling intervals: one resampling comments and one resampling whole threads. Both describe sensitivity within this selected sample; neither validates population coverage. Thread intervals retain every nonempty replicate, need not be wider, and are rough with only 12 selected threads. A topic is *leaning* if its comment-level interval excludes zero and *thread-robust* if the thread-level interval does too. Topics with fewer than 15 usable comments are not interpreted.
 
@@ -56,7 +56,7 @@ Overall shares among the 534 agreed-relevant comments (95% Wilson intervals): Co
 
 - **BERTopic is not better on coherence.** Its NPMI (0.083) is lower than LDA's (0.112), and both are low in absolute terms. It also leaves about 31% of comments unassigned (328, or 32.3%, in the seed 42 run used below).
 - **The selected setting is at the edge of the grid.** BERTopic's NPMI rose steadily with minimum cluster size (−0.022 at 10 to 0.083 at 25), and 25 was the largest value tried. The number of topics varies by seed (11.8 on average at size 25; 14 with seed 42).
-- **Topics are thread-dependent.** On average 45% of a BERTopic topic's comments come from a single thread, against 18% for LDA. In the final run, "Local coding model setups" is 88% one thread and "Copilot ads in pull requests" is 92%.
+- **Topics are thread-dependent.** On average 45% of a BERTopic topic's comments come from a single thread, against 18% for LDA. In the final run, "Personal coding model setups and usage" is 88% one thread and "Copilot ads in pull requests" is 92%.
 
 The final BERTopic run has 14 topics (25 to 112 comments each) plus the unassigned group.
 
@@ -68,20 +68,20 @@ The final BERTopic run has 14 topics (25 to 112 comments each) plus the unassign
 
 | Topic | Comments | % relevant | Usable | Concern/Benefit/Mixed/Neutral (%) | Concern − Benefit, pts [comment interval] | Thread interval | Topic minus own-thread baseline [paired interval] | Reading |
 |---|---:|---:|---:|---|---|---|---|---|
-| Consumer choice and regulation | 31 | 6% | 2 | 100/0/0/0 | +100.0 [100.0, 100.0] | n/a | +66.0 n/a | Too few usable comments |
+| Company and consumer behavior | 31 | 6% | 2 | 100/0/0/0 | +100.0 [100.0, 100.0] | n/a | +66.0 n/a | Too few usable comments |
 | Copilot ads in pull requests | 25 | 12% | 3 | 67/0/0/33 | +66.7 [0.0, 100.0] | n/a | -3.3 n/a | Too few usable comments |
 | Pricing, costs and inference economics | 57 | 88% | 43 | 44/14/0/42 | +30.2 [9.3, 51.2] | [22.2, 60.0] | +0.8 [-15.4, 50.2] | Concern-leaning; both raw intervals exclude zero |
-| Agents and code comments | 61 | 87% | 49 | 37/8/12/43 | +28.6 [12.2, 44.9] | [0.0, 38.9] | -2.0 [-20.9, 9.8] | Concern-leaning |
+| AI agents and code comments | 61 | 87% | 49 | 37/8/12/43 | +28.6 [12.2, 44.9] | [0.0, 38.9] | -2.0 [-20.9, 9.8] | Concern-leaning |
 | Claude, Codex and model comparisons | 39 | 79% | 28 | 39/14/4/43 | +25.0 [0.0, 50.0] | [10.0, 43.3] | +7.1 [-12.7, 33.6] | inconclusive |
 | General AI and coding discussion | 112 | 69% | 69 | 48/23/16/13 | +24.6 [5.8, 44.9] | [3.5, 49.1] | +6.5 [-8.5, 26.9] | Concern-leaning; both raw intervals exclude zero |
-| Unassigned | 328 | 40% | 117 | 44/25/7/25 | +18.8 [3.4, 33.3] | [1.4, 36.4] | +0.1 [-10.0, 13.1] | Concern-leaning; both raw intervals exclude zero; diagnostic group |
-| Code understanding and productivity | 87 | 77% | 61 | 44/30/18/8 | +14.8 [-6.6, 37.7] | [-10.8, 65.8] | +1.2 [-21.9, 44.0] | inconclusive |
+| Unassigned | 328 | 40% | 117 | 44/25/7/25 | +18.8 [3.4, 33.3] | [1.4, 36.4] | +0.1 [-10.0, 13.1] | diagnostic group |
+| Code quality, understanding and productivity | 87 | 77% | 61 | 44/30/18/8 | +14.8 [-6.6, 37.7] | [-10.8, 65.8] | +1.2 [-21.9, 44.0] | inconclusive |
 | OpenCode and terminal agent tools | 34 | 91% | 29 | 21/7/10/62 | +13.8 [-3.4, 31.0] | [0.0, 18.2] | -4.3 [-26.9, -0.8] | inconclusive |
-| Testing and AI-generated tests | 28 | 79% | 20 | 35/30/20/15 | +5.0 [-30.1, 40.0] | [-38.5, 38.9] | -6.6 [-45.1, 23.7] | inconclusive |
-| Local coding model setups | 60 | 93% | 53 | 11/8/9/72 | +3.8 [-7.5, 17.0] | [0.0, 33.3] | -10.0 [-12.0, 14.5] | inconclusive |
-| Vibe coding vs. software engineering | 54 | 74% | 40 | 28/25/25/22 | +2.5 [-20.0, 25.0] | [-13.9, 28.6] | -14.0 [-38.3, 16.1] | inconclusive |
-| Miscellaneous | 26 | 42% | 10 | 10/20/10/60 | -10.0 [-40.0, 20.0] | [-50.0, 25.0] | -17.7 [-72.4, 35.4] | Too few usable comments |
-| Learning to program and careers | 39 | 18% | 7 | 43/57/0/0 | -14.3 [-71.4, 71.4] | [-100.0, 100.0] | -37.8 [-100.0, 76.9] | Too few usable comments |
+| Testing and AI agent workflows | 28 | 79% | 20 | 35/30/20/15 | +5.0 [-30.1, 40.0] | [-38.5, 38.9] | -6.6 [-45.1, 23.7] | inconclusive |
+| Personal coding model setups and usage | 60 | 93% | 53 | 11/8/9/72 | +3.8 [-7.5, 17.0] | [0.0, 33.3] | -10.0 [-12.0, 14.5] | inconclusive |
+| Vibe coding and engineering practices | 54 | 74% | 40 | 28/25/25/22 | +2.5 [-20.0, 25.0] | [-13.9, 28.6] | -14.0 [-38.3, 16.1] | inconclusive |
+| Personal projects and development experiences | 26 | 42% | 10 | 10/20/10/60 | -10.0 [-40.0, 20.0] | [-50.0, 25.0] | -17.7 [-72.4, 35.4] | Too few usable comments |
+| Programming learning and work | 39 | 18% | 7 | 43/57/0/0 | -14.3 [-71.4, 71.4] | [-100.0, 100.0] | -37.8 [-100.0, 76.9] | Too few usable comments |
 | Honesty and good faith in discussion | 33 | 9% | 3 | 0/33/0/67 | -33.3 [-100.0, 0.0] | [-100.0, 0.0] | -39.3 [-79.5, 4.0] | Too few usable comments |
 
 *"Usable" means agreed-relevant comments. All intervals are exploratory resampling intervals, conditional on the stored machine labels and topic assignments. The paired interval resamples the topic and its own-thread baseline together. n/a means fewer than 80% of replicates have comparable support. Rows below 15 usable comments are retained as diagnostics, not interpreted.*
@@ -124,24 +124,19 @@ Within the 534 agreed-relevant comments, the stored machine labels assign more C
 
 ## 5. Limitations of this version
 
-- **LLM-only labels.** Both reviewers are the same model family with the same prompt, so they may share errors. κ = 0.87 shows consistency, not accuracy. No human check has been done yet.
+- **LLM-only labels.** Both reviewers are the same model family with the same prompt, so they may share errors. κ = 0.87 shows consistency, not accuracy. A small diagnostic audit of the v2 labels is now complete; see the main v2 report.
 - **Small, hand-picked sample.** The data is 12 threads, so results do not generalize to Hacker News, to developers, or to the year. Threads differ a lot, and the thread-level intervals rest on only 12 clusters.
 - **Subset of comments.** Stance uses 534 of 1,014 comments (52.7%). The other 480 are 383 that both reviewers called Irrelevant and 97 disagreements (50 where both saw relevance but chose different labels, 47 where only one called it Irrelevant). The disagreements are probably the harder cases, so the subset is easier than the full corpus.
 - **Small counts per topic.** Interpretable topics have 20 to 69 usable comments (117 for the unassigned group), giving wide intervals. Five of 14 topics have fewer than 15 and are not interpreted.
 - **Topic model.** About a third of comments are unassigned. The topic count changes with the seed. The selected setting sits at the edge of the grid. NPMI is low for both models. Only five seeds were run, and LDA topics are unstable.
-- **Topic names are LLM-drafted** and human validation has not been recorded.
+- **Topic names were LLM-drafted and reviewed by the team.** This checks interpretability, not the correctness of all assignments.
 - **Topics and threads are entangled.** Several topics come mostly from one thread, and the leaning topics are close to their thread baselines, so topic effects cannot be separated from thread effects here.
 - **Sentiment evaluation.** The reference set is the selected agreed-relevant subset. The main metric intervals resample comments and ignore thread dependence; a separate paired whole-thread sensitivity comparison is now included. Neither procedure measures machine-label error. Error examples have been printed, but not systematically audited.
 - **Not yet examined:** the effect of quoted text kept inline in about 11% of comments, sarcasm, missing thread context, and any time trend (the dataset has no dates). Hacker News skews towards tech-industry voices.
 
 ## 6. Next steps
 
-1. Run the human spot check (about 40 comments per person) and add the agreement with the reviewers.
-2. Check every topic name against about 10 comments.
-3. Read comments from the leaning topics, and examine the reviewer disagreements and the sentiment-tool errors.
-4. Extend the BERTopic grid beyond a minimum cluster size of 25 and test whether the topics stay stable.
-5. Consider a second labeling source (different model family or human labels) to reduce shared-bias risk.
-6. Decide how to handle thread dependence in the final claims, for example by reporting thread-level intervals as primary.
+Use this report only as the v1 sensitivity comparison. Use [summary_report_v2.md](summary_report_v2.md) for the current main results and paper/presentation integration. Topic-name review and the 40-comment audit are complete; broader grids and additional labeling sources remain future work.
 
 ## Appendix: run details
 

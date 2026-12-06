@@ -1,5 +1,10 @@
 {
-  "status": "EXPERIMENTAL PREVIEW; group approval and candidate validation pending",
+  "status": "SUPPLEMENT: review26 is a targeted comparison; automatic candidates remain unvalidated",
+  "analysis_roles": {
+    "original": "main topic analysis, v2 stance primary and v1 sensitivity",
+    "review26": "supplementary targeted regrouping",
+    "review26_plus_auto": "exploratory appendix, unvalidated candidates"
+  },
   "base_commit": "a6717e13cece56e3cb144dd7be3508d70380ca22",
   "method": "L2-normalized cached MiniLM vectors; normalized topic centroid; cosine and top-two gap",
   "model_id": "all-MiniLM-L6-v2 (existing cache); no new inference",
@@ -78,11 +83,11 @@
   "validation": {
     "v1": {
       "original_point_estimates_match": true,
-      "historical_interval_cells_differ": 0
+      "main_interval_cells_differ": 0
     },
     "v2": {
       "original_point_estimates_match": true,
-      "historical_interval_cells_differ": 28
+      "main_interval_cells_differ": 0
     }
   },
   "versions": {
@@ -93,21 +98,21 @@
   "inputs_sha256": {
     "data/comments.csv": "4d5ec8b30c59348e41236a6cf15cf792b66a896d5c54cddd168e7addbebc6fd4",
     "results/topic_assignments.csv": "fbf69f3b5e8dcdd1e49c34f40ce34e3baa3aba5d6ff196a4d00adfeed0b43018",
-    "results/topic_names.csv": "3136cb6800ae6c3e9b7866a5f7a0eae34aa0afe191723572e5c11daf55e91a74",
+    "results/topic_names.csv": "27f3a4ba19432cd5c2023879c6f80d65110074b7629d0ff5e17b6750879f358e",
     "results/embeddings_minilm.npy": "38b5c2118800a971a350bec2a0982447470392482a5af27f3a4724e16b087016",
     "results/embedding_ids.csv": "f7e3db7487653c47cfe419f49e6299d207104b9e4584d8986c6314990bbcfd69",
     "results/labels_all.csv": "a123f0c9b21da2988d4be55224afcb60785e7c6fd40ae99f68698a09397dbbbb",
     "results/labels_all_v2.csv": "b8f2da3b1f0eb16c386ed70786fc81ee07a47d1b6671b106ed34f1edf397f248",
-    "04_stance_by_topic.ipynb": "56ab6b2b4e7de286b99111eefd00ecec7f4c47029ea1e5a6881387e6f560fe60",
-    "results/topic_refinement/proposed_names_v2.csv": "449b1deb6000674c140e86621a0f6af6194e7dbcf7faee1834c0665ad81165ea",
-    "results/topic_refinement/topic12_proposed_grouping_v2.csv": "937bc683a5d2cb83d10f04500de83a22ec7b582c320c6faf8700b1ea2e197389",
-    "scripts/refine_topics.py": "6fd91cae61cc8ce421c0c5d9b497ae71fb18eb9c2b176775279d1b29f52f36db"
+    "04_stance_by_topic.ipynb": "626eee74f294e3ca63ec704f684c990d9cfbe5798cf585c5b2a967e7d81576d8",
+    "results/topic_refinement/proposed_names_v2.csv": "26ac107cae4b6166dbcb8c624908d3148293208935c591770df91e2a9d47eef8",
+    "results/topic_refinement/topic12_proposed_grouping_v2.csv": "7246c219f1688ed97d7b2db28b73260444ea2b0a22fc5e7cccdce678b69164d3",
+    "scripts/refine_topics.py": "3cb0176388cceb3ed8daf6a04a0a85cbc4b710d702aab78d475c5e2490aa5cd5"
   },
   "outputs_sha256": {
     "results/topic_refinement/assignments_preview.csv": "72c97b8c372a45f366562d1b7f6a60e82c7b155ed2d8f8e0607bb185841ba370",
     "results/topic_refinement/other_topic_flags.csv": "4fe86b862efb566625df99e66aaa3603653578d0de2352fc60479ef17ea548ed",
     "results/topic_refinement/scenario_summary.csv": "0b08ca063cb0d49a2fb659e7b5b1bb128ddf4a36fcb1a4b5413a037b99d5e437",
-    "results/topic_refinement/stance_comparison.csv": "adaf6d2708986e50cf47ec01d07812eeb8578d4a4199f26ee160c007902ff237",
+    "results/topic_refinement/stance_comparison.csv": "f0d519615f0ed4551c0cc5b86f427de46a15bd847c9fd61fc33a389f49be8964",
     "results/topic_refinement/threshold_sensitivity.csv": "1ade78c24756bc4b25976bf2f8a2153e5354a9ccebaa2de44ade0dadc12494c1",
     "results/topic_refinement/topic_transitions.csv": "6df09b2a66b94efa5eb952aac37155fac4e87b11c4b38899f526aad8ac43d38e",
     "results/topic_refinement/unassigned_candidates.csv": "c3cfd00d43dd661a4a72d5d850800a93f13f12a67f874d38674237169f719739"

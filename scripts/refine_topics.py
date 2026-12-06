@@ -1,4 +1,4 @@
-"""Run the topic-refinement preview using saved data and embeddings only.
+"""Run supplementary topic-refinement comparisons using saved embeddings.
 
 From the repository root: python scripts/refine_topics.py
 Dependencies: numpy, pandas. Original assignments and stance labels are untouched.
@@ -141,8 +141,9 @@ def main():
     assert scheme.topic.tolist() == list(range(14))
     names = scheme.set_index("topic").proposed_name.to_dict()
     names.update({-1: "Unassigned (BERTopic)", NO_CONTEXT: "Insufficient context (review)"})
-    old_names = pd.read_csv(ROOT / "results/topic_names.csv").set_index("topic").name.to_dict()
-    old_names[-1] = "Unassigned (BERTopic)"
+    main_names = pd.read_csv(ROOT / "results/topic_names.csv").set_index("topic").name.to_dict()
+    assert all(names[k] == main_names[k] for k in range(14) if k != 12)
+    main_names[-1] = "Unassigned (BERTopic)"
     positions = {v: i for i, v in enumerate(corpus.id)}
     revised = original.copy()
     review_status = np.full(len(corpus), "unchanged", dtype=object)
@@ -201,7 +202,7 @@ def main():
                            .groupby(["original_topic", "preview_topic"]).size().reset_index(name="n")
                            .assign(scenario=scenario))
         for version, lab in labs.items():
-            table = stance_table(lab, a, old_names if scenario == "original" else names)
+            table = stance_table(lab, a, main_names if scenario == "original" else names)
             table.insert(0, "stance_version", version)
             table.insert(0, "scenario", scenario)
             tables.append(table)
@@ -221,10 +222,8 @@ def main():
     pd.DataFrame(summary).to_csv(OUT / "scenario_summary.csv", index=False)
     pd.concat(transitions, ignore_index=True).to_csv(OUT / "topic_transitions.csv", index=False)
 
-    # Verify the rerun against committed point estimates. Historical intervals
-    # can differ because the current notebook uses new deterministic RNG streams
-    # and retains every nonempty thread replicate; all scenarios here use that
-    # SAME current method. Do not compare an old CI with a new CI as a topic effect.
+    # Main and supplementary intervals must use the same current notebook 04
+    # settings and input order. Rerun notebook 04 before this script.
     check_cols = ["n_comments", "n_usable", *LABELS, "C_minus_B", "thread_baseline", "n_threads", "top_thread"]
     validation = {}
     for version, suffix in [("v1", ""), ("v2", "_v2")]:
@@ -235,8 +234,9 @@ def main():
         ci_cols = ["ci_lo", "ci_hi", "tci_lo", "tci_hi"]
         mismatch = ~np.isclose(saved[ci_cols].sort_index().to_numpy(float),
                                now[ci_cols].sort_index().to_numpy(float), equal_nan=True)
+        assert not mismatch.any(), f"{version}: main intervals differ; rerun notebook 04 with the same settings"
         validation[version] = dict(original_point_estimates_match=True,
-                                   historical_interval_cells_differ=int(mismatch.sum()))
+                                   main_interval_cells_differ=int(mismatch.sum()))
 
     sensitivity = []
     for cosine, gap in GRID:
@@ -260,7 +260,10 @@ def main():
               "results/labels_all.csv", "results/labels_all_v2.csv", "04_stance_by_topic.ipynb")]
     inputs += [OUT / "proposed_names_v2.csv", OUT / "topic12_proposed_grouping_v2.csv", Path(__file__)]
     outputs = sorted(p for p in OUT.glob("*.csv") if p not in inputs)
-    config = dict(status="EXPERIMENTAL PREVIEW; group approval and candidate validation pending",
+    config = dict(status="SUPPLEMENT: review26 is a targeted comparison; automatic candidates remain unvalidated",
+                  analysis_roles={"original": "main topic analysis, v2 stance primary and v1 sensitivity",
+                                  "review26": "supplementary targeted regrouping",
+                                  "review26_plus_auto": "exploratory appendix, unvalidated candidates"},
                   base_commit="a6717e13cece56e3cb144dd7be3508d70380ca22",
                   method="L2-normalized cached MiniLM vectors; normalized topic centroid; cosine and top-two gap",
                   model_id="all-MiniLM-L6-v2 (existing cache); no new inference",
