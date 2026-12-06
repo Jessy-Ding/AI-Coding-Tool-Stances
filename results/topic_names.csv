@@ -1,15 +1,15 @@
 topic,size,top_words,name
-0,112,"ai, human, use, code, work, coding, level, people, data, time","General AI and coding discussion"
-1,87,"llm, llms, code, understanding, people, use, written, productivity, time, coding","Code understanding and productivity"
-2,61,"comments, agent, code, agents, write, comment, context, time, md, using","Agents and code comments"
-3,60,"ollama, model, ram, models, oss, gpt, coder, llama, use, running","Local coding model setups"
+0,112,"ai, human, use, code, work, coding, level, people, data, time",General AI and coding discussion
+1,87,"llm, llms, code, understanding, people, use, written, productivity, time, coding","Code quality, understanding and productivity"
+2,61,"comments, agent, code, agents, write, comment, context, time, md, using",AI agents and code comments
+3,60,"ollama, model, ram, models, oss, gpt, coder, llama, use, running",Personal coding model setups and usage
 4,57,"models, cost, price, model, run, request, harness, hardware, cheaper, pricing","Pricing, costs and inference economics"
-5,54,"vibe, software, coding, engineering, code, engineer, engineers, technical, ai, care","Vibe coding vs. software engineering"
-6,39,"taught, programming, self, programmers, problems, cs, job, school, hobby, love","Learning to program and careers"
+5,54,"vibe, software, coding, engineering, code, engineer, engineers, technical, ai, care",Vibe coding and engineering practices
+6,39,"taught, programming, self, programmers, problems, cs, job, school, hobby, love",Programming learning and work
 7,39,"claude, opus, code, codex, pi, gpt, user, sonnet, plan, use","Claude, Codex and model comparisons"
-8,34,"opencode, codex, claude, using, prompts, vscode, broken, code, use, container","OpenCode and terminal agent tools"
-9,33,"people, fraud, point, mean, dishonesty, smart, talking, lie, honest, need","Honesty and good faith in discussion"
-10,31,"business, educated, airbnb, buy, people, expect, fine, consumer, use, services","Consumer choice and regulation"
-11,28,"tests, code, testing, minutes, hours, coverage, time, guarantee, unit, logic","Testing and AI-generated tests"
-12,26,"book, holds, read, scroll, highlights, library, script, ruby, books, used","Miscellaneous"
-13,25,"ads, copilot, ad, tips, pr, prs, tip, microsoft, include, github","Copilot ads in pull requests"
+8,34,"opencode, codex, claude, using, prompts, vscode, broken, code, use, container",OpenCode and terminal agent tools
+9,33,"people, fraud, point, mean, dishonesty, smart, talking, lie, honest, need",Honesty and good faith in discussion
+10,31,"business, educated, airbnb, buy, people, expect, fine, consumer, use, services",Company and consumer behavior
+11,28,"tests, code, testing, minutes, hours, coverage, time, guarantee, unit, logic",Testing and AI agent workflows
+12,26,"book, holds, read, scroll, highlights, library, script, ruby, books, used",Personal projects and development experiences
+13,25,"ads, copilot, ad, tips, pr, prs, tip, microsoft, include, github",Copilot ads in pull requests
