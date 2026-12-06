@@ -7,7 +7,7 @@
   "n_batches": 21,
   "date": "2026-11-21",
   "reviewers": {
-    "A": "Claude Opus 5.5, medium effort, fresh chat",
-    "B": "Claude Opus 5.5, medium effort, separate fresh chat"
+    "A": "Claude Sonnet 5.5, medium effort, fresh chat",
+    "B": "Claude Sonnet 5.5, medium effort, separate fresh chat"
   }
 }
