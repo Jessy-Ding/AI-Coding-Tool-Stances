@@ -2,7 +2,9 @@
 
 Practical NLP final project. We analyze 1,014 public Hacker News comments about generative AI in software development: what topics developers discuss, and which topics lean towards **Concern** or **Benefit**.
 
-The [proposal](docs/Project_Proposal.docx), [report](REPORT.md), and [review](docs/REVIEW_2026-10-24.md) describe the project and its limitations. Supplementary analyses are in `appendix/`.
+The [proposal](docs/Project_Proposal.docx), [main v2 report](summary_report_v2.md), and [v1 sensitivity report](REPORT.md) describe the project and its limitations. The [October review](docs/REVIEW_2026-10-24.md) is historical. Supplementary analyses are in `appendix/` and `results/topic_refinement/`.
+
+**Topic analysis:** original BERTopic assignments with finalized names are the main analysis. The [26-comment regrouping](results/topic_refinement/README.md) is a supplementary comparison; automatic Unassigned reassignment is an unvalidated appendix experiment. Topic 12 is **Personal projects and development experiences** in the main analysis (26 comments), and **Personal projects and applications** only in `review26` (12 comments).
 
 The pipeline is four main notebooks that share one helper module (01 to 04), plus three notebooks for the label refinement and the human check: 02b (development and test comments for the codebook), 02c (relabel everything with the frozen codebook) and 05 (human audit). Labels come from two blind LLM reviewers, so most of the work is topic modeling, label agreement, and checking that off-the-shelf sentiment tools can or cannot recover those labels.
 
@@ -149,6 +151,8 @@ Topic models return word lists and clusters, not names, so the names in `results
 | 03 | `sentiment_scores_all.csv`, `sentiment_predictions.csv`, `sentiment_metrics.csv`, `sentiment_config.json` (v1) and the same names ending `_v2` (v2); `goemotions_scores.csv` (cache, label-independent) |
 | 04 | `stance_by_topic.csv`, `stance_by_thread.csv`, `stance_overall.csv`, `forest_stance_by_topic.png` (v1) and the same names ending `_v2` (v2) |
 | 05 | `human_audit/`: `audit_strata.csv`, `audit_config.json`, `sheets/`, `filled/`, `audit_adjudication.csv`, `audit_summary.json`; not committed until the audit is complete: `audit_sample_private.csv`, `audit_discrepancies_private.csv` |
+| 06 | Final decisions in `topic_check/topic_names_decisions.csv`; apply cell writes `topic_names.csv` and preserves `topic_names_original.csv`. Review sampling is complete; do not redraw it. |
+| `scripts/refine_topics.py` | `topic_refinement/`: original vs. `review26` vs. automatic-candidate comparisons for both label versions, with settings and hashes. Run after notebook 04 for v1 and v2. |
 
 The extra analysis files `relevance_shift_v1_v2.csv` and `label_sensitivity_v2_flagboth.csv` come from small cells at the end of 02c.
 
@@ -168,6 +172,7 @@ The extra analysis files `relevance_shift_v1_v2.csv` and `label_sensitivity_v2_f
 | Off-the-shelf tools vs. reviewer labels | `sentiment_metrics_v2.csv` (v2), `sentiment_metrics.csv` (v1) |
 | Overall class shares | `stance_overall_v2.csv`, `stance_overall.csv` |
 | Concern vs. Benefit by topic, with intervals | `stance_by_topic_v2.csv`, `forest_stance_by_topic_v2.png` (and the v1 files) |
+| Targeted regrouping sensitivity and automatic-candidate experiment | `topic_refinement/stance_comparison.csv`, `topic_refinement/README.md` |
 | Differences between threads | `stance_by_thread_v2.csv`, `stance_by_thread.csv` |
 
 ## Key design decisions
@@ -182,6 +187,7 @@ The extra analysis files `relevance_shift_v1_v2.csv` and `label_sensitivity_v2_f
 - **Development comments are kept out of the audit.** Comments used to build or test the codebook are listed in `dev_ids_private.csv` and excluded from the human audit, so the rules are not checked on the comments that suggested them.
 - **The human audit oversamples hard cases.** Strata, sampling probabilities and weights are recorded. Report per-stratum results and the weighted estimate; the unweighted pooled number is not corpus accuracy.
 - **Thread baseline.** Notebook 04 shows what a topic's lean would be if its comments leaned like the rest of their own threads, to separate topic effects from thread effects.
+- **Original clustering is the main topic analysis.** Renaming changes descriptions, not assignments. The 26-comment manual regrouping is supplementary because only one cluster received a complete manual reassignment. Unassigned is not counted as a discovered topic.
 
 ## Limitations to state in the paper
 
