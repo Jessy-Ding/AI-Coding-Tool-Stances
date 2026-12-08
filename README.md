@@ -39,8 +39,10 @@ Rule: the dataset lives in `data/` and nothing writes there. Everything generate
 
 ## Dataset
 
-- **Source:** Hacker News comments from 12 discussion-rich threads, a convenience sample (at most the newest 100 candidates per thread), search window 2025-10-09 to 2026-10-09.
+- **Source:** Hacker News comments collected through the public Algolia HN Search API. We manually selected two discussion-rich threads per query (12 total) from threads with at least 30 comments. The search window was 2025-10-09 inclusive to 2026-10-09 exclusive, America/Los_Angeles.
 - **Search terms:** AI coding, coding assistant, AI programmer, LLM code, vibe coding, Copilot.
+- **Collection:** Up to the newest 100 candidates per selected thread yielded 1,108 comments. After initial text cleanup, the collector removed 94 comments with fewer than 10 words, leaving 1,014. Empty-text and duplicate-text filters each removed zero comments. The final privacy pass retained all 1,014 rows.
+- **Collection record:** [Data collection](docs/DATA_COLLECTION.md) documents the selection, cleaning, filter counts, and dataset checksum, checked against the original local records.
 - **Fields:** `doc_id` (random key), `thread_group` (random thread key), `text` (cleaned; case, punctuation and negation kept).
 - **Privacy:** pseudonymized public text, not guaranteed anonymous. Author names are not in the file. Check course rules before sharing it publicly.
 - Quoted text from parent comments is kept inline (about 11% of comments start with `>`), and removed links and code appear as `[URL]` and `[CODE_BLOCK]`.
@@ -215,7 +217,6 @@ The extra analysis files `relevance_shift_v1_v2.csv` and `label_sensitivity_v2_f
 - The codebook was built from 28 development comments and tested on 8 and 18 more, with two runs of the same model each time. Qualifiers (Scoped, Mitigated, Reframed, Trade-off) appear on 190 of the 401 usable comments (47%), mostly on Mixed (91%) and rarely on Neutral (16%); the two reviewers overlap on 59% to 81% of each qualifier's assignments, so they may not separate comments well.
 - Model identities and effort settings (Claude Sonnet 5.5, medium effort; Opus 5.5 for the codebook tests) come from the team's own records, not from an independent log.
 - BERTopic's selected `min_cluster_size` (25) is the largest value in the grid, the topic count varies by seed (11.8 on average, 14 for the seed used), and all stance-by-topic results use the seed-42 assignments.
-- The data-collection code is not preserved on the main branch. `data/dataset_info.json` records the sampling frame (12 threads, newest 100 candidates per thread, search window, search terms) and the SHA-256 of `comments.csv`; the exact filters that reduced the candidates to 33 to 97 comments per thread are undocumented.
 - The data is 12 hand-picked threads, so results do not generalize to Hacker News, all developers, or the whole year. The unit is a comment, not a person.
 - Only comments where both reviewers agree on a stance label enter the stance shares, which is an easier subset than the full corpus.
 - Topics come from BERTopic with an unassigned group, tested over five seeds. Topic names were drafted with an LLM and checked by us against example comments; they are readings of the topics, not validated labels.

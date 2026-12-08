@@ -12,6 +12,7 @@ archive/
 raw/
 *crosswalk*
 *collection*
+!docs/DATA_COLLECTION.md
 results/*redo/
 collect*.py
 data/*raw*.jsonl
