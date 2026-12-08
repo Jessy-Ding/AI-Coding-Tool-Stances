@@ -1,7 +1,7 @@
 """
 Generate a stacked bar chart of v2 stance distributions across all
 BERTopic groups, including Unassigned. Groups with fewer than 15 usable
-comments are shown for descriptive purposes only.
+comments are shown with lighter shading for descriptive purposes only.
 
 Output: results/stance_distributions_v2.png
 """
@@ -11,9 +11,12 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
+from matplotlib.patches import Patch
 
 RESULTS = Path("results")
 LABELS = ["Benefit", "Concern", "Mixed", "Neutral"]
+COLORS = ["#4C956C", "#CC7474", "#D5AC59", "#929BA8"]
+MIN_USABLE = 15
 
 # Load existing results
 labels = pd.read_csv(
@@ -71,16 +74,31 @@ ax = shares.plot(
     kind="barh",
     stacked=True,
     figsize=(10, 5),
-    color=["#4C956C", "#CC7474", "#D5AC59", "#929BA8"],
+    color=COLORS,
     width=0.7
 )
 
+# Use lighter shading for groups below the interpretation threshold
+for container in ax.containers:
+    for bar, topic_id in zip(container.patches, order):
+        if n[topic_id] < MIN_USABLE:
+            bar.set_alpha(0.35)
+
+# Configure axes
 ax.set_xlabel("Share of usable comments")
 ax.set_ylabel("")
 ax.set_xlim(0, 100)
 ax.xaxis.set_major_formatter(PercentFormatter(100))
 
+# Create legend handles using the original colors
+# to avoid inheriting the transparency of individual bars
+handles = [
+    Patch(facecolor=color, label=label)
+    for color, label in zip(COLORS, LABELS)
+]
+
 ax.legend(
+    handles=handles,
     loc="upper center",
     bbox_to_anchor=(0.5, 1.12),
     ncol=4,
