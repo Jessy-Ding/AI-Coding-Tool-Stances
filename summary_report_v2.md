@@ -1,6 +1,6 @@
 # Summary Report (v2 main analysis): Developer Concerns and Expectations toward Generative AI
 
-**Dataset:** 1,014 Hacker News comments from 12 threads | **Pipeline:** notebooks 01–04, 02b, 02c, 05 and 06 | **Updated:** December 6, 2026
+**Dataset:** 1,014 Hacker News comments from 12 threads | **Pipeline:** notebooks 01–04, 02b, 02c, 05 and 06 | **Updated:** December 8, 2026
 
 > **Status: main analysis uses v2 stance labels and original BERTopic assignments with human-reviewed topic names.** v1 stance labels are a sensitivity analysis. The 40-comment human audit and topic-name review are complete; neither validates every label or assignment. Notebook 04 was rerun for both label sets after the names were applied. The targeted `review26` regrouping is supplementary, and automatic Unassigned reassignment is an exploratory appendix experiment. Earlier versions remain in Git history.
 
@@ -170,7 +170,7 @@ The 14 LLM-drafted topic names had not been read against the comments by anyone,
 | 13 | Copilot ads in pull requests | (unchanged) | 4 / 4 / 0 | Kept; 92% from one thread |
 
 **Caveats**
-- **Usable comments fit less for three topics that carry results.** For Agents, Personal coding model setups and OpenCode, 1 of 3 sampled usable comments fit the name against 4 of 5 for the whole topic. With 3 comments this is weak evidence, but Agents is the one topic that leans Concern, so its name describes the topic's core more than every usable comment.
+- **Name fit differs between the two sampling sources for three topics that carry results.** Each reviewer's 8 comments came from two sources: 3 drawn from the v2 usable pool and 5 from other draws (2 representative comments plus random comments from the whole topic). For Agents, Personal coding model setups and OpenCode, 1 of the 3 usable-pool draws fit the name, against 4 of the 5 other draws. These are sampling sources, not usable versus non-usable comments: the other draws can also be usable (for Agents, all eight reviewed comments are usable), so the check cannot show that usable comments fit worse. With 3 and 5 comments the difference is weak evidence. Agents is the one topic that leans Concern, so its name may describe the topic's core better than some of the comments behind its stance numbers.
 - **Several topics come mostly from one thread** (Copilot ads 92%, local setups 88%, OpenCode 68%, Agents 54%), so those names partly describe one thread.
 - **Unassigned** (8 comments skimmed) spans several themes and shows no single missing topic.
 - **The check validates names, not cluster membership,** and it rests on 8 comments per topic read by the people who proposed the new names.
@@ -217,7 +217,7 @@ The class shares barely move when flagged comments are dropped, so the flagged c
 
 ### 4.8 Human audit of the v2 labels
 
-**Design.** 40 comments drawn from the 968 comments that were not used to build the codebook, in seven mutually exclusive groups (relevance shift 6, boundary 5, Mixed 9, Concern 6, Benefit 6, Neutral 5, other Irrelevant 3), with a fixed seed and sampling weights recorded in `results/human_audit/audit_strata.csv`. Three team members labeled blind with the frozen codebook, two per comment (pairs split by hand: 13, 14 and 13 comments per pair; every comment got exactly two labelers). The 20 comments where the pair disagreed were settled together by applying the codebook wording. A human label counts as matching if it equals either LLM reviewer's label. Full details: `audit_summary_report.md`.
+**Design.** 40 comments drawn from the 968 comments that were not used to build the codebook, in seven mutually exclusive groups (relevance shift 6, boundary 5, Mixed 9, Concern 6, Benefit 6, Neutral 5, other Irrelevant 3), with a fixed seed and sampling fractions and weights recorded in `results/human_audit/audit_strata.csv`. Three team members labeled blind with the frozen codebook, two per comment (pairs split by hand: 13, 14 and 13 comments per pair; every comment got exactly two labelers). The 20 comments where the pair disagreed were settled together by applying the codebook wording. A human label counts as matching if it equals either LLM reviewer's label. Full details: `audit_summary_report.md`.
 
 **Humans among themselves (before adjudication)**
 
@@ -242,11 +242,11 @@ The class shares barely move when flagged comments are dropped, so the flagged c
 | irrelevant_other | 3 | 2 | 1 |
 | **All (unweighted)** | **40** | **27 (0.675)** | |
 
-Matching reviewer A: 26 of 40; reviewer B: 24 of 40. The weighted estimate is 0.68 (95% interval 0.41 to 0.87). One group, other Irrelevant, is 42.5% of the frame but only 3 of its comments were drawn (weight 137), so those 3 comments alone can move the estimate anywhere between 0.40 (none match) and 0.82 (all match). Report the per-group numbers first, and do not read the weighted estimate as corpus agreement. The unweighted number is not corpus accuracy.
+Matching reviewer A: 26 of 40; reviewer B: 24 of 40. The weighted estimate is 0.68 (95% stratified-bootstrap interval 0.41 to 0.87). One group, other Irrelevant, is 42.5% of the frame but only 3 of its comments were drawn (sampling fraction 0.007, weight 137), so those 3 comments alone can move the estimate anywhere between 0.40 (none match) and 0.82 (all match). This 0.40 to 0.82 is a sensitivity range, with the other groups held at their observed results, not a confidence interval. Report the per-group numbers first, and do not read the weighted estimate as corpus agreement. The unweighted number is not corpus accuracy.
 
-**Groups and weights.** The frame is the 968 comments not used to build the codebook. Each sampled comment is weighted by its group's size in the frame divided by the number drawn (`results/human_audit/audit_strata.csv`):
+**Groups and weights.** The frame is the 968 comments not used to build the codebook. The sampling fraction is n/N (number drawn over group size in the frame). Each sampled comment is weighted by N/n, the inverse of its group's sampling fraction (`results/human_audit/audit_strata.csv`, column `sampling_prob`):
 
-| Group | Size in the frame | Drawn | Sampling probability | Weight | Share of the frame |
+| Group | Size in the frame (N) | Drawn (n) | Sampling fraction (n/N) | Weight (N/n) | Share of the frame |
 |---|---:|---:|---:|---:|---:|
 | relevance_shift | 104 | 6 | 0.058 | 17.3 | 10.7% |
 | boundary | 85 | 5 | 0.059 | 17.0 | 8.8% |
@@ -289,7 +289,7 @@ Matching reviewer A: 26 of 40; reviewer B: 24 of 40. The weighted estimate is 0.
 - **The codebook was tested on a different model from the one that applied it.** The tests used Opus 5.5 Medium, and the relabel used Sonnet 5.5 (the same model as v1). The v1-to-v2 change reflects the codebook and the new protocol, not a change of model, but the test results may not transfer exactly to the model that did the relabel.
 - **Low human agreement.** Pairs agree on 46% to 54% of audit comments (kappa 0.32 to 0.36, 13 to 14 comments per pair), so a single human label is itself uncertain, and the audit's comparison with the LLM reviewers uses adjudicated labels.
 - **Humans may infer relevance from context.** They know the project is about AI coding and may read a reply as part of that discussion, which is the inference the v2 relevance rule tells reviewers not to make.
-- **The audit's weighted estimate depends on one group.** Other Irrelevant is 42.5% of the frame but only 3 of its comments were drawn, so per-group results come first.
+- **The audit's weighted estimate depends on one group.** Other Irrelevant is 42.5% of the frame but only 3 of its comments were drawn (sampling fraction 0.007), so per-group results come first. The 0.40 to 0.82 range is a sensitivity range, not a confidence interval.
 - **Small, hand-picked sample.** 12 threads, so results do not generalize to Hacker News, developers, or the year. Thread-level intervals rest on 12 clusters.
 - **Stance uses a subset.** 401 of 1,014 comments (39.5%) in v2. The rest are 520 agreed Irrelevant, 87 disagreements and 6 agreed Unresolved. Disagreements are probably the harder cases, so the subset is easier than the full corpus.
 - **Small counts per topic.** The eight interpretable discovered topics have 19–57 usable v2 comments; Unassigned has 70 and is separate. Other topics have 14 or fewer. Intervals are wide.
