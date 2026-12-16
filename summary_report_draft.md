@@ -2,7 +2,7 @@
 
 **Dataset:** 1,014 Hacker News comments from 12 threads | **Pipeline:** notebooks 01–04 | **Date:** October 24, 2026
 
-> **Status: first-pass results, not final.** All labels come from LLM reviewers and no human spot check has been done yet. Numbers will change as the analysis is refined. See Section 5 for limitations.
+> Historical draft from October 2026. See the [main analysis](summary_report_v2.md) and [completed human audit](audit_summary_report.md) for the final results.
 
 ## 1. Summary
 

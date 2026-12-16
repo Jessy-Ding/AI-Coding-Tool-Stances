@@ -136,7 +136,7 @@ Within the 534 agreed-relevant comments, the stored machine labels assign more C
 
 ## 6. Next steps
 
-Use this report only as the v1 sensitivity comparison. Use [summary_report_v2.md](summary_report_v2.md) for the current main results and paper/presentation integration. Topic-name review and the 40-comment audit are complete; broader grids and additional labeling sources remain future work.
+The [main report](summary_report_v2.md) compares these results with the revised v2 labels.
 
 ## Appendix: run details
 

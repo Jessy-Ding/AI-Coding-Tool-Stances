@@ -2,11 +2,11 @@
 
 **Sample:** 40 comments (hard cases oversampled) | **Labelers:** three team members, two per comment | **Codebook:** v1.2 (frozen) | **Updated:** December 8, 2026
 
-> **Status.** The audit is complete and the 20 disputed comments have been adjudicated. This is the detailed write-up behind section 4.8 of `summary_report_v2.md`, which now includes the audit; the ambiguities it found are recorded in `codebook/known_ambiguities.md`. The audit is small (40 comments, 3 to 9 per group), so every number below is a diagnostic, not a precise estimate. The humans also wrote the codebook, so they are not fully independent of it.
+We deliberately sampled difficult cases. The three reviewers also developed the [codebook](codebook/codebook_v1.2_frozen.md). Each group contains three to nine examples, so we focus on recurring sources of disagreement.
 
 ## 1. Summary
 
-- **Humans disagree a lot among themselves.** Pairs agree on 46% to 54% of comments (kappa 0.32 to 0.36), and 20 of the 40 comments were disputed before adjudication. Agreement on relevance alone is higher (69% to 93%). 17 of the 20 disputes involve Neutral.
+- **Human agreement.** Pairs agree on 46% to 54% of comments (kappa 0.32 to 0.36), and 20 of the 40 comments were disputed before adjudication. Agreement on relevance alone is higher (69% to 93%). 17 of the 20 disputes involve Neutral.
 - **After adjudication, the humans match at least one LLM reviewer on 27 of 40 comments (67.5%).** The weighted estimate over the frame is 0.68 (95% interval 0.41 to 0.87), which is very wide. Per-group results matter more than this number, because the sample oversamples hard cases.
 - **Relevance is the clearest finding.** For the 6 comments that both v1 reviewers called relevant but both v2 reviewers called Irrelevant, the humans judged **5 of 6 relevant** (Wilson interval 44% to 97%). Humans were less strict than the v2 rule: in the whole sample they called 6 of the 9 comments that both v2 reviewers labeled Irrelevant relevant, and at most 2 comments went the other way.
 - **Stance labels held up well where the LLM reviewers saw a clear judgment.** Concern matched on 5 of 6 comments, Neutral on 5 of 5, Mixed on 6 of 9, Benefit on 4 of 6. When humans and the reviewers differ on stance, in 5 of 6 cases the reviewers saw more substance (a benefit or concern) than the humans did.
@@ -92,13 +92,12 @@ The final human labels were Neutral for 14 of the 40 comments, Mixed for 8, Bene
 - **Small pairs.** Each pair labeled 13 or 14 comments, so pairwise kappa is noisy. Report it pooled.
 - **Hand-made pair split.** The split was fixed by hand but covered every comment exactly twice, so it did not change the design.
 
-## 6. Next steps
+## 6. Further sampling
 
-1. **Optional second audit wave** on the relevance groups: add about 10 comments to `irrelevant_other` and 5 to `relevance_shift` to stabilize the relevance finding. This is a new draw, so keep the first sample as it is and document it as a second wave.
-2. **Decide with the team how to present v1 and v2** (decided: v2 as the main result and v1 as a sensitivity analysis, with 401 and 534 described as outputs of two label schemes, not bounds).
+A second audit could prioritize the large remaining Irrelevant group and comments whose relevance changed between label versions. A separate draw would preserve the original sampling record.
 
 ## Appendix: files
 
 This note is the detailed write-up behind section 4.8 of `summary_report_v2.md`.
 
-`results/human_audit/`: `audit_strata.csv` and `audit_config.json` (design), `sheets/` and `filled/` (blank and filled sheets), `audit_adjudication.csv` (final labels for the 20 disputes), `audit_summary.json` (numbers above), and, kept private until now, `audit_sample_private.csv` and `audit_discrepancies_private.csv` (LLM labels and the comments where humans match neither reviewer).
+`results/human_audit/`: `audit_strata.csv` and `audit_config.json` (design), `sheets/` and `filled/` (blank and filled sheets), `audit_adjudication.csv` (final labels for the 20 disputes), `audit_summary.json` (numbers above). The private sampling keys and discrepancy records are excluded from the repository.

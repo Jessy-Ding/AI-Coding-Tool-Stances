@@ -1,23 +1,18 @@
-# Summary Report (v2 main analysis): Developer Concerns and Expectations toward Generative AI
+# Developer stances toward generative AI
 
-**Dataset:** 1,014 Hacker News comments from 12 threads | **Pipeline:** notebooks 01–04, 02b, 02c, 05 and 06 | **Updated:** December 8, 2026
-
-> **Status: main analysis uses v2 stance labels and original BERTopic assignments with human-reviewed topic names.** v1 stance labels are a sensitivity analysis. The 40-comment human audit and topic-name review are complete; neither validates every label or assignment. Notebook 04 was rerun for both label sets after the names were applied. The targeted `review26` regrouping is supplementary, and automatic Unassigned reassignment is an exploratory appendix experiment. Earlier versions remain in Git history.
+**Main analysis · December 8, 2026** · [Data collection](docs/DATA_COLLECTION.md) · [Human audit](audit_summary_report.md) · [Earlier label scheme](REPORT.md)
 
 ## 1. Summary
 
-- **What changed in the project.** The frozen codebook v1.2 produced the v2 labels. The team has now reviewed all 14 topic names and changed eight names while retaining the original BERTopic assignments (686 assigned comments and 328 Unassigned). Main and supplementary topic results were recomputed with the same notebook 04 settings.
-- **The reviewers are still consistent.** Agreement is 91.4% (κ = 0.870), against 90.4% (κ = 0.870) in v1. There are 87 disagreements, down from 97.
-- **The biggest change is relevance, not stance.** The codebook adds "do not infer a link to development work". Comments that both v1 reviewers called relevant became agreed Irrelevant in 108 cases, so the usable set (same relevant label from both reviewers) fell from **534 to 401 comments**. Concern lost more than Benefit (197 to 130 vs. 106 to 88).
-- **Mixed is about twice as common.** Mixed is 21.2% of usable comments in v2 against 11.2% in v1, because the codebook counts general but meaningful benefits and concerns as substantive.
-- **Overall, Concern still outweighs Benefit, but less.** Concern minus Benefit is +10.5 points in v2 (thread-level 95% interval 0.0 to 22.1), against +17.0 in v1 (5.6 to 28.1). The thread-level interval now touches zero.
-- **Topic-level findings are thinner.** Among discovered topics, v1 has three comment-level Concern-leaning topics and two that also exclude zero under thread resampling; v2 has one and zero, respectively. **AI agents and code comments** leans Concern in both versions (+28.6 and +32.6). Pricing has 19 usable comments in v2, above the 15-comment threshold, but its interval includes zero. Unassigned is reported separately as a diagnostic residual, not as a discovered topic.
-- **Off-the-shelf sentiment tools have limited agreement with the reference labels.** The descriptive ranking is similar under both label versions, but these are different selected reference sets. Overlapping intervals alone do not test a v1/v2 difference or establish equivalence.
-- **The topic-name check found two real mismatches.** Of 112 primary ratings, 54% fit the name, 35% fit partly and 12% did not; only *Consumer choice and regulation* and *Testing* were genuine mismatches, and most other flags were names that were related but imprecise (section 4.4b).
-- **The human audit suggests the stricter relevance rule may be too strict.** For the 6 sampled comments that both v1 reviewers called relevant and both v2 reviewers called Irrelevant, humans judged 5 relevant (interval 44% to 97%, very wide). Across the audit sample, humans match at least one LLM reviewer on 27 of 40 comments. Human agreement is low (pairs agree on 46% to 54%, κ 0.32 to 0.36, 20 of 40 comments disputed before adjudication), mostly around the Neutral boundary. The 401 and 534 counts describe two operational label schemes; they do not bound an unknown true usable-set size.
-- **Presentation decision:** v2 is the main stance analysis and v1 is sensitivity analysis, both with original topic assignments and finalized names. `review26` assesses the effect of a targeted manual regrouping. Remaining work is paper/presentation integration.
+We analyzed 1,014 comments from 12 Hacker News threads. BERTopic assigned 686 comments to 14 topics. The team reviewed 112 examples and revised eight topic names while keeping the cluster assignments fixed. We report the 328 unassigned comments separately.
 
-## 2. What happened since the first summary
+Two runs of the same language model agreed on 91.4% of all labels (κ = 0.870). They agreed on one of the four stances for 401 comments. Within that subset, Concern exceeded Benefit by 10.5 percentage points. The 95% interval from resampling threads ran from 0.0 to 22.1 points.
+
+The earlier scheme yielded 534 usable comments and a gap of 17.0 points. The revised rules require an explicit connection to development work. In a targeted audit, humans judged five of six sampled comments affected by that change relevant. This small sample highlights how much the analysis depends on where we draw the relevance boundary.
+
+We use v2 for the main results and v1 to assess sensitivity. Section 4.4 examines a proposed regrouping of one topic. We also tested automatic reassignment of unassigned comments as an exploratory analysis.
+
+## 2. Codebook development and review
 
 | Step | What was done | Outcome |
 |---|---|---|
@@ -47,7 +42,7 @@ The ambiguities found along the way, and how they are handled, are in `codebook/
 
 **Analysis settings.** Notebook 04 was fully rerun for both label sets on December 5. Concern minus Benefit uses all four usable stance classes in the denominator. There are 2,000 bootstrap replicates with seed 0 and statistic-specific random streams. Thread intervals retain nonempty replicates and require at least 80% valid replicates. A topic is Concern/Benefit-leaning when its comment interval excludes zero, and thread-robust only when both intervals exclude zero in that direction. Interpretation requires at least 15 usable comments. Unassigned is a diagnostic residual, excluded from discovered-topic counts. Baseline predictions were not changed by topic renaming.
 
-**How the baselines map to stance labels** (answering the TA's question). Neither tool measures stance toward AI; they measure the tone of the wording, and these mappings are assumptions fixed in advance.
+**Mapping sentiment to stance.** We fixed the following rules before evaluation to translate tone and emotion scores into stance predictions.
 
 | Tool | Mapping to Concern / Benefit / Mixed / Neutral |
 |---|---|
@@ -272,7 +267,7 @@ Matching reviewer A: 26 of 40; reviewer B: 24 of 40. The weighted estimate is 0.
 - **Reviewer A vs. B:** in the boundary group, humans sided with A on 3 comments and with B on 1, consistent with A being more inclusive on relevance (counts are tiny).
 - **Unresolved** was not used in any final human label.
 
-## 5. Interpretation so far
+## 5. Interpretation
 
 **What holds under both label sets:** Concern outweighs Benefit overall; no topic leans Benefit; agents and code comments is the most consistently Concern-leaning topic; thread differences are large; sentiment tools do not recover the reviewer labels, and a supervised model on embeddings does better but still modestly (macro-F1 about 0.42 to 0.45).
 
@@ -296,10 +291,9 @@ Matching reviewer A: 26 of 40; reviewer B: 24 of 40. The weighted estimate is 0.
 - **Topic assignments remain unsupervised and imperfect.** Names have been reviewed, but renaming does not validate cluster membership. About a third of comments are Unassigned; several topics are dominated by one thread. The targeted `review26` regrouping is supplementary because other clusters were not subjected to the same complete manual reassignment.
 - **Not yet examined:** baseline error patterns, quoted text kept inline (about 11% of comments), sarcasm, missing thread context, and any time trend.
 
-## 7. Next steps
+## 7. Further work
 
-1. Update the final paper and presentation from this report: original topic assignments with v2 stance labels as the main analysis, v1 stance sensitivity, `review26` as a supplement, and automatic Unassigned candidates only as an appendix experiment.
-2. Larger audits, broader clustering grids and a second model family remain future work; no extra annotation round is needed for this topic-name update.
+A larger independent audit could test how often parent comments clarify relevance. A wider range of clustering settings and a second language model family would help separate topic and label sensitivity.
 
 ## Appendix: run details
 
