@@ -1,6 +1,6 @@
 # Summary Report (v2 main analysis): Developer Concerns and Expectations toward Generative AI
 
-**Dataset:** 1,014 Hacker News comments from 12 threads | **Pipeline:** notebooks 01–04, 02b, 02c, 05 and 06 | **Updated:** December 5, 2026
+**Dataset:** 1,014 Hacker News comments from 12 threads | **Pipeline:** notebooks 01–04, 02b, 02c, 05 and 06 | **Updated:** December 8, 2026
 
 > **Status: main analysis uses v2 stance labels and original BERTopic assignments with human-reviewed topic names.** v1 stance labels are a sensitivity analysis. The 40-comment human audit and topic-name review are complete; neither validates every label or assignment. Notebook 04 was rerun for both label sets after the names were applied. The targeted `review26` regrouping is supplementary, and automatic Unassigned reassignment is an exploratory appendix experiment. Earlier versions remain in Git history.
 
@@ -13,8 +13,9 @@
 - **Overall, Concern still outweighs Benefit, but less.** Concern minus Benefit is +10.5 points in v2 (thread-level 95% interval 0.0 to 22.1), against +17.0 in v1 (5.6 to 28.1). The thread-level interval now touches zero.
 - **Topic-level findings are thinner.** Among discovered topics, v1 has three comment-level Concern-leaning topics and two that also exclude zero under thread resampling; v2 has one and zero, respectively. **AI agents and code comments** leans Concern in both versions (+28.6 and +32.6). Pricing has 19 usable comments in v2, above the 15-comment threshold, but its interval includes zero. Unassigned is reported separately as a diagnostic residual, not as a discovered topic.
 - **Off-the-shelf sentiment tools have limited agreement with the reference labels.** The descriptive ranking is similar under both label versions, but these are different selected reference sets. Overlapping intervals alone do not test a v1/v2 difference or establish equivalence.
+- **The topic-name check found two real mismatches.** Of 112 primary ratings, 54% fit the name, 35% fit partly and 12% did not; only *Consumer choice and regulation* and *Testing* were genuine mismatches, and most other flags were names that were related but imprecise (section 4.4b).
 - **The human audit suggests the stricter relevance rule may be too strict.** For the 6 sampled comments that both v1 reviewers called relevant and both v2 reviewers called Irrelevant, humans judged 5 relevant (interval 44% to 97%, very wide). Across the audit sample, humans match at least one LLM reviewer on 27 of 40 comments. Human agreement is low (pairs agree on 46% to 54%, κ 0.32 to 0.36, 20 of 40 comments disputed before adjudication), mostly around the Neutral boundary. The 401 and 534 counts describe two operational label schemes; they do not bound an unknown true usable-set size.
-- **Presentation decision:** v2 is the main stance analysis and v1 is sensitivity analysis, both with original topic assignments and finalized names. `review26` assesses the effect of a targeted manual regrouping. Remaining work is paper/presentation integration and checking the raw reviewer-session records against the saved model metadata.
+- **Presentation decision:** v2 is the main stance analysis and v1 is sensitivity analysis, both with original topic assignments and finalized names. `review26` assesses the effect of a targeted manual regrouping. Remaining work is paper/presentation integration.
 
 ## 2. What happened since the first summary
 
@@ -26,7 +27,7 @@
 | v1.2 | The Neutral definition was too narrow (it listed what Neutral describes, not the absence of a judgment) and was rewritten. Nothing else changed. Validation on 18 comments: the 8 above plus 10 that both v1 reviewers labeled Neutral. | Runs agreed on 17 of 18 labels. 6 of the 8 labels unchanged; 2 moved to Mixed. Only 4 to 5 of the 10 Neutral candidates stayed Neutral; the rest became Irrelevant, Unresolved or Benefit. The team kept v1.2 as final because of time. |
 | Relabel (02c) | All 1,014 comments, 21 batches of 50, two blind reviewers, the same prompt that was tested. | `labels_all_v2.csv` |
 | Analysis (03, 04) | Rerun on the v2 labels, with v1 outputs kept side by side (`_v2` suffix). | Sections 4.3 to 4.6. |
-| Topic-name review (06, December 5) | 14 topics checked against primary and second-reader examples; eight names updated, original assignments retained. | Notebook 04 rerun for v1 and v2; `review26` retained as a supplement. |
+| Topic-name review (06, December 5; section 4.4b) | 14 topics checked against primary and second-reader examples; eight names updated, original assignments retained. | Notebook 04 rerun for v1 and v2; `review26` retained as a supplement. |
 | Human audit (05) | 40 comments in 7 groups (hard cases oversampled, development comments excluded). Three team members, two labelers per comment, then the 20 disputes adjudicated together. | Human pairs agree on 46% to 54%. Humans match at least one reviewer on 27 of 40. 5 of 6 relevance-shift comments judged relevant. See 4.8. |
 
 The ambiguities found along the way, and how they are handled, are in `codebook/known_ambiguities.md`.
@@ -35,7 +36,7 @@ The ambiguities found along the way, and how they are handled, are in `codebook/
 
 **Data and topic assignments.** Same 12 threads and same BERTopic run (14 topics plus 328 Unassigned comments, seed 42). The original LDA/BERTopic model-comparison metrics still apply to these original assignments. LLM-drafted topic names were checked by the team and finalized in `results/topic_check/topic_names_decisions.csv`; notebook 06 applied them without reclustering. Topic 12 is **Personal projects and development experiences** in the main analysis. This broad name is an interpretive description, not proof that all 26 comments form a coherent semantic category.
 
-**Labels.** v1 uses the original five-label instructions; v2 uses frozen codebook v1.2 with qualifiers, Review flags and an Unresolved label. Both use the same comment order. The saved v1 metadata records Claude Sonnet 5.5; `labels_summary_v2.json` and `label_batches_v2_config.json` record Claude Opus 5.5 for v2, with medium effort and separate fresh chats. Earlier report prose called v2 Sonnet, so the raw session records should be checked before submission. We follow the saved metadata here and do not attribute v1/v2 differences solely to the codebook. Exact provider model identities were not independently verified.
+**Labels.** v1 uses the original five-label instructions; v2 uses frozen codebook v1.2 with qualifiers, Review flags and an Unresolved label. Both use the same comment order. Both label sets were produced by Claude Sonnet 5.5 (medium effort, two separate fresh chats each; v1 on 2026-10-22, v2 on 2026-11-21). The codebook tests used Opus 5.5 Medium. Because v1 and v2 used the same model, differences between them reflect the codebook and the new protocol (longer prompt, new reply format), not a change of model. Exact provider model identities were taken from our own records, not independently verified.
 
 **What differs between v1 and v2 labels.**
 - A new label, **Unresolved**, for comments whose direction cannot be read from the text (fragments, replies that lack their antecedent). It counts as relevant but is never usable for stance.
@@ -108,7 +109,7 @@ Where the 917 comments that both v1 reviewers agreed on ended up in v2:
 Shares use 534 comments in v1 and 401 in v2. All intervals above come from the December 5 notebook 04 reruns; do not mix them with older saved intervals.
 
 - Concern exceeds Benefit descriptively in both reference sets; the v2 whole-thread interval touches zero.
-- The gap falls from 91 comments (197 − 106) to 42 (130 − 88). The relevance rule and model/protocol differences can affect this comparison.
+- The gap falls from 91 comments (197 − 106) to 42 (130 − 88). The relevance rule and other differences between the two protocols (instructions and reply format) can affect this comparison.
 - Mixed and Neutral stay in the denominator but contribute neither to the Concern count nor to the Benefit count; report their shares alongside the contrast.
 
 ### 4.4 Stance by topic
@@ -144,6 +145,37 @@ Original BERTopic assignments with finalized names. Dark bars show comment-level
 **Supplementary regrouping (`review26`).** All 26 Topic 12 comments were reviewed; 12 remain in the narrower Personal projects and applications group, eight move to other topics, and six become context-insufficient. Thus 14 topic IDs change, not all 26. Only this original cluster received a complete manual regrouping, so it is supplementary rather than the main analysis. Agents changes from +32.6 to +28.9 points under v2 labels; it remains comment-level Concern-leaning, and no discovered topic is thread-robust in either original or regrouped v2 results. Topic 12 then has only one usable v2 label. Both label versions and matching intervals are in [the supplementary comparison](results/topic_refinement/README.md).
 
 **Automatic Unassigned experiment.** Seventeen embedding-based candidates are recorded separately. They are not validated and are not applied to the main or `review26` analysis; under this preview, General AI meets both interval criteria. This illustrates assignment sensitivity, not an established new finding.
+
+### 4.4b Topic-name check
+
+The 14 LLM-drafted topic names had not been read against the comments by anyone, so the team checked them (notebook 06). The topic model and the names do not depend on the stance labels, so the check applies to both v1 and v2. Three reviewers each took five topics. For each topic they read 8 comments: the 2 representative comments, 3 random comments from the v2 usable set (the comments behind the stance numbers) and 3 random comments from the whole topic. Four key topics (Agents, Pricing, General AI, Code quality) also had a second reader with 5 further comments. Reviewers saw no stance labels. Unassigned has no name; 8 of its comments were skimmed.
+
+**Results (14 topics, 112 primary ratings):** 60 comments fit the name (54%), 39 fit partly (35%) and 13 did not (12%). Only two topics were real mismatches: *Consumer choice and regulation* (1 of 8 fit; regulation barely appears) and *Testing and AI-generated tests* (4 of 8 did not fit; about half the comments are about agent setup and time saved). Most other flags were names that were related but imprecise. By the preset rule (at least 6 of 8 fit and no rename verdict), 3 topics were kept and 11 went to discussion, mainly because "partly" counted as not fitting.
+
+| Topic | Final name | Previous name | Fit (yes / partly / no of 8) | Why |
+|---|---|---|---|---|
+| 0 | General AI and coding discussion | (unchanged) | 6 / 2 / 0 | Broad by design; spread across threads |
+| 1 | Code quality, understanding and productivity | Code understanding and productivity | 4 / 4 / 0 | Comments also cover quality and maintainability |
+| 2 | AI agents and code comments | Agents and code comments | 5 / 3 / 0 | Clearer when the name stands alone in plots |
+| 3 | Personal coding model setups and usage | Local coding model setups | 5 / 2 / 1 | Some comments are about usage or cloud models; 88% from one thread |
+| 4 | Pricing, costs and inference economics | (unchanged) | 6 / 1 / 1 | Kept; almost half from one thread |
+| 5 | Vibe coding and engineering practices | Vibe coding vs. software engineering | 4 / 4 / 0 | "vs." overstated a contrast |
+| 6 | Programming learning and work | Learning to program and careers | 4 / 4 / 0 | Old name too narrow |
+| 7 | Claude, Codex and model comparisons | (unchanged) | 7 / 1 / 0 | Umbrella for named tools and models |
+| 8 | OpenCode and terminal agent tools | (unchanged) | 5 / 3 / 0 | Kept; 68% from one thread |
+| 9 | Honesty and good faith in discussion | (unchanged) | 3 / 4 / 1 | Kept; also tone, bots and source bias; only 2 usable comments |
+| 10 | Company and consumer behavior | Consumer choice and regulation | 1 / 1 / 6 | Old name did not match the comments |
+| 11 | Testing and AI agent workflows | Testing and AI-generated tests | 3 / 1 / 4 | Topic covers agent setup as well as tests |
+| 12 | Personal projects and development experiences | Miscellaneous | 3 / 5 / 0 | Broader name suits all 26 comments kept together |
+| 13 | Copilot ads in pull requests | (unchanged) | 4 / 4 / 0 | Kept; 92% from one thread |
+
+**Caveats**
+- **Name fit differs between the two sampling sources for three topics that carry results.** Each reviewer's 8 comments came from two sources: 3 drawn from the v2 usable pool and 5 from other draws (2 representative comments plus random comments from the whole topic). For Agents, Personal coding model setups and OpenCode, 1 of the 3 usable-pool draws fit the name, against 4 of the 5 other draws. These are sampling sources, not usable versus non-usable comments: the other draws can also be usable (for Agents, all eight reviewed comments are usable), so the check cannot show that usable comments fit worse. With 3 and 5 comments the difference is weak evidence. Agents is the one topic that leans Concern, so its name may describe the topic's core better than some of the comments behind its stance numbers.
+- **Several topics come mostly from one thread** (Copilot ads 92%, local setups 88%, OpenCode 68%, Agents 54%), so those names partly describe one thread.
+- **Unassigned** (8 comments skimmed) spans several themes and shows no single missing topic.
+- **The check validates names, not cluster membership,** and it rests on 8 comments per topic read by the people who proposed the new names.
+
+Files: `results/topic_check/` (`topic_check_summary.csv`, `topic_names_decisions.csv`, the filled sheets); original names in `results/topic_names_original.csv`.
 
 ### 4.5 Threads
 
@@ -185,7 +217,7 @@ The class shares barely move when flagged comments are dropped, so the flagged c
 
 ### 4.8 Human audit of the v2 labels
 
-**Design.** 40 comments drawn from the 968 comments that were not used to build the codebook, in seven mutually exclusive groups (relevance shift 6, boundary 5, Mixed 9, Concern 6, Benefit 6, Neutral 5, other Irrelevant 3), with a fixed seed and sampling weights recorded in `results/human_audit/audit_strata.csv`. Three team members labeled blind with the frozen codebook, two per comment (pairs split by hand: 13, 14 and 13 comments per pair; every comment got exactly two labelers). The 20 comments where the pair disagreed were settled together by applying the codebook wording. A human label counts as matching if it equals either LLM reviewer's label. Full details: `audit_summary_report.md`.
+**Design.** 40 comments drawn from the 968 comments that were not used to build the codebook, in seven mutually exclusive groups (relevance shift 6, boundary 5, Mixed 9, Concern 6, Benefit 6, Neutral 5, other Irrelevant 3), with a fixed seed and sampling fractions and weights recorded in `results/human_audit/audit_strata.csv`. Three team members labeled blind with the frozen codebook, two per comment (pairs split by hand: 13, 14 and 13 comments per pair; every comment got exactly two labelers). The 20 comments where the pair disagreed were settled together by applying the codebook wording. A human label counts as matching if it equals either LLM reviewer's label. Full details: `audit_summary_report.md`.
 
 **Humans among themselves (before adjudication)**
 
@@ -210,10 +242,33 @@ The class shares barely move when flagged comments are dropped, so the flagged c
 | irrelevant_other | 3 | 2 | 1 |
 | **All (unweighted)** | **40** | **27 (0.675)** | |
 
-Matching reviewer A: 26 of 40; reviewer B: 24 of 40. The weighted estimate is 0.68 (95% interval 0.41 to 0.87); two groups carry much of the weight, so report the per-group numbers first. The unweighted number is not corpus accuracy.
+Matching reviewer A: 26 of 40; reviewer B: 24 of 40. The weighted estimate is 0.68 (95% stratified-bootstrap interval 0.41 to 0.87). One group, other Irrelevant, is 42.5% of the frame but only 3 of its comments were drawn (sampling fraction 0.007, weight 137), so those 3 comments alone can move the estimate anywhere between 0.40 (none match) and 0.82 (all match). This 0.40 to 0.82 is a sensitivity range, with the other groups held at their observed results, not a confidence interval. Report the per-group numbers first, and do not read the weighted estimate as corpus agreement. The unweighted number is not corpus accuracy.
 
-- **Relevance:** humans were less strict than the v2 rule. They called 5 of 6 relevance-shift comments relevant (Wilson interval 44% to 97%), and 6 of the 9 comments both v2 reviewers labeled Irrelevant. At most 2 comments went the other way. Their labels for those comments were Neutral (4) and Mixed (2).
-- **Stance:** the reviewers confirmed all 5 Neutral comments and 5 of 6 Concern comments. Where humans and reviewers differ on stance (6 comments), in 5 the reviewers saw more substance than the humans (Mixed vs. Benefit 2, Benefit vs. Neutral 2, Mixed vs. Neutral 1). This is the G2 ambiguity in `codebook/known_ambiguities.md`.
+**Groups and weights.** The frame is the 968 comments not used to build the codebook. The sampling fraction is n/N (number drawn over group size in the frame). Each sampled comment is weighted by N/n, the inverse of its group's sampling fraction (`results/human_audit/audit_strata.csv`, column `sampling_prob`):
+
+| Group | Size in the frame (N) | Drawn (n) | Sampling fraction (n/N) | Weight (N/n) | Share of the frame |
+|---|---:|---:|---:|---:|---:|
+| relevance_shift | 104 | 6 | 0.058 | 17.3 | 10.7% |
+| boundary | 85 | 5 | 0.059 | 17.0 | 8.8% |
+| mixed | 65 | 9 | 0.139 | 7.2 | 6.7% |
+| concern | 125 | 6 | 0.048 | 20.8 | 12.9% |
+| benefit | 83 | 6 | 0.072 | 13.8 | 8.6% |
+| neutral | 95 | 5 | 0.053 | 19.0 | 9.8% |
+| irrelevant_other | 411 | 3 | 0.007 | 137.0 | 42.5% |
+| **Total** | **968** | **40** | | | |
+
+**Final human labels (after adjudication):** Neutral 14, Mixed 8, Benefit 7, Concern 6, Irrelevant 5, Unresolved 0 (of 40).
+
+**Where the humans and the LLM reviewers differ.** 13 comments match neither reviewer (14 differ from reviewer A):
+
+| Kind | Comments (vs. reviewer A) | Detail |
+|---|---:|---|
+| Humans: relevant; reviewers: Irrelevant | 6 | Humans labeled 4 Neutral and 2 Mixed; 5 are in the relevance-shift group |
+| Humans: Irrelevant; reviewers: relevant | 2 | Reviewer A called one Concern and one Neutral; reviewer B agreed on the Concern one and called the other Irrelevant |
+| Stance disagreement | 6 | In 5, the reviewers saw more substance than the humans (Mixed vs. Benefit 2, Benefit vs. Neutral 2, Mixed vs. Neutral 1); in 1, humans saw a benefit where the reviewers saw none |
+
+- **Relevance:** humans were less strict than the v2 rule. They called 5 of 6 relevance-shift comments relevant (Wilson interval 44% to 97%), and 6 of the 9 comments both v2 reviewers labeled Irrelevant. The table above shows the comments where relevance differed.
+- **Stance:** the reviewers confirmed all 5 Neutral comments and 5 of 6 Concern comments. The stance disagreements are in the table above; in most the reviewers saw more substance than the humans, which is the G2 ambiguity in `codebook/known_ambiguities.md`.
 - **Reviewer A vs. B:** in the boundary group, humans sided with A on 3 comments and with B on 1, consistent with A being more inclusive on relevance (counts are tiny).
 - **Unresolved** was not used in any final human label.
 
@@ -231,8 +286,10 @@ Matching reviewer A: 26 of 40; reviewer B: 24 of 40. The weighted estimate is 0.
 - **Relevance judged from the comment text alone.** Replies whose link to AI coding depends on the thread are likely to be Irrelevant. This is a deliberate rule with a measurable cost (108 comments).
 - **Codebook built on little data.** 28 development comments, then tests on 8 and 18 more, with two runs of the same model each time. The Mixed boundary moved between v1.1 and v1.2 on two comments, and v1.2 treats general but meaningful statements as substantive. That reading was accepted for time reasons, and it roughly doubled Mixed.
 - **The Review flag is used on 47% of comments**, and qualifiers on about a fifth, so neither is a clean signal. Treat qualifier analysis as exploratory.
-- **Model provenance needs confirmation against raw session records.** Saved v1 metadata records Sonnet and v2 metadata records Opus, while earlier report prose said Sonnet for both. Codebook effects are therefore not isolated from model/protocol effects. The report now identifies the saved records as its source.
+- **The codebook was tested on a different model from the one that applied it.** The tests used Opus 5.5 Medium, and the relabel used Sonnet 5.5 (the same model as v1). The v1-to-v2 change reflects the codebook and the new protocol, not a change of model, but the test results may not transfer exactly to the model that did the relabel.
 - **Low human agreement.** Pairs agree on 46% to 54% of audit comments (kappa 0.32 to 0.36, 13 to 14 comments per pair), so a single human label is itself uncertain, and the audit's comparison with the LLM reviewers uses adjudicated labels.
+- **Humans may infer relevance from context.** They know the project is about AI coding and may read a reply as part of that discussion, which is the inference the v2 relevance rule tells reviewers not to make.
+- **The audit's weighted estimate depends on one group.** Other Irrelevant is 42.5% of the frame but only 3 of its comments were drawn (sampling fraction 0.007), so per-group results come first. The 0.40 to 0.82 range is a sensitivity range, not a confidence interval.
 - **Small, hand-picked sample.** 12 threads, so results do not generalize to Hacker News, developers, or the year. Thread-level intervals rest on 12 clusters.
 - **Stance uses a subset.** 401 of 1,014 comments (39.5%) in v2. The rest are 520 agreed Irrelevant, 87 disagreements and 6 agreed Unresolved. Disagreements are probably the harder cases, so the subset is easier than the full corpus.
 - **Small counts per topic.** The eight interpretable discovered topics have 19–57 usable v2 comments; Unassigned has 70 and is separate. Other topics have 14 or fewer. Intervals are wide.
@@ -241,16 +298,14 @@ Matching reviewer A: 26 of 40; reviewer B: 24 of 40. The weighted estimate is 0.
 
 ## 7. Next steps
 
-1. Review and merge the finalized names, rerun tables/figures and supplemental comparison into `ran-fukazawa`.
-2. Update the final paper and presentation from this report: original topic assignments with v2 stance labels as the main analysis, v1 stance sensitivity, `review26` as a supplement, and automatic Unassigned candidates only as an appendix experiment.
-3. Verify reviewer model names against raw session records. The audit config now records `pairs`, consistent with the completed hand-made pairing and audit summary; no audit labels or calculations were changed.
-4. Larger audits, broader clustering grids and a second model family remain future work; no extra annotation round is needed for this topic-name update.
+1. Update the final paper and presentation from this report: original topic assignments with v2 stance labels as the main analysis, v1 stance sensitivity, `review26` as a supplement, and automatic Unassigned candidates only as an appendix experiment.
+2. Larger audits, broader clustering grids and a second model family remain future work; no extra annotation round is needed for this topic-name update.
 
 ## Appendix: run details
 
 - **Codebooks:** `codebook/codebook_v1.1_frozen.md` (SHA-256 `53b6d8e9b9a5d7a3670c5ee3552178f75ffde0f75d9b821c6fd407717bbd0d8e`) and `codebook/codebook_v1.2_frozen.md` (SHA-256 `a5ecccadae7d317cfa37aae26cbe42fe08c2fb1426e3c45bb554b019fd4638b9`). Tests used Opus 5.5 Medium, 2026-11-16 (round 2) and 2026-11-20 (validation). Git tags mark the frozen codebooks and the v2 results.
 - **v1 labels:** Claude Sonnet 5.5, medium effort, two separate fresh chats, 2026-10-22; instruction hash `c7b5cb6f61`; batch size 50; shuffle seed 11.
-- **v2 labels:** saved `labels_summary_v2.json` and `label_batches_v2_config.json` record Claude Opus 5.5, medium effort, two fresh chats, 2026-11-21. Earlier prose said Sonnet; verify the raw sessions. Batch size 50, 21 batches per reviewer, same comment order as v1; prompt-header hash is in the config file.
+- **v2 labels:** Claude Sonnet 5.5, medium effort, two separate fresh chats, 2026-11-21. The saved metadata files first recorded Opus 5.5 because of an unedited default placeholder in the 02c config cell, and they were corrected afterwards (no labels or results changed). Batch size 50, 21 batches per reviewer, same comment order as v1; prompt-header hash is in the config file.
 - **Human audit:** seed 2026; 40 comments from a frame of 968; three labelers, two per comment (hand-made pairs); 20 disputes adjudicated; files in `results/human_audit/` (`audit_summary.json`, `audit_strata.csv`, `audit_adjudication.csv`, `sheets/`, `filled/`); the LLM labels and discrepancies are in the private files `audit_sample_private.csv` and `audit_discrepancies_private.csv`.
 - **Development comments:** 46 in total (round 1: 28, round 2: 8, round 3: 10 Neutral candidates), listed in `results/mixed_dev/dev_ids_private.csv`; excluded from the human audit.
 - **Analysis settings:** notebooks 03 and 04 with `LABELS_FILE = "labels_all_v2.csv"` and `OUT_SUFFIX = "_v2"`; the v1 outputs are the unsuffixed files. Bootstrap B = 2000.

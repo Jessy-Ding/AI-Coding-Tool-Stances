@@ -5,8 +5,8 @@
   "header_sha256": "2ce68eb78ba1205d3545bf738799fc8ab98a263615ae85e6c989ff7d6f05252a",
   "n_comments": 1014,
   "reviewers": {
-    "A": "Claude Opus 5.5, medium effort, fresh chat",
-    "B": "Claude Opus 5.5, medium effort, separate fresh chat"
+    "A": "Claude Sonnet 5.5, medium effort, fresh chat",
+    "B": "Claude Sonnet 5.5, medium effort, separate fresh chat"
   },
   "batch_size": 50,
   "agreement": 0.9142,
